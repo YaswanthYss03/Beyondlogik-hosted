@@ -1,7 +1,7 @@
 /**
  * All copy on the site lives here (single source of truth).
  * The brand is "Beyondlogik" and the product is "Beyondlogik EIS".
- * Contact details, address, social and legal links are PLACEHOLDERS – replace them with the real ones here.
+ * Location and social links are real; the phone number is still a placeholder.
  */
 export const brand = {
   name: 'Beyondlogik',
@@ -10,8 +10,8 @@ export const brand = {
 };
 
 export const contact = {
-  address: ['Your street address,', 'City, Country'],
-  email: 'hello@beyondlogik.com',
+  address: ['Coimbatore & Madurai, Tamil Nadu,', 'Coimbatore · Madurai, India'],
+  email: 'info@beyondlogik.com',
   phone: '+00 000 000 0000',
   phoneHref: 'tel:+000000000000',
   // Where the demo form posts. Leave empty to fall back to opening a pre-filled email.
@@ -19,9 +19,9 @@ export const contact = {
 };
 
 export const social = {
-  instagram: '#',
-  linkedin: '#',
-  x: '#',
+  instagram: 'https://www.instagram.com/beyond.logik/',
+  linkedin: 'https://www.linkedin.com/company/beyondlogik/',
+  x: '', // no X account: the icon is hidden
 };
 
 export const legal = [
@@ -39,7 +39,7 @@ export const nav = [
   { label: 'FAQ', href: '#faq' },
 ];
 
-export const cta = { primary: 'Book a Demo', secondary: 'Start Your Pilot', href: '#book-a-demo' };
+export const cta = { primary: 'Book a Demo', secondary: 'Start Your Pilot', href: '/contact-us' };
 
 /** The two buttons of the floating bar (it folds down to logo + these two once the visitor is past the hero). */
 export const dock = { book: 'Book a call', contact: 'Contact' };
@@ -96,9 +96,9 @@ export const modules = {
   tag: '10+ products',
   items: [
     { n: 1, title: 'Feeding people', text: 'Craveo and Highway Hub let people order ahead and collect without waiting.', video: '/video/focus-feeding.mp4', poster: '/video/focus-feeding-poster.webp' },
-    { n: 2, title: 'Empowering work', text: 'Calcubill, Beyondlogik ERP, Safe Exam Browser and Skill Pro run billing, operations and exams.', video: '/video/focus-work.mp4', poster: '/video/focus-work-poster.webp' },
-    { n: 3, title: 'Hiring smarter', text: 'RedHander and Autocloser screen candidates and run lead campaigns with AI.', video: '/video/focus-hiring.mp4', poster: '/video/focus-hiring-poster.webp' },
-    { n: 4, title: 'Moving people', text: 'GPS Tracking shows school buses live, with instant safety alerts.', video: '/video/focus-moving.mp4', poster: '/video/focus-moving-poster.webp' },
+    { n: 2, title: 'Empowering work', text: 'Calcubill, Safe Exam Browser and Skill Pro run billing, operations and exams.', video: '/video/focus-work.mp4', poster: '/video/focus-work-poster.webp' },
+    { n: 3, title: 'Hiring smarter', text: 'RedHander and Prospectra screen candidates and qualify leads with AI.', video: '/video/focus-hiring.mp4', poster: '/video/focus-hiring-poster.webp' },
+    { n: 4, title: 'Moving people', text: 'RouteRadar shows buses, fleets and field vehicles live, with instant safety alerts.', video: '/video/focus-moving.mp4', poster: '/video/focus-moving-poster.webp' },
     { n: 5, title: 'Including everyone', text: 'SahaBandh and NextStep bring matchmaking and jobs to differently-abled people.', video: '/video/focus-including.mp4', poster: '/video/focus-including-poster.webp' },
     { n: 6, title: 'Automating tasks', text: 'Agentic AI plans, runs and optimizes routine tasks so teams can focus on what matters.', video: '/video/focus-automating.mp4', poster: '/video/focus-automating-poster.webp' },
   ],
@@ -142,12 +142,11 @@ export const products = {
     { cat: 'Ordering', type: 'Food ordering', year: '2025', name: 'Craveo', text: 'A modern preordering system for institutions and restaurants, helping users order ahead and collect without waiting.' },
     { cat: 'Ordering', type: 'Travel', year: '2025', name: 'Highway Hub', text: 'A location-aware preordering app that helps travellers find nearby stops, place orders and stay on schedule.' },
     { cat: 'Business Software', type: 'Business ops', year: '2026', name: 'Calcubill', text: 'An all-in-one business operations platform for billing, management, reporting and daily business control.' },
-    { cat: 'Business Software', type: 'ERP', year: '2025', name: 'Beyondlogik ERP', text: 'A comprehensive business management solution for coordinating operations, resources, workflows and reporting.' },
     { cat: 'Business Software', type: 'Education security', year: '2025', name: 'Safe Exam Browser', text: 'A secure, ethical browser for students that helps institutions run exams with controlled access and fair usage.' },
     { cat: 'Business Software', type: 'Skill assessment', year: '2026', name: 'Skill Pro', text: 'Evaluate and enhance skills with assessments, progress visibility and guided improvement paths.' },
     { cat: 'AI', type: 'Recruitment', year: '2026', name: 'RedHander', text: 'Recruit the right way with AI-supported hiring workflows for screening, evaluation and smarter candidate decisions.' },
-    { cat: 'AI', type: 'Lead management', year: '2025', name: 'Autocloser', text: 'An AI platform that runs campaigns, calls customers and handles all of your lead management.' },
-    { cat: 'Transport', type: 'School transport', year: '2026', name: 'GPS Tracking', text: 'Real-time bus tracking for schools and institutions, with live locations, pickup-to-drop-off visibility and instant safety alerts.' },
+    { cat: 'AI', type: 'Lead qualification', year: '2025', name: 'Prospectra', text: 'An AI sales assistant that reaches every lead by call and message, understands what they need, and captures requirements, budget, timelines and key details in a ready-to-act brief.' },
+    { cat: 'Transport', type: 'Fleet tracking', year: '2026', name: 'RouteRadar', text: 'Real-time GPS tracking for buses, fleets and field vehicles, with live locations, trip history, route visibility and instant safety alerts.' },
     { cat: 'Inclusion', type: 'Matrimony', year: '2025', name: 'SahaBandh', text: 'A matrimony platform designed for accessible, respectful matchmaking for differently-abled people.' },
     { cat: 'Inclusion', type: 'Jobs', year: '2025', name: 'NextStep', text: 'A job portal for differently-abled people, connecting candidates with inclusive opportunities and simpler applications.' },
   ],
@@ -196,12 +195,13 @@ export const cookie = {
 
 /** Top header (site-wide pages). The in-page links in `nav` above live in the floating bottom bar on the home page. */
 export const siteNav = [
-  { label: 'About', href: '/about' },
   { label: 'Products', href: '/products' },
-  { label: 'Insights', href: '/insights' },
+  { label: 'Services', href: '/services' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'About us', href: '/about-us' },
   { label: 'Sirpi', href: '/studio' }, // Sirpi (சிற்பி) is the studio; the URL stays /studio
 ];
-export const headerContact = { label: 'Contact', href: '/#book-a-demo' };
+export const headerContact = { label: 'Contact', href: '/contact-us' };
 
 /** Placeholder pages: structure only – the real copy is to be supplied. */
 export const placeholders: Record<string, { title: string; lead: string }> = {
@@ -284,7 +284,7 @@ export const aboutPage = {
     title: 'Build with us',
     text: 'Have an idea, a campus collaboration or a problem worth solving? We would love to hear about it.',
     primary: 'Book a call',
-    primaryHref: '/#book-a-demo',
+    primaryHref: '/contact-us',
     secondary: 'Write to us',
     visual: '/video/hero-graph-poster.webp',
   },

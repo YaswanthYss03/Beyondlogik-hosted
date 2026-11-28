@@ -1,17 +1,10 @@
 'use client';
 /**
- * Site-wide top header: wordmark + About / Products / Insights / Studio on the left,
- * Contact button + the Beyond Logik mascot (3D, components/Mascot.tsx) on the right.
- * The mascot hovers just left of the Contact button: it takes off (Lift → Fly) when the header is on screen, does a trick every so often,
- * spins when the pointer is over it, does a backflip when clicked and breathes fire when Contact is hovered or focused.
+ * Site-wide top header: wordmark + About / Products / Insights / Studio on the left, Contact button on the right.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
-import dynamic from 'next/dynamic';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { brand, siteNav, headerContact } from '@/lib/content';
-import { useYaliEnabled } from './YaliPet';
-
-const Mascot = dynamic(() => import('./Mascot'), { ssr: false });
 
 function useWide() {
   const [wide, setWide] = useState(false);
@@ -27,26 +20,11 @@ function useWide() {
 
 export default function SiteHeader() {
   const path = usePathname() || '/';
-  const fireAt = useRef(-Infinity); // time of the last fire (so the very first hover is never blocked by the cooldown)
-  const [fire, setFire] = useState(0);
   const hdrRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const wide = useWide();
 
   useEffect(() => { if (wide) setOpen(false); }, [wide]);
-
-  // Yali (components/YaliPet.tsx) roams every page and takes off from beside Contact; the header only keeps its own (static)
-  // mascot when Yali is off (prefers-reduced-motion). The demo page has its own, larger mascot.
-  const yali = useYaliEnabled();
-  const showMascot = wide && !yali && path !== '/mascot-demo';
-  // hovering / focusing the Contact button makes the mascot breathe fire at it (at most once every 5 s): Yali flies over to do it
-  const breatheFire = useCallback((e: React.SyntheticEvent<HTMLElement>) => {
-    const now = performance.now();
-    if (now - fireAt.current < 5000) return;
-    fireAt.current = now;
-    if (yali) window.dispatchEvent(new CustomEvent('yali:fire-at', { detail: { el: e.currentTarget } }));
-    else setFire((n) => n + 1);
-  }, [yali]);
 
   // The bar has no background, so its text must stay readable over whatever scrolls beneath it:
   // look at what is behind the logo and links and switch to light text over dark areas (the showreel video, dark frames).
@@ -82,7 +60,7 @@ export default function SiteHeader() {
     };
     const darkAt = (x: number, y: number) => {
       for (const el of document.elementsFromPoint(x, y)) {
-        if (hdr.contains(el) || el.closest('.bl-mascot-slot')) continue;
+        if (hdr.contains(el)) continue;
         if (el instanceof HTMLVideoElement) {
           const l = videoLum(el, x, y);
           return l === null ? true : l < 0.45;
@@ -133,12 +111,7 @@ export default function SiteHeader() {
             </button>
           </div>
           <div className="bl-top-right">
-            {showMascot && (
-              <div className="bl-mascot-slot">
-                <Mascot idle="fly" autoplay yaw={0.55} poster="/mascot-header.webp" action={fire ? 'Fire' : null} actionKey={fire} />
-              </div>
-            )}
-            <a href={headerContact.href} className="bl-contact" onMouseEnter={breatheFire} onFocus={breatheFire}>
+            <a href={headerContact.href} className="bl-contact">
               <span className="bl-contact-in">{headerContact.label}</span>
             </a>
           </div>

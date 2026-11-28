@@ -17,7 +17,7 @@ export default function Footer({ base = '' }: { base?: string }) {
     { href: social.instagram, src: '/svg/social-instagram.svg', set: 'set-2', label: 'Instagram' },
     { href: social.x, src: '/svg/social-x.svg', set: 'set-1', label: 'X' },
     { href: social.linkedin, src: '/svg/social-linkedin.svg', set: 'set-3', label: 'LinkedIn' },
-  ];
+  ].filter((i) => i.href); // accounts without a link are not shown
   return (
     <footer section-color="white" className="footer">
       <div className="container is-footer">
@@ -38,7 +38,7 @@ export default function Footer({ base = '' }: { base?: string }) {
             </div>
             <div id="contact" className="footer-col">
               <div className="footer-secondary-link-list">
-                <FLink href={h('#book-a-demo')} main>Contact</FLink>
+                <FLink href="/contact-us" main>Contact</FLink>
                 <FLink href={contact.phoneHref}>{contact.phone}</FLink>
               </div>
             </div>

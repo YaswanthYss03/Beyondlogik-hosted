@@ -32,7 +32,7 @@ export interface Post extends PostMeta {
 
 export const AUTHOR = { name: 'Beyondlogik Team', avatar: '/img/logo-mark-168.webp', bio: 'We build practical technology and hands-on learning experiences. Insights are our notes on the technology shaping how people learn, build and work.' };
 /** posts shown under "Editor's picks" on /insights (slugs; missing ones are skipped) */
-export const PICKS = ['post-quantum-cryptography-deadline', 'passkeys-going-mainstream', 'eu-ai-act-new-timeline'];
+export const PICKS = ['dpdp-rules-2025-notified', 'it-rules-2026-ai-content-labels', 'india-ai-impact-summit-new-delhi-declaration'];
 
 const DIR = path.join(process.cwd(), 'content', 'insights');
 const WPM = 230;

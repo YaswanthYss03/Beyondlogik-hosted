@@ -1,0 +1,33 @@
+import type { Metadata } from 'next';
+import { wModJs } from '@/components/outcrowd/wmod';
+import './beyondlogik.css';
+
+/**
+ * Root layout of the home page and its sub-pages (outcrowd.io design, Beyondlogik brand). It has its own <html>/<body>
+ * so the (site) layout (Beyondlogik header, its CSS) doesn't apply here. Per-page parts — <head> styles, title/meta and
+ * the page's Webflow id (data-wf-page) — come from each page (components/outcrowd/<page>/data.ts).
+ * Beyondlogik additions: logo/name (tools/outcrowd-replica/brand.mjs), translucent top nav (beyondlogik.css).
+ */
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.SITE_URL || 'http://localhost:3100'),
+  icons: {
+    icon: { url: '/img/logo-mark-168.webp', type: 'image/webp' },
+    apple: '/img/logo-mark-168.webp',
+  },
+};
+
+export default function OutcrowdLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html data-wf-domain="www.outcrowd.io" data-wf-site="667a7576e7e7ef3ba89b3f2a" lang="en" suppressHydrationWarning>
+      <head>
+        <link href="/outcrowd/css/webflow.css" rel="stylesheet" type="text/css" />
+        {/* Lora (blog article text): the original loads it from Google Fonts via WebFont.load; self-hosted here */}
+        <link href="/outcrowd/css/lora.css" rel="stylesheet" type="text/css" />
+        <script dangerouslySetInnerHTML={{ __html: wModJs }} />
+      </head>
+      <body>
+        {children}
+      </body>
+    </html>
+  );
+}

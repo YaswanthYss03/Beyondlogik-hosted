@@ -1,0 +1,292 @@
+=== nav.nav-new ===
+Cases
+Cases
+Service
+Service
+Blog
+Blog
+About us
+About us
+Book a call
+Contact
+
+=== section.section.hero.home ===
+Digital brand design agency
+Design & Brand Acceleration for SaaS Startups
+
+=== section.section.bg-dark.cards ===
+We prove, design,
+implement, and market
+your idea with absolute
+transparency and
+efficiency in it's core
+$300m
+In funding clients raised owing to our design work
+60+
+World’s biggest international design awards won
+100M
+Active users experiencing our design every day via products we made
+24%
+Of total marketing budgets converted into sales with our branding & materials
+
+=== section.section.is-cases-new ===
+Pre-seed Bootstrapped
+This is POC stage. You have a hypothetical product idea, you want it done & tested properly to know whether it’s worth the time and resources.
+More than 40% of our clients on this stage get initial investment for MVPs
+Seed
+This is an MVP stage. You approved a product-market fit and want to start working with real users, and start initial marketing efforts.
+More than 25% of our clients get Series A investments to build full-scale product and start marketing
+Series A
+This is a product optimisation stage. You raised the investment and faced burn-rates while expanding further.
+We’ve helped every start-up we worked with at this stage to cut costs and improve user experience
+Pre-seed Bootstrapped
+This is POC stage. You got hypothetical product idea, you want it done & tested properly to know whether it’s worth time and resources.
+More than 40% of our clients on this stage get initial investment for MVPs
+View detais
+Seed
+This is an MVP stage. You approved a product-market fit and want to start working with real users, and start initial marketing efforts.
+More than 25% of our clients get Series A investment to build full-scale product and start marketing
+View detais
+Series A
+This is a product optimisation stage. You raised the investment and faced burn-rates while expanding further.
+We’ve helped each and every start-up we worked with at this stage to cut costs and improve user experience
+View detais
+
+=== section.section.is-cases ===
+Services
+Whether you need a full-scale IT partner to define the roadmap or a vendor for particular tasks, we got you
+Complex solution
+Instead of a request which sounds like “I need a website”, we embrace - “I want to market my product to get first organic users”, where we can suggest what to do, and execute the approved plan from A to Z.
+Brand Strategy
+We establish comprehensive product-market fit hypotheses, validate them, and visualise in the most creative ways.
+Brand Visual
+We create brand materials that speak of your values non-verbally and complement your offering to the market.
+Platforms
+We think about the big picture and focus primarily on your app's business success. We research deeply, validate thoroughly, and launch confidently.
+Website
+We don’t just design websites. We build reliable sales & marketing tools that drive predictably good metrics.
+Mobile Apps
+We're masters of UX gamification and user engagement. In a world where any app competes with Instagram we make usable products that attract and retain.
+Development
+We can take care of your product’s implementation, assuring the most efficient usage of time & resources in every decision & each line of code while maintaining seamless operation.
+
+=== section.section.is-clients ===
+Our design thinking is recognised by enterprises we cooperated with
+We think about the big picture and
+focus primarily on your product’s
+funding & business success.
+‍
+We research deeply, validate thoroughly, and launch confidently.
+Brainforest
+Outcrowd partnered with Brainforest, an AI-powered productivity platform for students. Our comprehensive brand identity work and intuitive UX/UI design transformed the platform, significantly improving user retention and attracting new investments.
+Case study
+Case study
+Fitonist
+Our team assisted Fitonist, a gym workout mobile app, with a cohesive brand identity and an intuitive design across their website and mobile application. Our strategic approach enhanced user engagement and significant growth in new sign-ups.
+Case study
+Case study
+Cybervergent
+Cybervergent's strategic website redesign simplified offerings, showcased their full range of products, and positioned them as a leading cybersecurity solutions provider, resulting in increased digital trust and market expansion.
+Case study
+Case study
+Nopan
+We created a full branding package for Nopan, including a logo, brand guide, and an investor-focused pitch deck, along with a dynamic landing page to highlight their innovative account-to-account payment offer.
+Case study
+Case study
+Financeable
+Outcrowd transformed Finance|able into a user-centric learning platform, driving significant growth in student enrollment through intuitive design and engaging content.
+Case study
+Case study
+Stable0x
+Outcrowd has partnered with Stable0x, a cross-chain stablecoin startup. Our branding and website design helped them quickly establish credibility in competitive DeFi, attracting early adopters and setting the stage for rapid growth.
+Case study
+Case study
+
+=== section.section.is-testimonial ===
+70+ reviews
+Clients speak out
+about us
+on
+Magnus Sigurbjornsson
+COO
+5.0
+"The company was very professional."
+Perry Skoutelas
+CEO & Co-Founder
+5.0
+"We enjoyed working with the team, liked their approach and designs."
+Andrew Gross
+CEO & Co-Founder
+5.0
+"I was really impressed with their speed and how quickly things moved."
+Artem Khardin
+CEO
+5.0
+“We are really happy that our paths crossed with Outcrowd.”
+Jonathan Hughes
+CEO
+5.0
+“They became a valuable team member.”
+Angel Marinov
+CEO
+5.0
+"We were pleased with their attention to detail."
+Magnus Sigurbjornsson
+COO
+5.0
+"The company was very professional."
+Perry Skoutelas
+CEO & Co-Founder
+5.0
+"We enjoyed working with the team, liked their approach and designs."
+Andrew Gross
+CEO & Co-Founder
+5.0
+"I was really impressed with their speed and how quickly things moved."
+Artem Khardin
+CEO
+5.0
+“We are really happy that our paths crossed with Outcrowd.”
+Jonathan Hughes
+CEO
+5.0
+“They became a valuable team member.”
+Angel Marinov
+CEO
+5.0
+"We were pleased with their attention to detail."
+View more on Clutch
+View more on Clutch
+
+=== section.section.is-awwards ===
+Awards for digital innovation
+Awwwards
+Fitonist
+Site of the Day
+Aug 25, 2024
+Awwwards
+FinanceAble
+Honorable Mention
+Mar 06, 2024
+TheFWA
+Deed Delivery
+FWA of the Day
+Dec 30, 2023
+CssDA
+EventBeds
+Website of the Day
+Dec 29, 2023
+Awwwards
+Mota
+Honorable Mention
+Nov 30, 2023
+CssDA
+Dstafin
+Website of the Day
+Aug 18, 2023
+CssDA
+KMBCH
+Website of the Day
+Feb 25, 2023
+
+=== section.section.is-blog ===
+Our News
+From Confusing UX to Market Traction: Redesigning a Complex B2B SaaS
+How to Make Your B2B SaaS Brand Visually Recognizable
+Crypto product design in the AI era: How to build trust before users connect a wallet
+View more
+View more
+
+=== section.section.is-faq ===
+Questions and Answers
+How long does it take to get started?
+Our turnaround is lightning-fast. Just one week from signing off and we’re there with the kick-off meeting to get it rolling.
+What is your typical working process?
+It all starts with grabbing a cup of coffee, chilling with mates, and some quality time at the PlayStation (just kidding!). We always start a project with analysis, learning the requirements, and making estimates that will be shared in the price proposal. Then it’s off to signing off, kicking off, and getting your business to the next level with a pinch of our design magic.
+Do you work on a fixed-price basis or time and material?
+Flexibility is the key of success in this crazy world, so we try to suggest an appropriate solution for each specific case we deal with. The more clear and detailed the requirements are, the more accurate will our estimates be. This is the closest we get to the fixed-price model.
+How do you usually start new collaborations?
+Each new engagement starts with an introduction call and filling out the design/branding brief. If you have a cool project in mind, feel free to get in touch at hello@outcrowd.io
+Do you guys work with big companies only? We’re an early-stage startup.
+We’re all for building a borderless world, so we are open to working with any project we come across. By the way, we do believe in startups, and one of those we helped develop from scratch has been sold to businesswire.com
+How long it will take to get an estimate from you?
+We hate to keep you waiting. Setting up a team, making preliminary research and analysis, and getting back to you with the contract will take up to 24 hours from the moment we learn what’s needed. Efficiency is one of Outcrowd’s key values.
+Do you have a minimum engagement?
+We set no entry thresholds for people who want to work with us. But we still believe that a product that needs to be designed can’t be made within a couple of days. After all, we need some time to research, analyze and come up with a strategy. So we’ve set a minimum project duration as 30 hours and we’re waiting for you!
+What’s the average project duration?
+Our team works full-time on every project, so the overall duration will highly depend on the initial estimate. On average, our projects last from 2 weeks to 5 months.
+Can we start the design without wireframes?
+Wireframes help to build UX without distractions. The wireframe is an essential part of the design process and we would not recommend eliminating it. Having everything polished at the wireframing stage, we can avoid many amendments and revisions at the design stage, which saves both time and money.
+What templates does Outcrowd use to create design?
+We don’t use pre-built templates or kits because there’s just no soul in them. We’re committed to building fully customized and product-based solutions that will meet the expectations of the target users. Each pixel and line is designed with love and passion by our creative minds.
+Where should I start with my business if I have an idea?
+Hey, you’ve come to the right place! Please get in touch and we’ll help you with the ideation, design, and development. Full cycle on us, no hassle for you. Easy, right?
+
+=== section.section.is-cta ===
+Innovate with us
+Our creative solutions have helped clients raise $100+ mln and expand their reach.
+Write us
+Book a call
+
+=== footer.footer ===
+Cases
+Cases
+Fitonist
+Fitonist
+Brainforest
+Brainforest
+Cybervergent
+Cybervergent
+Nopan
+Nopan
+Ramos
+Ramos
+Services
+Services
+Complex solution
+Complex solution
+Branding
+Branding
+Design
+Design
+Development
+Development
+About us
+About us
+Numbers
+Numbers
+Mission
+Mission
+Values
+Values
+Clients
+Clients
+hello@outcrowd.io
+Copyright © 2025 Outcrowd Inc. All rights reserved.
+Lewes - USA
+
+=== FAQ answers (collapsed, via textContent) ===
+  A: Our turnaround is lightning-fast. Just one week from signing off and we’re there with the kick-off meeting to get it rolling.
+  A: It all starts with grabbing a cup of coffee, chilling with mates, and some quality time at the PlayStation (just kidding!). We always start a project with analysis, learning the requirements, and making estimates that will be shared in the price proposal. Then it’s off to signing off, kicking off, and getting your business to the next level with a pinch of our design magic.
+  A: Flexibility is the key of success in this crazy world, so we try to suggest an appropriate solution for each specific case we deal with. The more clear and detailed the requirements are, the more accurate will our estimates be. This is the closest we get to the fixed-price model.
+  A: Each new engagement starts with an introduction call and filling out the design/branding brief. If you have a cool project in mind, feel free to get in touch at hello@outcrowd.io
+  A: We’re all for building a borderless world, so we are open to working with any project we come across. By the way, we do believe in startups, and one of those we helped develop from scratch has been sold to businesswire.com
+  A: We hate to keep you waiting. Setting up a team, making preliminary research and analysis, and getting back to you with the contract will take up to 24 hours from the moment we learn what’s needed. Efficiency is one of Outcrowd’s key values.
+  A: We set no entry thresholds for people who want to work with us. But we still believe that a product that needs to be designed can’t be made within a couple of days. After all, we need some time to research, analyze and come up with a strategy. So we’ve set a minimum project duration as 30 hours and we’re waiting for you!
+  A: Our team works full-time on every project, so the overall duration will highly depend on the initial estimate. On average, our projects last from 2 weeks to 5 months.
+  A: Wireframes help to build UX without distractions. The wireframe is an essential part of the design process and we would not recommend eliminating it. Having everything polished at the wireframing stage, we can avoid many amendments and revisions at the design stage, which saves both time and money.
+  A: We don’t use pre-built templates or kits because there’s just no soul in them. We’re committed to building fully customized and product-based solutions that will meet the expectations of the target users. Each pixel and line is designed with love and passion by our creative minds.
+  A: Hey, you’ve come to the right place! Please get in touch and we’ll help you with the ideation, design, and development. Full cycle on us, no hassle for you. Easy, right?
+
+=== Testimonial slides (unique) ===
+  - Artem KhardinCEO5.0“We are really happy that our paths crossed with Outcrowd.”
+  - Jonathan HughesCEO5.0“They became a valuable team member.”
+  - Angel MarinovCEO5.0"We were pleased with their attention to detail."
+  - Magnus SigurbjornssonCOO5.0"The company was very professional."
+  - Perry SkoutelasCEO & Co-Founder5.0"We enjoyed working with the team, liked their approach and designs."
+  - Andrew GrossCEO & Co-Founder5.0"I was really impressed with their speed and how quickly things moved."
+
+=== Blog hrefs ===
+/blog/from-confusing-ux-to-market-traction-redesigning-a-complex-b2b-saas
+/blog/how-to-make-your-b2b-saas-brand-visually-recognizable
+/blog/crypto-product-design-in-the-ai-era-how-to-build-trust-before-users-connect-a-wallet

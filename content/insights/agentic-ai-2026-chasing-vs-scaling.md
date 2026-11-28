@@ -3,8 +3,8 @@ title: Agentic AI in 2026: everyone is chasing it, few are scaling it
 subtitle: Most companies now run AI agent pilots. Very few have turned them into everyday operations. Here is what separates the two groups.
 date: 2026-11-24
 topic: AI
-cover: /img/insight-agents.webp
-coverAlt: Three task cards flowing through a central AI hub into three completed cards
+cover: /img/blog/agentic.jpg
+coverAlt: A person working at a computer with code and terminal windows on two screens
 ---
 
 A year ago, "AI agent" mostly meant a demo: a model that could browse a site, fill in a form or write a short report while everyone watched. In 2026 the word is in board decks, job descriptions and nearly every software roadmap. Yet when analysts count how many organisations actually rely on agents in day-to-day work, the number is much smaller than the noise suggests.
@@ -81,3 +81,5 @@ The companies that "catch" agentic AI in 2026 won't be the ones with the most pi
 - [Agentic AI in 2026: More mixed than mainstream](https://www.cio.com/article/4107315/agentic-ai-in-2026-more-mixed-than-mainstream.html) – CIO.com
 - [Deep dive: The state of AI adoption in 2026](https://www.techtarget.com/news/deep-dive-the-state-of-ai-adoption-in-2026/874290/) – TechTarget
 - [The Agentic Enterprise in 2026](https://www.mayfield.com/the-agentic-enterprise-in-2026/) – Mayfield
+
+*Cover photo: [Engineer Busy At Mozilla Taiwan Office (72739485)](https://commons.wikimedia.org/wiki/File:Engineer_Busy_At_Mozilla_Taiwan_Office_(72739485).jpeg) by Oliver Propst, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), via Wikimedia Commons. Cropped to 16:9.*

@@ -3,8 +3,8 @@ title: WebGPU is in every major browser. Here's what that unlocks.
 subtitle: The modern graphics and compute API for the web now ships in Chrome, Edge, Firefox and Safari. What it is, how it differs from WebGL, and where to start.
 date: 2026-10-09
 topic: Web
-cover: /img/insight-webgpu.webp
-coverAlt: A browser window running a 3D wireframe shape at 60 frames per second with WebGPU
+cover: /img/blog/webgpu.jpg
+coverAlt: A modern graphics card with twin cooling fans
 ---
 
 For more than a decade, if you wanted GPU power in a web page you used **WebGL**. It brought 3D to the browser, powered countless maps, games and data visualisations, and still works well. But it was based on a graphics API designed in the early 2000s, long before modern GPUs or machine learning.
@@ -63,3 +63,5 @@ WebGPU turns the browser into a serious platform for graphics and parallel compu
 ## Sources
 
 - [WebGPU is now supported in major browsers](https://web.dev/blog/webgpu-supported-major-browsers) – web.dev
+
+*Cover photo: [Video über die GeForce RTX 4060 (极客湾Geekerwan) 07](https://commons.wikimedia.org/wiki/File:Video_%C3%BCber_die_GeForce_RTX_4060_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_07.png) by 极客湾Geekerwan, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0), via Wikimedia Commons. Cropped to 16:9.*

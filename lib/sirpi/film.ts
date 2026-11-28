@@ -1,8 +1,10 @@
 /**
  * Sirpi (/studio) — layer 1 and the page-level motion.
  *  film     – 1185 frames (parts 1–5 of the film, public/sirpi/frames/{d,m}) scrubbed by scroll on a fixed canvas.
- *             Frames load progressively (opening seconds, then a coarse pass over the whole film, then finer passes);
- *             until a frame arrives, its nearest loaded neighbour is drawn. Phones get the 960 px set.
+ *             Frames load progressively (opening seconds, then a coarse pass over the whole film, then finer passes).
+ *             Only frames listed in ./frames.ts are requested (run tools/sirpi-frames.mjs after adding frames). Where a frame
+ *             is missing or still loading, the two nearest frames around it are cross-dissolved (with a slight zoom), so the
+ *             film keeps moving through gaps instead of freezing. Desktop uses the 1600 px set only when it is complete.
  *  title    – the giant "Sirpi" is painted into the canvas so it can "difference"-blend with the film.
  *  beats    – story lines fade in and out at fixed fractions of the film (one per part).
  *  parallax – when the film ends it leaves FASTER (×1.65) than layer 2 scrolls in; [data-speed] blocks inside layer 2 lag.
@@ -11,6 +13,7 @@
  * Smooth scroll is Lenis with the same settings as the home and About pages. Returns a cleanup for client navigation.
  */
 import Lenis from '@studio-freight/lenis';
+import { FRAME_SETS } from './frames';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
@@ -103,8 +106,18 @@ export function initFilm(ctx: Ctx) {
   const loader = $('#sp-loader');
   const titleEl = $('.sp-hero__word');
 
-  const SET = Math.min(screen.width, innerWidth) < 900 ? 'm' : 'd'; // 960 px frames on phones, 1600 px on desktop
-  const PX_PER_FRAME = SET === 'm' ? 6 : 9;
+  const phone = Math.min(screen.width, innerWidth) < 900;
+  const present = (set: 'd' | 'm') => {
+    const a = new Uint8Array(FRAME_COUNT);
+    for (const [from, to] of FRAME_SETS[set]) for (let n = from; n <= Math.min(to, FRAME_COUNT); n++) a[n - 1] = 1;
+    return a;
+  };
+  const total = (a: Uint8Array) => a.reduce((n, x) => n + x, 0);
+  const inD = present('d'), inM = present('m');
+  // 1600 px on desktop only if that set is at least as complete as the 960 px one (mixing sets would flicker sharp/soft)
+  const SET: 'd' | 'm' = !phone && total(inD) >= total(inM) ? 'd' : 'm';
+  const exists = SET === 'd' ? inD : inM;
+  const PX_PER_FRAME = phone ? 6 : 9;
   const framePath = (i: number) => `/sirpi/frames/${SET}/${String(i + 1).padStart(4, '0')}.webp`;
 
   /* ── loader: hold scrolling until the opening frames and a coarse pass are in ── */
@@ -129,10 +142,11 @@ export function initFilm(ctx: Ctx) {
   const ready = new Uint8Array(FRAME_COUNT);
   const queued = new Uint8Array(FRAME_COUNT);
   const queue: number[] = [];
-  const push = (i: number) => { if (i < FRAME_COUNT && !queued[i]) { queued[i] = 1; queue.push(i); } };
+  const push = (i: number) => { if (i < FRAME_COUNT && exists[i] && !queued[i]) { queued[i] = 1; queue.push(i); } };
   for (let i = 0; i < 90; i++) push(i);
-  for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < FRAME_COUNT; i += step) push(i);
-  const GATE = queue.indexOf(16 * Math.floor((FRAME_COUNT - 1) / 16)) + 1;
+  for (let i = 0; i < FRAME_COUNT; i += 16) push(i);
+  const GATE = Math.max(1, queue.length); // opening frames + the coarse pass
+  for (const step of [8, 4, 2, 1]) for (let i = 0; i < FRAME_COUNT; i += step) push(i);
   let loadedCount = 0;
   let current = 0;
   const loaderBar = $('#sp-loaderBar');
@@ -162,17 +176,11 @@ export function initFilm(ctx: Ctx) {
   for (let k = 0; k < 8; k++) loadNext();
   later(release, 15000); // never hold the page hostage on a slow network
 
-  const nearestReady = (i: number) => {
-    if (ready[i]) return i;
-    for (let d = 1; d < FRAME_COUNT; d++) {
-      if (i - d >= 0 && ready[i - d]) return i - d;
-      if (i + d < FRAME_COUNT && ready[i + d]) return i + d;
-    }
-    return -1;
-  };
+  const prevReady = (i: number) => { for (let k = Math.min(i, FRAME_COUNT - 1); k >= 0; k--) if (ready[k]) return k; return -1; };
+  const nextReady = (i: number) => { for (let k = Math.max(i, 0); k < FRAME_COUNT; k++) if (ready[k]) return k; return -1; };
 
   /* ── canvas ── */
-  let cw = 0, ch = 0, drawn = -1;
+  let cw = 0, ch = 0, drawn = -1, drawnKey = '';
   let titleAlpha = 1, titleAt = -1;
   function drawTitle() {
     if (titleAlpha <= 0.001 || !titleEl) return;
@@ -190,17 +198,33 @@ export function initFilm(ctx: Ctx) {
     c2d.fillText(titleEl.textContent || '', r.left * dpr, r.bottom * dpr - size * 0.06);
     c2d.restore();
   }
-  function drawFrame(want: number, force = false) {
-    const i = nearestReady(want);
-    if (i < 0) return;
-    if (i === drawn && !force) return;
-    drawn = i;
-    const img = frames[i];
-    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+  function paint(img: HTMLImageElement, alpha: number, zoom: number) {
+    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight) * zoom;
     const w = img.naturalWidth * s, h = img.naturalHeight * s;
+    c2d.globalAlpha = alpha;
+    c2d.drawImage(img, (cw - w) / 2, (ch - h) * 0.4, w, h);
+    c2d.globalAlpha = 1;
+  }
+  /** draws frame `want` (fractional while scrubbing); through a gap, dissolves between the frames on either side */
+  function drawFrame(want: number, force = false) {
+    const k = Math.round(want);
+    let a = k, b = k, t = 0;
+    if (!ready[k]) {
+      a = prevReady(k); b = nextReady(k);
+      if (a < 0) a = b;
+      if (b < 0) b = a;
+      if (a < 0) return;
+      t = a === b ? 0 : clamp((want - a) / (b - a));
+    }
+    const key = `${a}:${b}:${Math.round(t * 240)}`;
+    if (key === drawnKey && !force) return;
+    drawnKey = key;
+    drawn = k;
+    const zoom = 1 + 0.035 * Math.sin(Math.PI * t); // a gentle push-in across the gap, back to 1 at both ends
     c2d.fillStyle = '#efede8';
     c2d.fillRect(0, 0, cw, ch);
-    c2d.drawImage(img, (cw - w) / 2, (ch - h) * 0.4, w, h);
+    paint(frames[a], 1, zoom);
+    if (b !== a && t > 0.002) paint(frames[b], t, zoom);
     drawTitle();
   }
   function sizeCanvas() {
@@ -239,7 +263,7 @@ export function initFilm(ctx: Ctx) {
     const tA = clamp(1 - p / 0.05);
     const titleChanged = (tA > 0.001 && Math.abs(p - titleAt) > 0.0002) || Math.abs(tA - titleAlpha) > 0.002;
     titleAlpha = tA; titleAt = p;
-    drawFrame(Math.round(current), titleChanged);
+    drawFrame(current, titleChanged);
 
     // 2) story beats
     for (const b of beats) {

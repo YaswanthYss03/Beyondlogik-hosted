@@ -3,8 +3,8 @@ title: 25 billion payments a month: what UPI teaches about digital infrastructur
 subtitle: India's Unified Payments Interface set another record in October 2026. Why it scaled, how it works, and the lessons for anyone building shared digital systems.
 date: 2026-11-11
 topic: Tech & society
-cover: /img/insight-upi.webp
-coverAlt: A phone showing a QR code to scan and pay, a payment-successful card, and a card reading 25 bn+ UPI payments in October 2026
+cover: /img/blog/upi.jpg
+coverAlt: A Kolkata street with a digital-payments stall under a branded umbrella
 ---
 
 A tea stall, a metro ticket, a phone recharge, rent sent to a landlord: in India, all of them increasingly happen the same way. Scan a QR code, enter a PIN, done.
@@ -64,3 +64,5 @@ UPI shows what happens when a country treats payments as shared digital infrastr
 - [UPI hits record 25.47 bn transactions in October](https://india.entrepreneur.com/) – Entrepreneur India
 - [UPI processes 21,860 crore transactions in FY26](https://www.businesstoday.in/india/story/upi-processes-21860-crore-transactions-in-fy26-peak-growth-seen-in-dec-jan-months-523412-2026-03-31) – Business Today
 - [India UPI transactions, August 2026](https://startuptalky.com/india-upi-transactions-august-2026-record-volume/) – StartupTalky
+
+*Cover photo: [Paytm And Airtel Stalls - GP Block Road - Sector V - Salt Lake City - Kolkata 2017-12-12 6237](https://commons.wikimedia.org/wiki/File:Paytm_And_Airtel_Stalls_-_GP_Block_Road_-_Sector_V_-_Salt_Lake_City_-_Kolkata_2017-12-12_6237.JPG) by Biswarup Ganguly, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0), via Wikimedia Commons. Cropped to 16:9.*

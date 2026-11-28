@@ -1,0 +1,2414 @@
+{
+ "title": "Creative branding agency for startups ✪ Outcrowd ✪ Creative branding, web design & development agency",
+ "docHeight": 19038,
+ "meta": [
+  [
+   "description",
+   "Outcrowd is a ➠ digital creative agency for startups that designs and develops great digital products ☑ We are creating branding, websites and mobile applications to deliver a great experience ✓"
+  ],
+  [
+   "og:title",
+   "Creative branding agency for startups ✪ Outcrowd ✪ Creative branding, web design & development agency"
+  ],
+  [
+   "og:description",
+   "Outcrowd is a ➠ digital creative agency for startups that designs and develops great digital products ☑ We are creating branding, websites and mobile applications to deliver a great experience ✓"
+  ],
+  [
+   "og:image",
+   "https://cdn.prod.website-files.com/667a7576e7e7ef3ba89b3f2a/66c5fa54f279c1be13cb813e_Opengraph.png"
+  ],
+  [
+   "twitter:title",
+   "Creative branding agency for startups ✪ Outcrowd ✪ Creative branding, web design & development agency"
+  ],
+  [
+   "twitter:description",
+   "Outcrowd is a ➠ digital creative agency for startups that designs and develops great digital products ☑ We are creating branding, websites and mobile applications to deliver a great experience ✓"
+  ],
+  [
+   "twitter:image",
+   "https://cdn.prod.website-files.com/667a7576e7e7ef3ba89b3f2a/66c5fa54f279c1be13cb813e_Opengraph.png"
+  ],
+  [
+   "og:type",
+   "website"
+  ],
+  [
+   "twitter:card",
+   "summary_large_image"
+  ],
+  [
+   "viewport",
+   "width=device-width, initial-scale=1"
+  ]
+ ],
+ "cssVars": {
+  "--dark-black-900": "#080808",
+  "--dark-black": "#191919",
+  "--white": "white",
+  "--rich-width": "92%",
+  "--dark-black-400": "#9c9c9c",
+  "--dark-black-500": "#616261",
+  "--black": "black",
+  "--dark-black-300": "#e6e6e6",
+  "--dark-black-600": "#3e3e3e",
+  "--dark-black-100": "#fafafa",
+  "--new-neutral-700": "#404040",
+  "--new-neutral-500": "#737373",
+  "--violet": "#8a5cff"
+ },
+ "body": {
+  "font": "\"Itcavantgardestd Md\", sans-serif",
+  "size": "14.4px",
+  "lh": "18px",
+  "weight": "500",
+  "color": "#333333",
+  "bg": "#ffffff"
+ },
+ "sections": [
+  {
+   "tag": "div",
+   "cls": "page-wrapper dark",
+   "id": "",
+   "top": 0,
+   "h": 19038,
+   "w": 1440,
+   "bg": "#080808",
+   "bgImg": "none",
+   "pad": "0px",
+   "display": "block",
+   "pos": "relative",
+   "text": "Cases Cases Service Service Blog Blog About us About us Book a call Contact Digital brand design agency Design"
+  },
+  {
+   "tag": "img",
+   "cls": "light",
+   "id": "",
+   "top": 0,
+   "h": 781,
+   "w": 1368,
+   "bg": "#000000 @0",
+   "bgImg": "none",
+   "pad": "0px",
+   "display": "block",
+   "pos": "absolute",
+   "text": ""
+  },
+  {
+   "tag": "main",
+   "cls": "main",
+   "id": "",
+   "top": 0,
+   "h": 18594,
+   "w": 1440,
+   "bg": "#000000 @0",
+   "bgImg": "none",
+   "pad": "0px",
+   "display": "block",
+   "pos": "relative",
+   "text": "Digital brand design agency Design & Brand Acceleration for SaaS Startups We prove, design, implement, and mar"
+  },
+  {
+   "tag": "footer",
+   "cls": "footer",
+   "id": "",
+   "top": 18594,
+   "h": 444,
+   "w": 1440,
+   "bg": "#080808",
+   "bgImg": "none",
+   "pad": "86.4px 0px 28.8px",
+   "display": "block",
+   "pos": "relative",
+   "text": "Cases Cases Fitonist Fitonist Brainforest Brainforest Cybervergent Cybervergent Nopan Nopan Ramos Ramos Servic"
+  }
+ ],
+ "typography": [
+  {
+   "k": "div|Itcavantgardestd Md|14px|500|18px|normal|#ffffff|none",
+   "n": 23,
+   "sample": "Cases",
+   "cls": "footer-nav-link"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|15.984px|500|15.984px|normal|#080808|none",
+   "n": 14,
+   "sample": "Case study",
+   "cls": "btn-text-secondary"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|18px|500|23.4px|normal|#737373|none",
+   "n": 14,
+   "sample": "Fitonist",
+   "cls": "awards-desc-1"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|14px|500|18px|normal|#737373|none",
+   "n": 13,
+   "sample": "Fitonist",
+   "cls": "footer-nav-link"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|18.9999px|500|23.4px|normal|#080808|none",
+   "n": 12,
+   "sample": "Magnus Sigurbjornsson",
+   "cls": "body-b2"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|15.984px|500|18px|normal|#737373|none",
+   "n": 12,
+   "sample": "COO",
+   "cls": "body-b4"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|112px|500|57.12px|-11.2px|#080808|none",
+   "n": 12,
+   "sample": "5.0",
+   "cls": "raiting-data"
+  },
+  {
+   "k": "h5|Itcavantgardestd Md|22px|500|29.92px|normal|#080808|none",
+   "n": 12,
+   "sample": "\"The company was very professional.\"",
+   "cls": "heading-5"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|24px|500|28.5601px|normal|#ffffff|none",
+   "n": 11,
+   "sample": "How long does it take to get started?",
+   "cls": "faq-question-label"
+  },
+  {
+   "k": "p|Itcavantgardestd Md|14.4px|500|20.16px|normal|#737373|none",
+   "n": 11,
+   "sample": "Our turnaround is lightning-fast. Just one week from signing",
+   "cls": "faq-answer-p"
+  },
+  {
+   "k": "h5|Itcavantgardestd Md|31.9968px|500|34.2px|normal|#ffffff|none",
+   "n": 7,
+   "sample": "Awwwards",
+   "cls": "heading-5"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|18px|500|23.4px|normal|#ffffff|none",
+   "n": 7,
+   "sample": "Site of the Day",
+   "cls": "awards-desc-2"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|18px|500|27.9px|normal|#737373|none",
+   "n": 6,
+   "sample": "This is POC stage. You have a hypothetical product idea, you",
+   "cls": "cases-cards-left-item-text"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|14.4px|500|18px|normal|#333333|none",
+   "n": 6,
+   "sample": "Pre-seed Bootstrapped",
+   "cls": "card-case-bot-item-heading"
+  },
+  {
+   "k": "h4|Itcavantgardestd Md|45.9999px|500|50.4px|normal|#ffffff|none",
+   "n": 6,
+   "sample": "Brand Strategy",
+   "cls": "service-card-title"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|15.9984px|500|23.9976px|normal|#737373|none",
+   "n": 6,
+   "sample": "We establish comprehensive product-market fit hypotheses, va",
+   "cls": "service-card-desc"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|32px|500|38.4px|normal|#080808|none",
+   "n": 6,
+   "sample": "Brainforest",
+   "cls": "startup-name"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|15.984px|500|23.017px|normal|#737373|none",
+   "n": 6,
+   "sample": "Outcrowd partnered with Brainforest, an AI-powered productiv",
+   "cls": "startup-desc"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|14px|500|14px|normal|#ffffff|none",
+   "n": 5,
+   "sample": "Book a call",
+   "cls": "btn-text"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|14px|500|18px|normal|#9c9c9c|none",
+   "n": 4,
+   "sample": "Cases",
+   "cls": "footer-nav-link"
+  },
+  {
+   "k": "h2|Itcavantgardestd Md|112px|500|76.16px|-1.12694px|#ffffff|none",
+   "n": 4,
+   "sample": "$300m",
+   "cls": "card-hero-heading"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|15.984px|500|22.3776px|normal|#737373|none",
+   "n": 4,
+   "sample": "In funding clients raised owing to our design work",
+   "cls": "card-hero-desc"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|18px|500|18px|normal|#ffffff|none",
+   "n": 3,
+   "sample": "Digital brand design agency",
+   "cls": "tag-text"
+  },
+  {
+   "k": "h3|Itcavantgardestd Md|45.9999px|500|53.8199px|normal|#ffffff|none",
+   "n": 3,
+   "sample": "Pre-seed Bootstrapped",
+   "cls": "cases-cards-left-item-heading"
+  },
+  {
+   "k": "span|Itcavantgardestd Md|18px|500|27.9px|normal|#ffffff|none",
+   "n": 3,
+   "sample": "More than 40%",
+   "cls": "text-color-white"
+  },
+  {
+   "k": "span|Itcavantgardestd Md|14.4px|500|18px|normal|#ffffff|none",
+   "n": 3,
+   "sample": "More than 40%",
+   "cls": "text-color-white"
+  },
+  {
+   "k": "h2|Itcavantgardestd Md|63.936px|500|63.936px|normal|#080808|none",
+   "n": 3,
+   "sample": "Clients speak out",
+   "cls": "heading-2"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|24px|500|30.0001px|normal|#ffffff|none",
+   "n": 3,
+   "sample": "From Confusing UX to Market Traction: Redesigning a Complex ",
+   "cls": "haeding-blog"
+  },
+  {
+   "k": "h2|Itcavantgardestd Md|63.936px|500|63.936px|normal|#ffffff|none",
+   "n": 2,
+   "sample": "Awards for digital innovation",
+   "cls": "heading-2"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|15.984px|500|15.984px|normal|#ffffff|none",
+   "n": 2,
+   "sample": "View more",
+   "cls": "btn-text-secondary"
+  },
+  {
+   "k": "a|Itcavantgardestd Md|14.4px|500|20.16px|normal|#8a5cff|none",
+   "n": 2,
+   "sample": "hello@outcrowd.io",
+   "cls": "faq-link"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|21.6px|500|18px|normal|#ffffff|none",
+   "n": 2,
+   "sample": "Write us",
+   "cls": "btn-text"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|16.2px|500|25.2px|normal|#a3a3a3|none",
+   "n": 2,
+   "sample": "Copyright © 2025 Outcrowd Inc. All rights reserved.",
+   "cls": "copy"
+  },
+  {
+   "k": "h1|Itcavantgardestd Md|63.936px|500|63.936px|-0.639936px|#ffffff|none",
+   "n": 1,
+   "sample": "Design & Brand Acceleration for SaaS Startups",
+   "cls": "heading-hero"
+  },
+  {
+   "k": "h2|Itcavantgardestd Md|63.9999px|500|69.1199px|-1.19995px|#ffffff|none",
+   "n": 1,
+   "sample": "Stages of startup development",
+   "cls": "case-heading"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|18px|500|25.2px|normal|#737373|none",
+   "n": 1,
+   "sample": "Examples of our most common engagement models into early-sta",
+   "cls": "b1"
+  },
+  {
+   "k": "h2|Itcavantgardestd Md|140px|500|126px|normal|#ffffff|none",
+   "n": 1,
+   "sample": "Services",
+   "cls": "section-name"
+  },
+  {
+   "k": "p|Itcavantgardestd Md|20px|500|28px|normal|#737373|none",
+   "n": 1,
+   "sample": "Whether you need a full-scale IT partner to define the roadm",
+   "cls": "b1"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|26.0001px|500|36.4001px|normal|#ffffff|none",
+   "n": 1,
+   "sample": "Instead of a request which sounds like “I need a website”, w",
+   "cls": "b1"
+  },
+  {
+   "k": "h3|Itcavantgardestd Md|31.968px|500|38.88px|normal|#080808|none",
+   "n": 1,
+   "sample": "Our design thinking is recognised by enterprises we cooperat",
+   "cls": "brands-heading"
+  },
+  {
+   "k": "h5|Itcavantgardestd Md|24px|500|27px|normal|#080808|none",
+   "n": 1,
+   "sample": "70+ reviews",
+   "cls": "heading-7"
+  },
+  {
+   "k": "h3|Itcavantgardestd Md|56px|500|56px|normal|#ffffff|none",
+   "n": 1,
+   "sample": "Questions and Answers",
+   "cls": "heading-3"
+  },
+  {
+   "k": "h2|Itcavantgardestd Md|112.032px|500|108.671px|-2.00002px|#ffffff|none",
+   "n": 1,
+   "sample": "Innovate with us",
+   "cls": "cta-heading"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|18px|500|27.936px|normal|#737373|none",
+   "n": 1,
+   "sample": "Our creative solutions have helped clients raise $100+ mln a",
+   "cls": "b1"
+  },
+  {
+   "k": "a|Itcavantgardestd Md|46.08px|500|55.296px|normal|#ffffff|none",
+   "n": 1,
+   "sample": "hello@outcrowd.io",
+   "cls": "email-link"
+  },
+  {
+   "k": "div|Itcavantgardestd Md|14.112px|500|19.7568px|normal|#737373|none",
+   "n": 1,
+   "sample": "By clicking “Accept All Cookies”, you agree to the storing o",
+   "cls": "fs-cc-banner_text"
+  },
+  {
+   "k": "a|Itcavantgardestd Md|14.112px|500|19.7568px|normal|#191919|none",
+   "n": 1,
+   "sample": "Deny all",
+   "cls": "fs-cc-banner_button"
+  },
+  {
+   "k": "a|Itcavantgardestd Md|14.112px|500|19.7568px|normal|#ffffff|none",
+   "n": 1,
+   "sample": "Accept",
+   "cls": "fs-cc-banner_button"
+  }
+ ],
+ "textColors": [
+  [
+   "#ffffff",
+   92
+  ],
+  [
+   "#737373",
+   76
+  ],
+  [
+   "#080808",
+   61
+  ],
+  [
+   "#333333",
+   6
+  ],
+  [
+   "#9c9c9c",
+   4
+  ],
+  [
+   "#8a5cff",
+   2
+  ],
+  [
+   "#a3a3a3",
+   2
+  ],
+  [
+   "#191919",
+   1
+  ]
+ ],
+ "bgColors": [
+  [
+   "#ffffff",
+   25
+  ],
+  [
+   "#171717",
+   19
+  ],
+  [
+   "#fe4a23",
+   13
+  ],
+  [
+   "#774dff",
+   12
+  ],
+  [
+   "#f5f5f5",
+   12
+  ],
+  [
+   "#080808",
+   7
+  ],
+  [
+   "#101010",
+   7
+  ],
+  [
+   "#737373",
+   6
+  ],
+  [
+   "#404040",
+   5
+  ],
+  [
+   "#262626",
+   5
+  ],
+  [
+   "#191919",
+   1
+  ],
+  [
+   "#fe4a22",
+   1
+  ],
+  [
+   "#0066cc",
+   1
+  ]
+ ],
+ "headings": [
+  {
+   "tag": "H1",
+   "text": "Design & Brand Acceleration for SaaS Startups",
+   "top": 231,
+   "left": 418,
+   "w": 605,
+   "size": "63.936px",
+   "weight": "500",
+   "lh": "63.936px",
+   "ls": "-0.639936px",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H2",
+   "text": "We prove, design, implement, and market your idea with absolute transparency and efficiency in it's ",
+   "top": 2190,
+   "left": 408,
+   "w": 625,
+   "size": "45.9999px",
+   "weight": "500",
+   "lh": "54.2799px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H2",
+   "text": "$300m",
+   "top": 2625,
+   "left": -177,
+   "w": 359,
+   "size": "112px",
+   "weight": "500",
+   "lh": "76.16px",
+   "ls": "-1.12694px",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H2",
+   "text": "60+",
+   "top": 2653,
+   "left": 1187,
+   "w": 210,
+   "size": "112px",
+   "weight": "500",
+   "lh": "76.16px",
+   "ls": "-1.12694px",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H2",
+   "text": "100M",
+   "top": 3094,
+   "left": -74,
+   "w": 297,
+   "size": "112px",
+   "weight": "500",
+   "lh": "76.16px",
+   "ls": "-1.12694px",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H2",
+   "text": "24%",
+   "top": 3096,
+   "left": 1197,
+   "w": 227,
+   "size": "112px",
+   "weight": "500",
+   "lh": "76.16px",
+   "ls": "-1.12694px",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H2",
+   "text": "Stages of startup development",
+   "top": 3505,
+   "left": 413,
+   "w": 615,
+   "size": "63.9999px",
+   "weight": "500",
+   "lh": "69.1199px",
+   "ls": "-1.19995px",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H2",
+   "text": "Stages of startup development",
+   "top": 0,
+   "left": 0,
+   "w": 0,
+   "size": "63.9999px",
+   "weight": "500",
+   "lh": "69.1199px",
+   "ls": "-1.19995px",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H3",
+   "text": "Pre-seed Bootstrapped",
+   "top": 3897,
+   "left": 160,
+   "w": 453,
+   "size": "45.9999px",
+   "weight": "500",
+   "lh": "53.8199px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H3",
+   "text": "Seed",
+   "top": 4563,
+   "left": 160,
+   "w": 453,
+   "size": "45.9999px",
+   "weight": "500",
+   "lh": "53.8199px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H3",
+   "text": "Series A",
+   "top": 5203,
+   "left": 160,
+   "w": 453,
+   "size": "45.9999px",
+   "weight": "500",
+   "lh": "53.8199px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H2",
+   "text": "Services",
+   "top": 6884,
+   "left": 162,
+   "w": 1116,
+   "size": "140px",
+   "weight": "500",
+   "lh": "126px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H4",
+   "text": "Brand Strategy",
+   "top": 7873,
+   "left": 273,
+   "w": 362,
+   "size": "45.9999px",
+   "weight": "500",
+   "lh": "50.4px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H4",
+   "text": "Brand Visual",
+   "top": 7880,
+   "left": 806,
+   "w": 362,
+   "size": "45.9999px",
+   "weight": "500",
+   "lh": "50.4px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H4",
+   "text": "Platforms",
+   "top": 8509,
+   "left": 273,
+   "w": 362,
+   "size": "45.9999px",
+   "weight": "500",
+   "lh": "50.4px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H4",
+   "text": "Website",
+   "top": 8411,
+   "left": 806,
+   "w": 362,
+   "size": "45.9999px",
+   "weight": "500",
+   "lh": "50.4px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H4",
+   "text": "Mobile Apps",
+   "top": 9063,
+   "left": 273,
+   "w": 362,
+   "size": "45.9999px",
+   "weight": "500",
+   "lh": "50.4px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H4",
+   "text": "Development",
+   "top": 8984,
+   "left": 806,
+   "w": 362,
+   "size": "45.9999px",
+   "weight": "500",
+   "lh": "50.4px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H3",
+   "text": "Our design thinking is recognised by enterprises we cooperated with",
+   "top": 9966,
+   "left": 425,
+   "w": 590,
+   "size": "31.968px",
+   "weight": "500",
+   "lh": "38.88px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#080808"
+  },
+  {
+   "tag": "H3",
+   "text": "We think about the big picture and focus primarily on your product’s funding & business success. ‍ W",
+   "top": 11038,
+   "left": 424,
+   "w": 634,
+   "size": "31.9968px",
+   "weight": "500",
+   "lh": "39.996px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#191919"
+  },
+  {
+   "tag": "H2",
+   "text": "Clients speak out",
+   "top": 12531,
+   "left": 452,
+   "w": 536,
+   "size": "63.936px",
+   "weight": "500",
+   "lh": "63.936px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#080808"
+  },
+  {
+   "tag": "H2",
+   "text": "about us",
+   "top": 12593,
+   "left": 491,
+   "w": 281,
+   "size": "63.936px",
+   "weight": "500",
+   "lh": "63.936px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#080808"
+  },
+  {
+   "tag": "H2",
+   "text": "on",
+   "top": 12593,
+   "left": 788,
+   "w": 83,
+   "size": "63.936px",
+   "weight": "500",
+   "lh": "63.936px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#080808"
+  },
+  {
+   "tag": "H2",
+   "text": "Awards for digital innovation",
+   "top": 13678,
+   "left": 324,
+   "w": 792,
+   "size": "63.936px",
+   "weight": "500",
+   "lh": "63.936px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H2",
+   "text": "Our News",
+   "top": 14956,
+   "left": 324,
+   "w": 792,
+   "size": "63.936px",
+   "weight": "500",
+   "lh": "63.936px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H3",
+   "text": "Questions and Answers",
+   "top": 16255,
+   "left": 72,
+   "w": 1296,
+   "size": "56px",
+   "weight": "500",
+   "lh": "56px",
+   "ls": "normal",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  },
+  {
+   "tag": "H2",
+   "text": "Innovate with us",
+   "top": 17979,
+   "left": 115,
+   "w": 477,
+   "size": "112.032px",
+   "weight": "500",
+   "lh": "108.671px",
+   "ls": "-2.00002px",
+   "font": "\"Itcavantgardestd Md\"",
+   "color": "#ffffff"
+  }
+ ],
+ "buttons": [
+  {
+   "cls": "btn-secondary m-2-3 w-inline-block",
+   "text": "Case study\nCase study",
+   "top": 11728,
+   "left": 127,
+   "w": 145,
+   "h": 40,
+   "bg": "#000000 @0",
+   "color": "#080808",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(8, 8, 8)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "15.984px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "btn-secondary m-2-3 w-inline-block",
+   "text": "Case study\nCase study",
+   "top": 11728,
+   "left": 542,
+   "w": 145,
+   "h": 40,
+   "bg": "#000000 @0",
+   "color": "#080808",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(8, 8, 8)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "15.984px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "btn-secondary m-2-3 w-inline-block",
+   "text": "Case study\nCase study",
+   "top": 11728,
+   "left": 956,
+   "w": 145,
+   "h": 40,
+   "bg": "#000000 @0",
+   "color": "#080808",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(8, 8, 8)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "15.984px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "btn-secondary m-2-3 w-inline-block",
+   "text": "Case study\nCase study",
+   "top": 12124,
+   "left": 127,
+   "w": 145,
+   "h": 40,
+   "bg": "#000000 @0",
+   "color": "#080808",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(8, 8, 8)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "15.984px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "btn-secondary m-2-3 w-inline-block",
+   "text": "Case study\nCase study",
+   "top": 12124,
+   "left": 542,
+   "w": 145,
+   "h": 40,
+   "bg": "#000000 @0",
+   "color": "#080808",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(8, 8, 8)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "15.984px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "btn-secondary m-2-3 w-inline-block",
+   "text": "Case study\nCase study",
+   "top": 12147,
+   "left": 956,
+   "w": 145,
+   "h": 40,
+   "bg": "#000000 @0",
+   "color": "#080808",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(8, 8, 8)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "15.984px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "btn-secondary clutch w-inline-block",
+   "text": "View more on Clutch\nView more on Clutch",
+   "top": 13240,
+   "left": 598,
+   "w": 245,
+   "h": 40,
+   "bg": "#000000 @0",
+   "color": "#080808",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(8, 8, 8)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "15.984px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "btn-secondary news w-inline-block",
+   "text": "View more\nView more",
+   "top": 15883,
+   "left": 629,
+   "w": 181,
+   "h": 40,
+   "bg": "#000000 @0",
+   "color": "#ffffff",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(255, 255, 255)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "15.984px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "section is-cta",
+   "text": "Innovate with us\nOur creative solutions ",
+   "top": 17655,
+   "left": 0,
+   "w": 1440,
+   "h": 939,
+   "bg": "#080808",
+   "color": "#333333",
+   "radius": "0px",
+   "pad": "230.4px 0px 8.64px",
+   "border": "0px none rgb(51, 51, 51)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "14.4px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "container is-cta",
+   "text": "Innovate with us\nOur creative solutions ",
+   "top": 17885,
+   "left": 53,
+   "w": 1333,
+   "h": 700,
+   "bg": "#000000 @0",
+   "color": "#333333",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(51, 51, 51)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "14.4px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "cta-wrap",
+   "text": "Innovate with us\nOur creative solutions ",
+   "top": 17885,
+   "left": 53,
+   "w": 1333,
+   "h": 700,
+   "bg": "#000000 @0",
+   "color": "#333333",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(51, 51, 51)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "14.4px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "cta-card-wrapper",
+   "text": "Innovate with us\nOur creative solutions ",
+   "top": 17885,
+   "left": 53,
+   "w": 1332,
+   "h": 700,
+   "bg": "#000000 @0",
+   "color": "#333333",
+   "radius": "27.072px",
+   "pad": "1.3104px",
+   "border": "0px none rgb(51, 51, 51)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "14.4px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "cta-card",
+   "text": "Innovate with us\nOur creative solutions ",
+   "top": 17887,
+   "left": 55,
+   "w": 1329,
+   "h": 697,
+   "bg": "#101010",
+   "color": "#333333",
+   "radius": "27.144px",
+   "pad": "92.592px 0px 31.968px 60.048px",
+   "border": "0px none rgba(255, 255, 255, 0.1)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "14.4px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "cta-left",
+   "text": "Innovate with us\nOur creative solutions ",
+   "top": 17979,
+   "left": 115,
+   "w": 477,
+   "h": 524,
+   "bg": "#000000 @0",
+   "color": "#333333",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(51, 51, 51)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "14.4px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "cta-heading",
+   "text": "Innovate with us",
+   "top": 17979,
+   "left": 115,
+   "w": 477,
+   "h": 217,
+   "bg": "#000000 @0",
+   "color": "#ffffff",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(255, 255, 255)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "112.032px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "cta-btn-wrap",
+   "text": "Write us\nBook a call",
+   "top": 18417,
+   "left": 115,
+   "w": 477,
+   "h": 86,
+   "bg": "#000000 @0",
+   "color": "#333333",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(51, 51, 51)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "14.4px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "nav_link-cta orange w-inline-block",
+   "text": "Write us",
+   "top": 18413,
+   "left": 112,
+   "w": 200,
+   "h": 93,
+   "bg": "#000000 @0",
+   "color": "#ffffff",
+   "radius": "15.9984px",
+   "pad": "0px",
+   "border": "0px none rgb(0, 0, 0)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "21.6px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "nav_link-cta violet",
+   "text": "Book a call",
+   "top": 18413,
+   "left": 321,
+   "w": 229,
+   "h": 94,
+   "bg": "#404040",
+   "color": "#ffffff",
+   "radius": "15.9984px",
+   "pad": "40.32px 54.72px 35.28px",
+   "border": "0px none rgb(255, 255, 255)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "21.6px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "cta-right",
+   "text": "",
+   "top": 17979,
+   "left": 822,
+   "w": 562,
+   "h": 610,
+   "bg": "#000000 @0",
+   "color": "#333333",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(51, 51, 51)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "14.4px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "cta-img",
+   "text": "",
+   "top": 17979,
+   "left": 822,
+   "w": 562,
+   "h": 610,
+   "bg": "#000000 @0",
+   "color": "#333333",
+   "radius": "0px",
+   "pad": "0px",
+   "border": "0px none rgb(51, 51, 51)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "14.4px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "fs-cc-banner_button fs-cc-button-alt w-button",
+   "text": "Deny all",
+   "top": 783,
+   "left": 1185,
+   "w": 101,
+   "h": 49,
+   "bg": "#ffffff",
+   "color": "#191919",
+   "radius": "8.064px",
+   "pad": "15.84px 21.024px 11.52px",
+   "border": "1px solid rgb(25, 25, 25)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "14.112px",
+   "weight": "500",
+   "shadow": "none"
+  },
+  {
+   "cls": "fs-cc-banner_button w-button",
+   "text": "Accept",
+   "top": 783,
+   "left": 1298,
+   "w": 94,
+   "h": 49,
+   "bg": "#fe4a22",
+   "color": "#ffffff",
+   "radius": "8.064px",
+   "pad": "15.84px 21.024px 11.52px",
+   "border": "1px solid rgb(254, 74, 34)",
+   "font": "\"Itcavantgardestd Md\"",
+   "size": "14.112px",
+   "weight": "500",
+   "shadow": "none"
+  }
+ ],
+ "nav": {
+  "cls": "nav-wrap",
+  "h": 0,
+  "pos": "static",
+  "bg": "#000000 @0",
+  "pad": "0px",
+  "text": "Cases Cases Service Service Blog Blog About us About us Book a call Contact",
+  "blur": "none"
+ },
+ "containers": [
+  "preloader-wrapper | max-w:none | w:1440 | pad:0px",
+  "reloader-container | max-w:none | w:0 | pad:0px",
+  "prelaoder-logo-wrapper | max-w:none | w:0 | pad:0px",
+  "page-wrapper | max-w:none | w:1440 | pad:0px",
+  "header-wrapper | max-w:none | w:1008 | pad:15.984px",
+  "container | max-w:100% | w:1440 | pad:0px",
+  "container | max-w:1440px | w:1440 | pad:0px",
+  "stats-card-wrapper | max-w:none | w:569 | pad:1.44px",
+  "container | max-w:1116px | w:1116 | pad:0px",
+  "container | max-w:1425.6px | w:1426 | pad:0px",
+  "container | max-w:1368px | w:1368 | pad:0px",
+  "swiper-wrapper | max-w:none | w:1368 | pad:0px",
+  "collection-list-wrapper-2 | max-w:none | w:572 | pad:0px",
+  "collection-list-wrapper | max-w:none | w:738 | pad:0px",
+  "container | max-w:1296px | w:1296 | pad:0px",
+  "container | max-w:1333.44px | w:1333 | pad:0px",
+  "cta-card-wrapper | max-w:none | w:1332 | pad:1.3104px",
+  "container | max-w:1332px | w:1332 | pad:0px",
+  "fs-cc-banner_container | max-w:100% | w:613 | pad:0px",
+  "fs-cc-banner_buttons-wrapper | max-w:none | w:206 | pad:0px"
+ ],
+ "imgs": [
+  {
+   "src": "66c5abcb1c03eb30625c251c_Group-p-1600.webp",
+   "w": 1368,
+   "h": 781,
+   "top": 0,
+   "left": 36,
+   "nat": "1440x821",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a6043f15171cfef875605c_dribbble-icon%201.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "20x21",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a60440bb21735987e1a061_Vector.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "24x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a6043fe2f6b52ee7d1d12a_ph_instagram-logo-fill.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a6043f6f3bdb0490b33e85_Social%20Icons.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "22x22",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a6043f8b939a6f0fde8e05_Vector-1.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "22x22",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b9b7b8ea25bbf68fbc72ee_hero-home-parallax.svg",
+   "w": 151,
+   "h": 151,
+   "top": 506,
+   "left": 1041,
+   "nat": "151x151",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a8e0a6898bcd8285ba40cc_hero-paralax-3.1.svg",
+   "w": 172,
+   "h": 46,
+   "top": 719,
+   "left": 1098,
+   "nat": "172x46",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a8e0c1603ea7019475e9ae_hero-paralax-5.svg",
+   "w": 66,
+   "h": 50,
+   "top": 492,
+   "left": 216,
+   "nat": "73x55",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a8ec38aff5a2579c7cb771_hero-paralax-set-6.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "0x0",
+   "alt": "",
+   "fit": "contain"
+  },
+  {
+   "src": "66a8e0b2aadf7c2841ba04a2_hero-paralax-4.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "0x0",
+   "alt": "",
+   "fit": "contain"
+  },
+  {
+   "src": "66a8e0da2e8d3fa142f7b939_Frame%20427320036.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "0x0",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a8dff469352b6206d9477a_hero-paralax-1.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "0x0",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66c83397d4e9225b89268b44_chat%20popup.webp",
+   "w": 245,
+   "h": 114,
+   "top": 2502,
+   "left": -27,
+   "nat": "481x109",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66c46332f4c126638f4aab2e_startup-1.webp",
+   "w": 702,
+   "h": 521,
+   "top": 3680,
+   "left": 827,
+   "nat": "1440x814",
+   "alt": "",
+   "fit": "contain"
+  },
+  {
+   "src": "66c46332e77197f7d0a36ead_startup-2.webp",
+   "w": 719,
+   "h": 626,
+   "top": 4037,
+   "left": 985,
+   "nat": "1440x814",
+   "alt": "",
+   "fit": "contain"
+  },
+  {
+   "src": "66c46332a94d7b4ba339bb39_startup-3.webp",
+   "w": 693,
+   "h": 693,
+   "top": 4342,
+   "left": 1281,
+   "nat": "1440x814",
+   "alt": "",
+   "fit": "contain"
+  },
+  {
+   "src": "66c46332f4c126638f4aab2e_startup-1.webp",
+   "w": 720,
+   "h": 407,
+   "top": 3993,
+   "left": 0,
+   "nat": "1440x814",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66c46332e77197f7d0a36ead_startup-2.webp",
+   "w": 720,
+   "h": 407,
+   "top": 4530,
+   "left": 0,
+   "nat": "1440x814",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66c46332a94d7b4ba339bb39_startup-3.webp",
+   "w": 720,
+   "h": 407,
+   "top": 5068,
+   "left": 0,
+   "nat": "1440x814",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b07d4f2bec93cba5a3d384_brand-line-2-1.svg",
+   "w": 118,
+   "h": 118,
+   "top": 8099,
+   "left": 746,
+   "nat": "128x128",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b07e4f4bec20016bbe1124_brand-line-1-color.svg",
+   "w": 118,
+   "h": 118,
+   "top": 8099,
+   "left": 746,
+   "nat": "128x128",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66c366f7d9ef5f478c9202b1_Group%20427320477.webp",
+   "w": 118,
+   "h": 118,
+   "top": 8099,
+   "left": 873,
+   "nat": "256x256",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b07d4f0961f661081c4f87_brand-line-2-3.svg",
+   "w": 118,
+   "h": 118,
+   "top": 8099,
+   "left": 999,
+   "nat": "128x128",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66c366f712b8e5005065e2f7_Group%20427320478.webp",
+   "w": 118,
+   "h": 118,
+   "top": 8099,
+   "left": 999,
+   "nat": "256x256",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b07dc410edead2c1e14b9f_Group%20427320476.webp",
+   "w": 118,
+   "h": 118,
+   "top": 8099,
+   "left": 1126,
+   "nat": "256x256",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b07d1c441fc462e761d231_brand-line-1-3.svg",
+   "w": 118,
+   "h": 118,
+   "top": 8224,
+   "left": 737,
+   "nat": "128x128",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b07d1c8064490bd29b4efa_brand-line-1-2.svg",
+   "w": 118,
+   "h": 118,
+   "top": 8224,
+   "left": 864,
+   "nat": "128x128",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b07e4f2ced01bc0bfbd3f8_brand-line-1-color3.svg",
+   "w": 118,
+   "h": 118,
+   "top": 8224,
+   "left": 864,
+   "nat": "128x128",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b07d1c423eba907f44c5c8_brand-line-1-1.svg",
+   "w": 118,
+   "h": 118,
+   "top": 8224,
+   "left": 991,
+   "nat": "128x128",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b07d1c8d9dac749b2813a9_brand-line-1-4.svg",
+   "w": 118,
+   "h": 118,
+   "top": 8224,
+   "left": 1118,
+   "nat": "128x128",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b07e4fbba83b5f8b2c5ac2_brand-line-1-color4.svg",
+   "w": 118,
+   "h": 118,
+   "top": 8224,
+   "left": 1118,
+   "nat": "128x128",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66f4fafa6da01e9c086c507e_brand-5.svg",
+   "w": 202,
+   "h": 169,
+   "top": 10186,
+   "left": 305,
+   "nat": "478x390",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66f4fafae2de07e06d1f1bb1_brand-4.svg",
+   "w": 304,
+   "h": 169,
+   "top": 10186,
+   "left": 780,
+   "nat": "704x390",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66f4fafa8f80679c4ae3e71c_brand-1.svg",
+   "w": 166,
+   "h": 166,
+   "top": 10542,
+   "left": 286,
+   "nat": "388x390",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66f4fafa294921d7ae181afc_brand-2.svg",
+   "w": 166,
+   "h": 166,
+   "top": 10542,
+   "left": 637,
+   "nat": "388x390",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66f4fb01c905e0766236e231_brand-3.svg",
+   "w": 166,
+   "h": 166,
+   "top": 10542,
+   "left": 988,
+   "nat": "388x390",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a0bd8c99476e28af3ad594_client-logo.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "0x0",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 11736,
+   "left": 238,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 11758,
+   "left": 216,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a0bd8c99476e28af3ad594_client-logo.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "0x0",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 11736,
+   "left": 652,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 11758,
+   "left": 631,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a0bd8c99476e28af3ad594_client-logo.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "0x0",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 11736,
+   "left": 1067,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 11758,
+   "left": 1045,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a0bd8c99476e28af3ad594_client-logo.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "0x0",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 12132,
+   "left": 238,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 12154,
+   "left": 216,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a0bd8c99476e28af3ad594_client-logo.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "0x0",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 12132,
+   "left": 652,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 12154,
+   "left": 631,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a0bd8c99476e28af3ad594_client-logo.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "0x0",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 12155,
+   "left": 1067,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 12177,
+   "left": 1045,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667a7576e7e7ef3ba89b3f7e_icon-clutch-small.svg",
+   "w": 56,
+   "h": 73,
+   "top": 12588,
+   "left": 893,
+   "nat": "62x62",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667a7576e7e7ef3ba89b3f80_clutch-full-icon.svg",
+   "w": 235,
+   "h": 76,
+   "top": 12584,
+   "left": 893,
+   "nat": "232x76",
+   "alt": "",
+   "fit": "cover"
+  },
+  {
+   "src": "667a7576e7e7ef3ba89b3f80_clutch-full-icon.svg",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "232x76",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667d7493097816a7e1c772a3_stars.svg",
+   "w": 105,
+   "h": 17,
+   "top": 12991,
+   "left": -1601,
+   "nat": "105x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667d7493097816a7e1c772a3_stars.svg",
+   "w": 105,
+   "h": 17,
+   "top": 12991,
+   "left": -989,
+   "nat": "105x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667d7493097816a7e1c772a3_stars.svg",
+   "w": 105,
+   "h": 17,
+   "top": 12991,
+   "left": -376,
+   "nat": "105x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667d7493097816a7e1c772a3_stars.svg",
+   "w": 105,
+   "h": 17,
+   "top": 12991,
+   "left": 236,
+   "nat": "105x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667d7493097816a7e1c772a3_stars.svg",
+   "w": 105,
+   "h": 17,
+   "top": 12991,
+   "left": 848,
+   "nat": "105x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667d7493097816a7e1c772a3_stars.svg",
+   "w": 105,
+   "h": 17,
+   "top": 12991,
+   "left": 1461,
+   "nat": "105x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667d7493097816a7e1c772a3_stars.svg",
+   "w": 105,
+   "h": 17,
+   "top": 12991,
+   "left": 2073,
+   "nat": "105x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667d7493097816a7e1c772a3_stars.svg",
+   "w": 105,
+   "h": 17,
+   "top": 12991,
+   "left": 2686,
+   "nat": "105x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667d7493097816a7e1c772a3_stars.svg",
+   "w": 105,
+   "h": 17,
+   "top": 12991,
+   "left": 3298,
+   "nat": "105x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667d7493097816a7e1c772a3_stars.svg",
+   "w": 105,
+   "h": 17,
+   "top": 12991,
+   "left": 3911,
+   "nat": "105x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667d7493097816a7e1c772a3_stars.svg",
+   "w": 105,
+   "h": 17,
+   "top": 12991,
+   "left": 4523,
+   "nat": "105x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667d7493097816a7e1c772a3_stars.svg",
+   "w": 105,
+   "h": 17,
+   "top": 12991,
+   "left": 5136,
+   "nat": "105x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 13248,
+   "left": 785,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b3422ed53279d232bcc13f_arrow-btn.svg",
+   "w": 24,
+   "h": 24,
+   "top": 13270,
+   "left": 764,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66d6faa2963f467f6f335e32_2544e904898d400486be5930400d3149-p-1600.webp",
+   "w": 82,
+   "h": 109,
+   "top": 13886,
+   "left": 1079,
+   "nat": "1440x1910",
+   "alt": "",
+   "fit": "cover"
+  },
+  {
+   "src": "66bf1bd4cd6a3ee4e33d1d59_Fitonist%20FOTD.webp",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "nat": "0x0",
+   "alt": "",
+   "fit": "cover"
+  },
+  {
+   "src": "66bf1bd56c4164cbdc412b3c_certificate-finance-able-hm.webp",
+   "w": 82,
+   "h": 116,
+   "top": 13992,
+   "left": 1079,
+   "nat": "234x330",
+   "alt": "",
+   "fit": "cover"
+  },
+  {
+   "src": "66bf1bd56f46a2e8ccd27fe3_FOTD%20Deed.webp",
+   "w": 82,
+   "h": 116,
+   "top": 14096,
+   "left": 1079,
+   "nat": "234x330",
+   "alt": "",
+   "fit": "cover"
+  },
+  {
+   "src": "66bf1bd5bc25c2a233ae8e23_Eventbeds%20cssda-wotd.webp",
+   "w": 82,
+   "h": 116,
+   "top": 14200,
+   "left": 1079,
+   "nat": "234x330",
+   "alt": "",
+   "fit": "cover"
+  },
+  {
+   "src": "66bf1bd55ee55250318c8ddb_certificate-mota-remote-platform-hm.webp",
+   "w": 82,
+   "h": 116,
+   "top": 14305,
+   "left": 1079,
+   "nat": "234x330",
+   "alt": "",
+   "fit": "cover"
+  },
+  {
+   "src": "66bf1bd5ca25cc45810b2e1b_DSTAFIN-cssda-wotd.webp",
+   "w": 82,
+   "h": 116,
+   "top": 14409,
+   "left": 1079,
+   "nat": "234x330",
+   "alt": "",
+   "fit": "cover"
+  },
+  {
+   "src": "66bf1bd5fda0ce5d67566799_KMBCH-cssda-wotd.webp",
+   "w": 82,
+   "h": 116,
+   "top": 14514,
+   "left": 1079,
+   "nat": "234x330",
+   "alt": "",
+   "fit": "cover"
+  },
+  {
+   "src": "6abb90753969c5085e0ce8ab_356-p-1600.jpg",
+   "w": 458,
+   "h": 291,
+   "top": 15255,
+   "left": 113,
+   "nat": "1440x915",
+   "alt": "",
+   "fit": "cover"
+  },
+  {
+   "src": "66d85b3d96b96e522cdb98a9_Vector-1.png",
+   "w": 142,
+   "h": 95,
+   "top": 15547,
+   "left": 337,
+   "nat": "142x95",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66d85b3d95ec6731adbd5730_Vector.png",
+   "w": 132,
+   "h": 89,
+   "top": 15122,
+   "left": 140,
+   "nat": "132x89",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66d85b3dfd258b577fde1307_Vector-3.png",
+   "w": 103,
+   "h": 151,
+   "top": 15179,
+   "left": 496,
+   "nat": "104x152",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66d85b3de970c405be3684db_Vector-2.png",
+   "w": 90,
+   "h": 133,
+   "top": 15345,
+   "left": 70,
+   "nat": "90x133",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "6ab77404af1c61b16dc35c9f_1_46hKGhht6pljgKrlQfhLHQ-p-1600.webp",
+   "w": 360,
+   "h": 338,
+   "top": 15100,
+   "left": 646,
+   "nat": "1440x1080",
+   "alt": "",
+   "fit": "cover"
+  },
+  {
+   "src": "6a6864514d34e986c096facf_7344-p-1600.png",
+   "w": 360,
+   "h": 338,
+   "top": 15100,
+   "left": 1024,
+   "nat": "1440x1078",
+   "alt": "",
+   "fit": "cover"
+  },
+  {
+   "src": "66b36eb23d44b15d3fa93420_arrow-white.svg",
+   "w": 24,
+   "h": 23,
+   "top": 15892,
+   "left": 736,
+   "nat": "25x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66b36eb23d44b15d3fa93420_arrow-white.svg",
+   "w": 24,
+   "h": 23,
+   "top": 15914,
+   "left": 715,
+   "nat": "25x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66bf047f8e12e9868e4c8f45_dashboard-cta.svg",
+   "w": 562,
+   "h": 610,
+   "top": 17979,
+   "left": 822,
+   "nat": "564x613",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "667a7576e7e7ef3ba89b3fbd_arrow-white.svg",
+   "w": 24,
+   "h": 23,
+   "top": 840,
+   "left": 1372,
+   "nat": "25x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a6043f15171cfef875605c_dribbble-icon%201.svg",
+   "w": 20,
+   "h": 21,
+   "top": 18762,
+   "left": 1092,
+   "nat": "20x21",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a60440bb21735987e1a061_Vector.svg",
+   "w": 24,
+   "h": 17,
+   "top": 18764,
+   "left": 1153,
+   "nat": "24x17",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a6043fe2f6b52ee7d1d12a_ph_instagram-logo-fill.svg",
+   "w": 24,
+   "h": 24,
+   "top": 18761,
+   "left": 1217,
+   "nat": "24x24",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a6043f6f3bdb0490b33e85_Social%20Icons.svg",
+   "w": 20,
+   "h": 20,
+   "top": 18763,
+   "left": 1282,
+   "nat": "22x22",
+   "alt": "",
+   "fit": "fill"
+  },
+  {
+   "src": "66a6043f8b939a6f0fde8e05_Vector-1.svg",
+   "w": 22,
+   "h": 22,
+   "top": 18762,
+   "left": 1345,
+   "nat": "22x22",
+   "alt": "",
+   "fit": "fill"
+  }
+ ],
+ "videos": [
+  {
+   "src": "https://dl.dropboxusercontent.com/scl/fi/ok2coppn7h6oszgfy30y4/showreel-home.mp4?rlkey=k7sd1apdwi6fyy3wxhk6dz87v&st=am36ikxc&dl=0",
+   "w": 674,
+   "h": 355,
+   "top": 504,
+   "left": 383,
+   "fit": "cover",
+   "poster": "",
+   "nat": "1920x1080"
+  },
+  {
+   "src": "https://dl.dropboxusercontent.com/scl/fi/jy5cqifucxea6mo5tx2id/taxi-app-main-v2_XdXjXRKv.mp4?rlkey=7ibn8inbyq804uxjjmhhml5q4&st=tlh7klec&dl=0",
+   "w": 498,
+   "h": 407,
+   "top": 9191,
+   "left": 205,
+   "fit": "contain",
+   "poster": "",
+   "nat": "1600x1200"
+  }
+ ],
+ "lottie": [
+  {
+   "src": "66bdf91fdd174c6bcc01dcce_logo dark.json",
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "left": 0,
+   "autoplay": "0",
+   "loop": "0"
+  },
+  {
+   "src": "66bdefa0a9bf14b3cb560686_logo white.json",
+   "w": 36,
+   "h": 31,
+   "top": 25,
+   "left": 446,
+   "autoplay": "0",
+   "loop": "0"
+  },
+  {
+   "src": "66bdf91fdd174c6bcc01dcce_logo dark.json",
+   "w": 36,
+   "h": 31,
+   "top": 25,
+   "left": 446,
+   "autoplay": "0",
+   "loop": "0"
+  },
+  {
+   "src": "66b4c977900d76e30fe8ecc3_vidget 10.json",
+   "w": 135,
+   "h": 141,
+   "top": 346,
+   "left": 72,
+   "autoplay": "1",
+   "loop": "1"
+  },
+  {
+   "src": "66b4c978a3d27cd1602dbf7e_vidget 12.json",
+   "w": 253,
+   "h": 144,
+   "top": 555,
+   "left": 216,
+   "autoplay": "1",
+   "loop": "1"
+  },
+  {
+   "src": "66b4c9781b2505e59242128c_vidget 11.json",
+   "w": 107,
+   "h": 113,
+   "top": 280,
+   "left": 158,
+   "autoplay": "1",
+   "loop": "1"
+  },
+  {
+   "src": "66b4c978fc17bce93c65a9b6_vidget 9.json",
+   "w": 230,
+   "h": 1104,
+   "top": -246,
+   "left": 1164,
+   "autoplay": "1",
+   "loop": "1"
+  },
+  {
+   "src": "66b4c978a3d27cd1602dbf83_vidget 13.json",
+   "w": 183,
+   "h": 187,
+   "top": 2679,
+   "left": 1442,
+   "autoplay": "1",
+   "loop": "1"
+  },
+  {
+   "src": "66b4c97780a7b9ca43accca2_vidget 14.json",
+   "w": 223,
+   "h": 128,
+   "top": 2998,
+   "left": -113,
+   "autoplay": "1",
+   "loop": "1"
+  },
+  {
+   "src": "66b4c977eb0e529c9b631be6_vidget 15.json",
+   "w": 224,
+   "h": 148,
+   "top": 3083,
+   "left": 1437,
+   "autoplay": "1",
+   "loop": "1"
+  },
+  {
+   "src": "66c5f3ef1571f03e6a8ea9bd_BrandStrategy ver2 6.json",
+   "w": 398,
+   "h": 577,
+   "top": 7880,
+   "left": 254,
+   "autoplay": "0",
+   "loop": "0"
+  },
+  {
+   "src": "667a7576e7e7ef3ba89b3f87_Platform.json",
+   "w": 498,
+   "h": 520,
+   "top": 8444,
+   "left": 205,
+   "autoplay": "0",
+   "loop": "1"
+  },
+  {
+   "src": "667a7576e7e7ef3ba89b3f85_Webst.json",
+   "w": 498,
+   "h": 542,
+   "top": 8346,
+   "left": 737,
+   "autoplay": "0",
+   "loop": "1"
+  },
+  {
+   "src": "66ab8b10eaf1ec4297b4c7e2_Developmnt22.json",
+   "w": 398,
+   "h": 630,
+   "top": 8998,
+   "left": 787,
+   "autoplay": "1",
+   "loop": "0"
+  }
+ ],
+ "svgInline": 14,
+ "links": [
+  "/",
+  "/cases",
+  "/services",
+  "/blog",
+  "/about-us",
+  "",
+  "/contact-us",
+  "mailto:hello@outcrowd.io",
+  "#",
+  "https://www.brainforest.io/",
+  "https://fitonist-app.webflow.io/",
+  "https://www.cybervergent.com/",
+  "https://nopan.webflow.io/",
+  "https://finance-able.com/",
+  "https://stable0x.com/",
+  "https://clutch.co/profile/outcrowd#highlights",
+  "/blog/from-confusing-ux-to-market-traction-redesigning-a-complex-b2b-saas",
+  "/blog/how-to-make-your-b2b-saas-brand-visually-recognizable",
+  "/blog/crypto-product-design-in-the-ai-era-how-to-build-trust-before-users-connect-a-wallet",
+  "https://www.businesswire.com/news/home/20210310005166/en/%C2%A0Entercom-Acquires-Podcast-Influencers-Marketplace-Podcorn",
+  "https://ramos-app.webflow.io/",
+  "/branding-page",
+  "/design-page",
+  "/development-page",
+  "/about-us#numbers",
+  "/about-us#mission",
+  "/about-us#values",
+  "/about-us#clients",
+  "https://dribbble.com/outcrowd",
+  "https://www.behance.net/outcrowd",
+  "https://www.instagram.com/outcrowdstudio/",
+  "https://x.com/outcrowdstudio",
+  "https://www.linkedin.com/company/outcrowd-network/?originalSubdomain=ua"
+ ],
+ "forms": []
+}

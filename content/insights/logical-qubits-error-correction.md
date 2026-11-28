@@ -3,8 +3,8 @@ title: Logical qubits, explained: the real race in quantum computing
 subtitle: The headline number isn't how many qubits a machine has. It's how few errors it makes. A plain-language guide to quantum error correction and why recent results matter.
 date: 2026-10-27
 topic: Frontier tech
-cover: /img/insight-quantum.webp
-coverAlt: A grid of physical qubits with a highlighted three-by-three patch forming one logical qubit, and a falling error-rate chart
+cover: /img/blog/qubits.jpg
+coverAlt: A rendering of a superconducting quantum processor chip
 ---
 
 For years, quantum computing news was a race of big numbers: 50 qubits, 100, 1,000. Those numbers made great headlines and told you surprisingly little. A thousand noisy qubits that make an error every few hundred operations can't run anything useful for long.
@@ -59,3 +59,5 @@ Quantum computing's progress is now measured in errors avoided, not qubits annou
 - [From research to product: logical qubit demonstrations shaping Microsoft's utility-scale quantum software platform](https://quantum.microsoft.com/en-us/insights/blogs/from-research-to-product-engineering-logical-qubit-demonstrations-shaping-microsoft-utility-scale-quantum-software-platform) – Microsoft Quantum
 - [Our progress toward quantum error correction](https://blog.google/inside-google/message-ceo/our-progress-toward-quantum-error-correction/) – Google
 - [Quantum computers, error correction and "megaquops"](https://www.sciencenews.org/article/quantum-computer-megaquops-error-correction) – Science News
+
+*Cover photo: [Superconducting Quantum Chip with Dispersive Background](https://commons.wikimedia.org/wiki/File:Superconducting_Quantum_Chip_with_Dispersive_Background.png) by OJB Quantum, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), via Wikimedia Commons. Cropped to 16:9.*
