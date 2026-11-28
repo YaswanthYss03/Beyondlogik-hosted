@@ -372,8 +372,19 @@
 .bl-sirpi .sp-bonfire__stats { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 3; margin: 0; text-align: center; color: var(--muted); }
 .bl-sirpi .sp-bonfire__stats b { color: #fff; font-weight: 500; }
 /* form + board on dark */
-.bl-sirpi .sp-contest .sp-entry textarea, .bl-sirpi .sp-contest .sp-entry input { background: #121110; color: var(--ink); }
-.bl-sirpi .sp-contest .sp-entry textarea::placeholder, .bl-sirpi .sp-contest .sp-entry input::placeholder { color: rgba(243, 241, 236, 0.35); }
+.bl-sirpi .sp-contest .sp-entry textarea, .bl-sirpi .sp-contest .sp-entry input {
+  background: #0d0c0b; color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
+}
+.bl-sirpi .sp-contest .sp-entry textarea { min-height: 112px; }
+.bl-sirpi .sp-contest .sp-entry textarea:hover, .bl-sirpi .sp-contest .sp-entry input:hover { border-color: rgba(255, 255, 255, 0.4); }
+.bl-sirpi .sp-contest .sp-entry textarea:focus, .bl-sirpi .sp-contest .sp-entry input:focus {
+  border-color: var(--accent); background: #100f0d;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(254, 74, 35, 0.22);
+}
+.bl-sirpi .sp-contest .sp-entry textarea::placeholder, .bl-sirpi .sp-contest .sp-entry input::placeholder { color: rgba(243, 241, 236, 0.45); }
 .bl-sirpi .sp-entry__note { margin: 0; color: var(--muted); }
 .bl-sirpi .sp-entry .sp-btn--small[disabled] { opacity: 0.55; cursor: progress; }
 .bl-sirpi .sp-contest .sp-contest__board { position: static; }

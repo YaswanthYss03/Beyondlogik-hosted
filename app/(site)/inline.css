@@ -285,15 +285,11 @@ white-space: normal;
 
 /* ---------------- next <style> block ---------------- */
 
-/* Animation of input when focus */
-  input::-webkit-input-placeholder, textarea::-webkit-input-placeholder { transition: .2s; }
-  input:-moz-placeholder, textarea:-moz-placeholder { transition: .2s; }
-  input::-moz-placeholder, textarea::-moz-placeholder { transition: .2s; }
-  input:-ms-input-placeholder, textarea:-ms-input-placeholde { transition: .2s; }
-  input:focus:-ms-input-placeholder, textarea:focus:-ms-input-placeholde { opacity: 0; }
-  input:focus::-moz-placeholder, textarea:focus::-moz-placeholder { opacity: 0; }
-  input:focus:-moz-placeholder, textarea:focus:-moz-placeholder { opacity: 0; }
-  input:focus::-webkit-input-placeholder, textarea:focus::-webkit-input-placeholder { opacity: 0; }
+/* Animation of input when focus (placeholder text fades out).
+   The legacy :-ms-input-placeholder / :-moz-placeholder pseudo-classes were removed: the CSS bundler rewrites them to
+   :placeholder-shown, which matches the FIELD itself, so empty inputs and textareas turned invisible on focus. */
+  input::placeholder, textarea::placeholder { transition: .2s; }
+  input:focus::placeholder, textarea:focus::placeholder { opacity: 0; }
   /* Disabled display of border when focus on element */
   *:focus { outline: 0; }
   /* Make text look crisper and more legible in all browsers */
