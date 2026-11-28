@@ -14,8 +14,7 @@ cd backend/sirpi && npm start   # the Sirpi contest backend (Google sign-in, pro
 > Nav: logo (home) · Products · Services · Blog · About us · Sirpi. Pages: `/` · `/products` (EIS + 11 products from pavakie.com, in the
 > Cases layout) · `/services` (Digital Design, Development, Industry–Academia Collaboration) with `/design-page` and `/development-page` ·
 > `/blog` + `/blog/<slug>` (the Insights articles in `content/insights/`) · `/about-us` · `/contact-us` · `/studio` (Sirpi).
-> Sections live in `components/outcrowd/<page>|shared` and are edited by hand (the generator in `tools/outcrowd-replica/` refuses to
-> run without `--force`). Old URLs (`/cases`, `/about`, `/insights…`) redirect (`next.config.mjs`).
+> Sections live in `components/outcrowd/<page>|shared` and are edited by hand. Old URLs (`/cases`, `/about`, `/insights…`) redirect (`next.config.mjs`).
 
 ## Decisions made for this build
 | Topic | Choice |
