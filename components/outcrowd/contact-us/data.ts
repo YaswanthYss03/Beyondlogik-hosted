@@ -33,9 +33,6 @@ export const data: OcPageData = {
         "src": "/outcrowd/js/inline/nav-collapse-d6e0bc12.js"
       },
       {
-        "src": "/outcrowd/js/inline/contact-form-f4442058.js"
-      },
-      {
         "src": "/outcrowd/js/inline/calendly-call-button-8646c4ec.js"
       },
       {

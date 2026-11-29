@@ -1,0 +1,35 @@
+# Render Blueprint for the Sirpi contest backend (backend/sirpi). Render → New → Blueprint → pick this repo.
+# The website itself is the static out/ folder (npm run export) and is hosted separately.
+services:
+  - type: web
+    name: sirpi-api
+    runtime: node
+    rootDir: backend/sirpi
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    region: singapore          # closest Render region to India
+    plan: free                 # free sleeps after ~15 min idle (first visit then waits ~1 min); "starter" stays awake
+    domains:
+      - api.beyondlogik.com    # add the CNAME Render shows you; the site calls https://api.beyondlogik.com/api
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0         # listen publicly (the default 127.0.0.1 is for running behind a local proxy)
+      - key: ALLOWED_ORIGINS
+        value: https://www.beyondlogik.com,https://beyondlogik.com
+      - key: CONTEST_TZ
+        value: Asia/Kolkata
+      - key: FIRESTORE_PREFIX
+        value: sirpi_
+      - key: FIREBASE_SERVICE_ACCOUNT
+        value: /etc/secrets/firebase-service-account.json   # upload the key as a Secret File with this name
+      - key: SESSION_SECRET
+        generateValue: true    # Render makes a long random one
+      - key: GOOGLE_CLIENT_ID
+        sync: false            # you paste it in the dashboard
+      - key: PRIZE
+        sync: false

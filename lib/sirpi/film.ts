@@ -8,11 +8,12 @@
  *  title    – the giant "Sirpi" is painted into the canvas so it can "difference"-blend with the film.
  *  beats    – story lines fade in and out at fixed fractions of the film (one per part).
  *  parallax – when the film ends it leaves FASTER (×1.65) than layer 2 scrolls in; [data-speed] blocks inside layer 2 lag.
- *  reveal   – the "We all are Sirpi" layer behind the page drifts into place as layer 2 lifts off it; its word cycles
+ *  reveal   – the "We are all Sirpi" layer behind the page drifts into place as layer 2 lifts off it; its word cycles
  *             through "sculptor" in 18 languages.
  * Smooth scroll is Lenis with the same settings as the home and About pages. Returns a cleanup for client navigation.
  */
 import Lenis from '@studio-freight/lenis';
+import { TAMIL_SIRPI, TAMIL_SIRPI_GLYPHS } from './tamil';
 import { FRAME_SETS } from './frames';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -80,10 +81,11 @@ const CHAPTERS = [
 const FRAME_COUNT = CHAPTERS.reduce((s, c) => s + c.len, 0); // 1185
 const FILM_SPEED = 1.65; // layer 1 leaves this much faster than layer 2 (1.0)
 
+// Tamil first (in the classical Ka Setham face, see lib/sirpi/tamil.ts), then Malayalam, then the rest
 const WORDS: Array<[string, string]> = [
-  ['Sirpi', 'Tamil · transliterated'], ['சிற்பி', 'Tamil'], ['शिल्पी', 'Hindi'], ['Sculptor', 'English'],
-  ['శిల్పి', 'Telugu'], ['Escultor', 'Spanish'], ['ശില്പി', 'Malayalam'], ['Sculpteur', 'French'],
-  ['ಶಿಲ್ಪಿ', 'Kannada'], ['彫刻家', 'Japanese'], ['শিল্পী', 'Bengali'], ['Bildhauer', 'German'],
+  [TAMIL_SIRPI, 'Tamil'], ['ശില്പി', 'Malayalam'], ['Sirpi', 'Tamil · transliterated'], ['शिल्पी', 'Hindi'],
+  ['Sculptor', 'English'], ['శిల్పి', 'Telugu'], ['Escultor', 'Spanish'], ['Sculpteur', 'French'],
+  ['ಶಿಲ್ಪಿ', 'Kannada'], ['彫刻家', 'Japanese'], ['Bildhauer', 'German'],
   ['조각가', 'Korean'], ['نحّات', 'Arabic'], ['Scultore', 'Italian'], ['雕塑家', 'Chinese'],
   ['Скульптор', 'Russian'], ['Γλύπτης', 'Greek'],
 ];
@@ -299,7 +301,7 @@ export function initFilm(ctx: Ctx) {
       }
     }
 
-    // 5) "We all are Sirpi" drifts into place as layer 2 lifts off it
+    // 5) "We are all Sirpi" drifts into place as layer 2 lifts off it
     const r = clamp((vh - layer2.getBoundingClientRect().bottom) / vh);
     // …and moves up again with the site footer, so the footer never covers the word
     const overlap = Math.max(0, vh - siteFooter.getBoundingClientRect().top);
@@ -307,7 +309,7 @@ export function initFilm(ctx: Ctx) {
     footerBg.style.opacity = (0.15 + r * 0.85).toFixed(3);
   });
 
-  /* ── "We all are ___" ── */
+  /* ── "We are all ___" ── */
   const wordEl = $('#sp-sirpiWord');
   const langEl = $('#sp-sirpiLang');
   let wi = 0;
@@ -317,21 +319,52 @@ export function initFilm(ctx: Ctx) {
     const w = wordEl.scrollWidth;
     if (w > max) wordEl.style.fontSize = (parseFloat(getComputedStyle(wordEl).fontSize) * max) / w + 'px';
   };
-  every(() => {
+  const showWord = (i: number) => {
+    const [w, lang] = WORDS[i];
+    const ta = w === TAMIL_SIRPI; // Tamil: the classical face, in its own encoding (studio.css .sp-ta)
+    wordEl.textContent = ta ? TAMIL_SIRPI_GLYPHS : w;
+    wordEl.setAttribute('aria-label', w);
+    wordEl.lang = ta ? 'ta' : '';
+    wordEl.dir = lang === 'Arabic' ? 'rtl' : 'ltr';
+    wordEl.classList.toggle('sp-ta', ta);
+    langEl.textContent = lang;
+    fitWord();
+  };
+  // the cycle starts from Tamil every time the reveal comes into view, and pauses while it is off screen
+  // (the layer sits fixed behind the page the whole time, so "in view" = how far layer 2 has lifted off it)
+  // One steady rhythm for every word: fade out (FADE), swap, fade in (FADE), stay (HOLD). Chained timeouts rather than a
+  // polling interval, so each word gets exactly the same time; the CSS transition reads FADE from --sp-word-fade.
+  const FADE = 650, HOLD = reduce ? 3200 : 2300;
+  wordEl.style.setProperty('--sp-word-fade', `${FADE}ms`);
+  let wordOn = false, cycle = 0;
+  const step = (id: number) => {
+    if (id !== cycle) return;
     wordEl.classList.add('sp-is-out');
     later(() => {
+      if (id !== cycle) return;
       wi = (wi + 1) % WORDS.length;
-      const [w, lang] = WORDS[wi];
-      wordEl.textContent = w;
-      wordEl.dir = lang === 'Arabic' ? 'rtl' : 'ltr';
-      langEl.textContent = lang;
+      showWord(wi);
+      wordEl.classList.add('sp-is-in'); // jump below, unseen…
       wordEl.classList.remove('sp-is-out');
-      wordEl.classList.add('sp-is-in');
-      fitWord();
       void wordEl.offsetWidth;
-      wordEl.classList.remove('sp-is-in');
-    }, 450);
-  }, reduce ? 3500 : 2200);
+      wordEl.classList.remove('sp-is-in'); // …and glide into place
+      later(() => step(id), FADE + HOLD);
+    }, FADE);
+  };
+  const checkWord = () => {
+    const on = (innerHeight - layer2.getBoundingClientRect().bottom) / innerHeight > 0.4;
+    if (on && !wordOn) {
+      const id = ++cycle;
+      wi = 0;
+      wordEl.classList.remove('sp-is-out', 'sp-is-in');
+      showWord(0);
+      later(() => step(id), FADE + HOLD); // the same time on screen as every other word
+    } else if (!on && wordOn) {
+      cycle++; // stop; it restarts from Tamil next time
+    }
+    wordOn = on;
+  };
+  every(checkWord, 250);
 
   /* ── Yali: a field of glyphs from many scripts, lighting up ── */
   const glyphBox = $('#sp-glyphs');

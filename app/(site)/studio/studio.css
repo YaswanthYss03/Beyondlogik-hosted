@@ -1,6 +1,6 @@
 /* =====================================================================
    SIRPI (/studio) — Sirpi, Beyondlogik's studio. Scroll-scrubbed film (5 parts, 1185 frames in public/sirpi/frames)
-   → products → signature pen → monthly contest → CTA → "We all are Sirpi" reveal → site footer.
+   → products → signature pen → monthly contest → CTA → "We are all Sirpi" reveal → site footer.
    Everything is scoped under .bl-sirpi and every class carries the sp- prefix, so nothing leaks into or out of
    webflow.css / site.css. Typography follows the main site: "Itcavantgardestd Md" (headings), "Itcav Bk" (text),
    "Itcavantgardestd Xltobl" (accent words), "Itcavantgardestd Mdcn" (labels). Motion: lib/sirpi/*.ts.
@@ -260,7 +260,7 @@
   display: block; font-weight: 500; letter-spacing: -0.05em; line-height: 1.12;
   font-size: clamp(80px, 17vw, 300px);
   font-family: var(--bk), "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Malayalam", "Noto Sans Kannada", "Noto Sans Bengali", "Noto Sans Arabic", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif;
-  white-space: nowrap; transition: opacity 0.45s var(--ease), transform 0.6s var(--ease), filter 0.45s var(--ease);
+  white-space: nowrap; transition: opacity var(--sp-word-fade, 0.65s) ease-in-out, transform var(--sp-word-fade, 0.65s) ease-in-out, filter var(--sp-word-fade, 0.65s) ease-in-out; /* one speed for every word (film.ts sets --sp-word-fade) */
 }
 .bl-sirpi .sp-footer__word.sp-is-out { opacity: 0; transform: translateY(-18%); filter: blur(12px); }
 .bl-sirpi .sp-footer__word.sp-is-in { opacity: 0; transform: translateY(18%); filter: blur(12px); transition: none; }
@@ -445,6 +445,16 @@
 .bl-sirpi .sp-mono { font-family: var(--cn); font-weight: 500; letter-spacing: 0.06em; font-size: 13px; }
 .bl-sirpi .sp-native, .bl-sirpi .sp-loader__word, .bl-sirpi .sp-yali__mark { font-family: var(--sp-tamil), var(--md); }
 .bl-sirpi .sp-footer__word { font-family: var(--md), var(--sp-tamil), var(--sp-deva), var(--sp-telugu), var(--sp-malayalam), var(--sp-kannada), var(--sp-bengali), var(--sp-arabic), "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif; }
+/* "Ka Setham" (public/fonts/1764594633_058.TTF): classical bold Tamil, a pre-Unicode font, see lib/sirpi/tamil.ts */
+@font-face { font-family: "Ka Setham"; src: url("/fonts/1764594633_058.TTF") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+.bl-sirpi .sp-footer__word.sp-ta { font-family: "Ka Setham", var(--sp-tamil), serif; font-weight: 700; letter-spacing: 0; } /* the Tamil word: Ka Setham, classical bold Tamil */
+.bl-sirpi .sp-footer__we { margin-bottom: clamp(18px, 3.2vw, 60px); } /* breathing room between "We are all" and the word */
 .bl-sirpi .sp-glyphs { font-family: var(--sp-tamil), var(--sp-deva), var(--sp-telugu), var(--sp-malayalam), var(--sp-kannada), var(--sp-bengali), var(--cn); }
 .bl-sirpi .sp-loader { z-index: 99980; } /* just under the site header */
 .bl-sirpi .sp-site-footer { position: relative; z-index: 3; background: #fff; }
+
+/* phones: less empty space around the contest band and the "Bring us a problem" CTA */
+@media (max-width: 767px) {
+  .bl-sirpi .sp-contest { padding-top: 64px; padding-bottom: 56px; }
+  .bl-sirpi .sp-cta { padding-top: 72px; padding-bottom: 88px; }
+}

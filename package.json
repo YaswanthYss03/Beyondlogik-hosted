@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "next dev -p 3100",
     "build": "next build",
-    "start": "next start -p 3100"
+    "start": "next start -p 3100",
+    "export": "STATIC_EXPORT=1 next build && node tools/prune-out.mjs"
   },
   "dependencies": {
+    "@emailjs/browser": "^5.0.3",
     "@studio-freight/lenis": "1.0.23",
     "gsap": "3.11.4",
     "lottie-web": "^5.13.0",

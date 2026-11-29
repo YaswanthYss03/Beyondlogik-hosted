@@ -1,5 +1,6 @@
 /**
- * Sirpi contest (the monthly Stupid Problem Prize) — talks to backend/sirpi through the same-origin proxy /sirpi-api.
+ * Sirpi contest (the monthly Stupid Problem Prize) — talks to backend/sirpi (dev: the same-origin proxy /sirpi-api;
+ * the hosted static site: NEXT_PUBLIC_SIRPI_API_URL).
  *  · countdown to the end of the contest month (server time zone), burning in the bonfire; prize from the server (PRIZE env)
  *  · leaderboard (top 5) and "See all problems & vote": a dialog with every problem this month, Most votes / Newest, search, paging
  *  · posting and voting need Google sign-in: Google's own button (Google Identity Services, loaded only when someone signs in)
@@ -9,7 +10,9 @@
  */
 import type { Ctx } from './film';
 
-const API = '/sirpi-api';
+// The backend's address. Dev: the same-origin proxy in next.config.mjs. Static export (no proxy): the backend's own address
+// on a subdomain of the site, e.g. https://api.beyondlogik.com/api (set in .env.production), so its cookie stays same-site.
+const API = (process.env.NEXT_PUBLIC_SIRPI_API_URL || '/sirpi-api').replace(/\/+$/, '');
 type User = { id: number; name: string; firstName: string; picture: string | null };
 type Item = { id: string; text: string; place: string; votes: number; voted: boolean; mine: boolean; author: { name: string; picture: string | null } };
 type Config = { googleClientId: string | null; prize: string | null; month: string; monthLabel: string; closesAt: string; maxPerMonth: number };
@@ -34,7 +37,7 @@ export function initContest(ctx: Ctx) {
   /* ── helpers ── */
   async function api<T = Any>(path: string, body?: unknown): Promise<T> {
     const r = await fetch(API + path, {
-      method: body === undefined ? 'GET' : 'POST', credentials: 'same-origin',
+      method: body === undefined ? 'GET' : 'POST', credentials: 'include', // send the session cookie to the api subdomain too
       headers: body === undefined ? {} : { 'Content-Type': 'application/json', 'X-Sirpi': '1' },
       body: body === undefined ? undefined : JSON.stringify(body),
     });

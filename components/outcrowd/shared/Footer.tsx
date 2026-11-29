@@ -2,6 +2,8 @@
 // Shared section, used on: /, /blog, /contact-us, /blog/how-to-make-your-b2b-saas-brand-visually-recognizable, /blog/from-confusing-ux-to-market-traction-redesigning-a-complex-b2b-saas, /blog/crypto-product-design-in-the-ai-era-how-to-build-trust-before-users-connect-a-wallet
 // Generated from the original outcrowd.io markup (tools/outcrowd-replica/generate.mjs): classes, data-w-id anchors used by the
 // Webflow interaction engine and initial inline styles are kept exactly.
+import { CoimbatoreIcon, MaduraiIcon } from './OfficeIcons';
+
 export default function Footer() {
   return (
     <>
@@ -85,36 +87,22 @@ export default function Footer() {
             </div>
             <div className="footer-col">
               <div className="footer-secondary-link-list">
-                <a internal-link="" href="/products" className="footer-link main w-inline-block">
+                <a internal-link="" href="/contact-us" className="footer-link main w-inline-block">
                   <div className="footer-flip-hover">
-                    <div className="footer-nav-link white">Areas</div>
-                    <div className="footer-nav-link hover">Areas</div>
+                    <div className="footer-nav-link white">Our offices</div>
+                    <div className="footer-nav-link hover">Our offices</div>
                   </div>
                 </a>
-                <a internal-link="" href="/products" className="footer-link w-inline-block">
-                  <div className="footer-flip-hover">
-                    <div className="footer-nav-link">Ordering</div>
-                    <div className="footer-nav-link hover">Ordering</div>
-                  </div>
-                </a>
-                <a internal-link="" href="/products" className="footer-link w-inline-block">
-                  <div className="footer-flip-hover">
-                    <div className="footer-nav-link">Business</div>
-                    <div className="footer-nav-link hover">Business</div>
-                  </div>
-                </a>
-                <a internal-link="" href="/products" className="footer-link w-inline-block">
-                  <div className="footer-flip-hover">
-                    <div className="footer-nav-link">Hiring</div>
-                    <div className="footer-nav-link hover">Hiring</div>
-                  </div>
-                </a>
-                <a internal-link="" href="/products" className="footer-link w-inline-block">
-                  <div className="footer-flip-hover">
-                    <div className="footer-nav-link">Inclusion</div>
-                    <div className="footer-nav-link hover">Inclusion</div>
-                  </div>
-                </a>
+                <div className="bl-offices">
+                  <a href="/contact-us" className="bl-office">
+                    <span className="bl-office-badge"><CoimbatoreIcon /></span>
+                    <span className="bl-office-name">Coimbatore</span>
+                  </a>
+                  <a href="/contact-us" className="bl-office">
+                    <span className="bl-office-badge"><MaduraiIcon /></span>
+                    <span className="bl-office-name">Madurai</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -140,7 +128,6 @@ export default function Footer() {
         </div>
         <div className="footer-bot">
           <div className="copy max-w-14">Copyright © 2026 Beyondlogik. All rights reserved.</div>
-          <div className="copy">Coimbatore · Madurai, India</div>
         </div>
       </div>
     </footer>

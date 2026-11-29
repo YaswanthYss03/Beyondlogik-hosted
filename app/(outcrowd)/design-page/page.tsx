@@ -15,6 +15,7 @@ import MobileAnimationScroll from '@/components/outcrowd/design-page/MobileAnima
 import WorksAndCases from '@/components/outcrowd/design-page/WorksAndCases';
 import CasesDesign from '@/components/outcrowd/design-page/CasesDesign';
 import Section16 from '@/components/outcrowd/design-page/Section16';
+import MobileScrollFx from '@/components/outcrowd/design-page/MobileScrollFx';
 import Faq from '@/components/outcrowd/shared/Faq';
 import Cta from '@/components/outcrowd/shared/Cta';
 import Footer from '@/components/outcrowd/shared/Footer';
@@ -46,6 +47,7 @@ export default function Page() {
         <Cookies />
       </div>
       <GlobalStyles />
+      <MobileScrollFx />
       <OutcrowdRuntime {...data.runtime} />
     </>
   );

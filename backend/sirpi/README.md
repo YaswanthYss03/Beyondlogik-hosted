@@ -82,3 +82,16 @@ Picking the winner: the first problem of "Most votes" when the month ends (or qu
 ## Cookie notice
 Signing in sets one strictly necessary session cookie (`sirpi_session`), and the Google button loads Google's script — update the site's
 cookie text if needed.
+
+## Hosting on Render (with the static site)
+The hosted website is a static export (no proxy), so it calls this server directly at **`https://api.beyondlogik.com/api`**
+(`NEXT_PUBLIC_SIRPI_API_URL` in the site's `.env.production`). Keep it on a subdomain of the site: then the session cookie is
+same-site and browsers keep it; on a plain `*.onrender.com` address it would be a third-party cookie and sign-in would fail in
+Safari and, increasingly, Chrome.
+1. Render → **New → Blueprint** → this repository (`render.yaml` at the repo root describes the service).
+2. In the service: **Environment → Secret Files** → add `firebase-service-account.json` (the Firestore key), and set
+   `GOOGLE_CLIENT_ID` (and `PRIZE` if any). `SESSION_SECRET` is generated for you.
+3. **Settings → Custom Domains** → `api.beyondlogik.com`, and add the CNAME record Render shows at your DNS provider.
+4. Google Cloud Console → your OAuth client → *Authorized JavaScript origins*: add `https://www.beyondlogik.com` and `https://beyondlogik.com`.
+5. Check: `https://api.beyondlogik.com/api/health` → `{"ok":true}`.
+Cross-origin calls are allowed only from `ALLOWED_ORIGINS` (comma-separated); preflights from anywhere else get 403.

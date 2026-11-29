@@ -59,7 +59,6 @@ export default function Footer({ base = '' }: { base?: string }) {
         </div>
         <div className="footer-bot">
           <div className="copy max-w-14">{`© ${brand.year} ${brand.name}. All rights reserved.`}</div>
-          <div className="copy">{contact.address[1]}</div>
         </div>
       </div>
     </footer>

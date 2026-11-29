@@ -5,6 +5,7 @@ import { pageMetadata } from '@/components/outcrowd/metadata';
 import { data } from '@/components/outcrowd/contact-us/data';
 import SiteNav from '@/components/outcrowd/shared/SiteNav';
 import Main from '@/components/outcrowd/contact-us/Main';
+import ContactFormEmailJS from '@/components/outcrowd/contact-us/ContactFormEmailJS';
 import Footer from '@/components/outcrowd/shared/Footer';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
 import Cookies from '@/components/outcrowd/shared/Cookies';
@@ -18,6 +19,7 @@ export default function Page() {
       <div section-color="white" className="page-wrapper">
         <SiteNav />
         <Main />
+        <ContactFormEmailJS />
         <Footer />
         <GlobalStyles />
         <Cookies />

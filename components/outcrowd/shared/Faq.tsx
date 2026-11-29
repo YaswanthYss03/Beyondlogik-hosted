@@ -1,5 +1,6 @@
 /* eslint-disable */
 // Shared section, used on: /, /services, /branding-page, /design-page, /development-page
+// Phones show the 6 main questions; the ones marked .bl-faq-desk are desktop-only (app/(outcrowd)/beyondlogik.css).
 // Generated from the original outcrowd.io markup (tools/outcrowd-replica/generate.mjs): classes, data-w-id anchors used by the
 // Webflow interaction engine and initial inline styles are kept exactly.
 export default function Faq() {
@@ -43,7 +44,7 @@ export default function Faq() {
                 </div>
               </nav>
             </div>
-            <div data-delay="0" data-hover="false" data-w-id="0ed997cc-b698-2ae3-cf52-1d06f9a53994" className="faq-dropdown dark w-dropdown">
+            <div data-delay="0" data-hover="false" data-w-id="0ed997cc-b698-2ae3-cf52-1d06f9a53994" className="faq-dropdown dark w-dropdown bl-faq-desk">
               <div className="dropdown-toggle w-dropdown-toggle">
                 <div className="faq-question-label label_faq_dev">How did Beyondlogik start?</div>
                 <div className="plus-faq" />
@@ -73,7 +74,7 @@ export default function Faq() {
                 </div>
               </nav>
             </div>
-            <div data-delay="0" data-hover="false" data-w-id="0ed997cc-b698-2ae3-cf52-1d06f9a539ae" className="faq-dropdown dark w-dropdown">
+            <div data-delay="0" data-hover="false" data-w-id="0ed997cc-b698-2ae3-cf52-1d06f9a539ae" className="faq-dropdown dark w-dropdown bl-faq-desk">
               <div className="dropdown-toggle w-dropdown-toggle">
                 <div className="faq-question-label label_faq_dev">How quickly can an idea become something we can try?</div>
                 <div className="plus-faq" />
@@ -88,7 +89,7 @@ export default function Faq() {
                 </div>
               </nav>
             </div>
-            <div data-delay="0" data-hover="false" data-w-id="0ed997cc-b698-2ae3-cf52-1d06f9a539bc" className="faq-dropdown dark w-dropdown">
+            <div data-delay="0" data-hover="false" data-w-id="0ed997cc-b698-2ae3-cf52-1d06f9a539bc" className="faq-dropdown dark w-dropdown bl-faq-desk">
               <div className="dropdown-toggle w-dropdown-toggle">
                 <div className="faq-question-label label_faq_dev">How do you know a product is ready?</div>
                 <div className="plus-faq" />
@@ -133,7 +134,7 @@ export default function Faq() {
                 </div>
               </nav>
             </div>
-            <div data-delay="0" data-hover="false" data-w-id="0ed997cc-b698-2ae3-cf52-1d06f9a539e0" className="faq-dropdown dark w-dropdown">
+            <div data-delay="0" data-hover="false" data-w-id="0ed997cc-b698-2ae3-cf52-1d06f9a539e0" className="faq-dropdown dark w-dropdown bl-faq-desk">
               <div className="dropdown-toggle w-dropdown-toggle">
                 <div className="faq-question-label label_faq_dev">How do you decide what to build next?</div>
                 <div className="plus-faq" />
@@ -148,7 +149,7 @@ export default function Faq() {
                 </div>
               </nav>
             </div>
-            <div data-delay="0" data-hover="false" data-w-id="0ed997cc-b698-2ae3-cf52-1d06f9a539ec" className="faq-dropdown dark w-dropdown">
+            <div data-delay="0" data-hover="false" data-w-id="0ed997cc-b698-2ae3-cf52-1d06f9a539ec" className="faq-dropdown dark w-dropdown bl-faq-desk">
               <div className="dropdown-toggle w-dropdown-toggle">
                 <div className="faq-question-label label_faq_dev">What are you working on now?</div>
                 <div className="plus-faq" />

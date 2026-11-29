@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Beyondlogik showreel</title>
+<!--
+  Beyondlogik showreel (1920×1080, 30 fps, 28.8 s). Every frame is a pure function of time: window.renderAt(t) lays out
+  the scene for t seconds and seeks the product videos to match, then render.mjs screenshots it. No CSS transitions or
+  animations are used, so any frame can be rendered on its own (node render.mjs preview 3.2 9.5 …).
+  Beats: logo build → Calcubill fly-over → product icons → Craveo → RouteRadar mark → fleet cards → Artisan dashboard →
+  logo construction → product page + tagline.
+-->
+<style>
+  @font-face { font-family: Md; src: url(../../public/outcrowd/fonts/667a7576_ITCAvantGardeStd-Md.ttf) format('truetype'); }
+  @font-face { font-family: Bk; src: url(../../public/fonts/ITCAvantGardeStd-Bk.woff) format('woff'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  body { font-family: Md, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #141416; }
+  .scene { position: absolute; inset: 0; display: none; overflow: hidden; perspective: 2200px; }
+  .abs { position: absolute; }
+  .c { position: absolute; left: 50%; top: 50%; }
+  .p3 { transform-style: preserve-3d; }
+  svg.lines { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+  svg.lines line, svg.lines circle, svg.lines path { fill: none; vector-effect: non-scaling-stroke; }
+  .mark { position: absolute; width: 336px; height: 350px; }
+  .mark img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wm { position: absolute; overflow: hidden; height: 120px; }
+  .wm img { height: 120px; width: auto; display: block; }
+  .bar { height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 20px; font-family: Bk; font-size: 17px; letter-spacing: .01em; }
+  .dot { width: 13px; height: 13px; border-radius: 50%; }
+  .win { position: absolute; border-radius: 26px; overflow: hidden; box-shadow: 0 60px 120px rgba(0,0,0,.45); }
+  .win video, .ph video, .card video { display: block; width: 100%; object-fit: cover; }
+  .chip { position: absolute; border-radius: 999px; padding: 18px 30px 14px; font-size: 26px; white-space: nowrap; box-shadow: 0 24px 50px rgba(0,0,0,.3); }
+  .card { position: absolute; background: #fff; border-radius: 30px; box-shadow: 0 30px 60px rgba(30,40,70,.16); overflow: hidden; }
+  .lbl { font-family: Bk; color: #8a8f99; font-size: 22px; }
+  .big { font-size: 64px; color: #0b0b10; letter-spacing: -.02em; }
+  .tile { position: absolute; width: 150px; height: 150px; border-radius: 34px; background: #222226; border: 1px solid rgba(255,255,255,.08); display: grid; place-items: center; }
+  .tile svg { width: 66px; height: 66px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .title { position: absolute; font-size: 128px; letter-spacing: -.035em; color: #fff; white-space: nowrap; line-height: 1; }
+  .ph { position: absolute; width: 420px; height: 868px; border-radius: 72px; background: #0b0b0c; padding: 16px; box-shadow: 0 80px 140px rgba(0,0,0,.55), inset 0 0 0 2px #2b2b2e; }
+  .ph .scr { width: 100%; height: 100%; border-radius: 58px; overflow: hidden; background: #fff; }
+  .ph video { height: 100%; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 · logo build -->
+  <section class="scene" id="s1" style="background:#151517">
+    <svg class="lines" id="s1lines"></svg>
+    <div class="c p3" id="s1grp">
+      <div class="mark" id="s1mark"><img id="s1blue" src="assets/mark-blue.png" alt="" /><img id="s1orange" src="assets/mark-orange.png" alt="" /></div>
+      <div class="wm" id="s1wm"><img src="assets/wordmark-light.png" alt="" /></div>
+    </div>
+  </section>
+
+  <!-- 2 · Calcubill fly-over -->
+  <section class="scene" id="s2" style="background:radial-gradient(70% 70% at 50% 40%, #232329, #111113)">
+    <div class="c p3" id="s2world">
+      <div class="win p3" id="s2win" style="width:1500px;height:960px;left:-750px;top:-480px;background:#0f0f12">
+        <div class="bar" style="color:#9a9aa3;background:#17171b"><span class="dot" style="background:#fe4a23"></span><span class="dot" style="background:#3a3a40"></span><span class="dot" style="background:#3a3a40"></span><span style="margin-left:18px;color:#fff">Calcubill</span><span style="margin-left:auto">Billing · Reports · Operations</span></div>
+        <video id="v-calc" src="../../public/video/calcubill.mp4" muted preload="auto" style="height:914px"></video>
+      </div>
+      <div class="chip" id="s2c1" style="background:#fff;color:#0b0b10;border-radius:26px;padding:24px 32px 20px"><div class="lbl" style="font-size:20px">Invoices paid</div><div style="font-size:52px;margin-top:6px">4 of 4</div></div>
+      <div class="chip" id="s2c2" style="background:#1f4bff;color:#fff">Paid</div>
+      <div class="chip" id="s2c3" style="background:#fe4a23;color:#fff">Month closed</div>
+    </div>
+  </section>
+
+  <!-- 3 · product icons → Craveo -->
+  <section class="scene" id="s3" style="background:#151517">
+    <div class="abs" style="inset:-40%;background:repeating-linear-gradient(45deg, transparent 0 260px, rgba(255,255,255,.025) 260px 520px)"></div>
+    <div class="c" id="s3row"></div>
+    <div class="title" id="s3title">Craveo</div>
+  </section>
+
+  <!-- 4 · Craveo -->
+  <section class="scene" id="s4" style="background:radial-gradient(55% 60% at 58% 58%, rgba(254,74,35,.5), rgba(254,74,35,0) 70%), #0d0d0f">
+    <div class="abs" id="s4ring" style="left:960px;top:880px;width:1100px;height:260px;margin:-130px 0 0 -550px;border-radius:50%;border:2px solid rgba(255,140,90,.35);box-shadow:0 0 120px rgba(254,74,35,.35)"></div>
+    <div class="c p3" id="s4world">
+      <div class="ph p3" id="s4phone" style="left:-210px;top:-434px"><div class="scr"><video id="v-crav" src="../../public/video/craveo.mp4" muted preload="auto"></video></div></div>
+      <div class="chip" id="s4c1" style="background:#fff;color:#0b0b10">Pre-order · Pick up</div>
+      <div class="chip" id="s4c2" style="background:#fff;color:#0b0b10;border-radius:26px;padding:22px 30px 18px"><div class="lbl" style="font-size:20px">Order #2048</div><div style="font-size:40px;margin-top:6px">Ready in <span style="color:#fe4a23">6 min</span></div></div>
+      <div class="chip" id="s4c3" style="background:#fe4a23;color:#fff">Skip the queue</div>
+    </div>
+    <div class="abs" id="s4cap" style="left:110px;bottom:90px;color:#fff;font-size:44px;letter-spacing:-.02em">Craveo <span style="font-family:Bk;color:rgba(255,255,255,.55)">— order ahead, skip the queue</span></div>
+  </section>
+
+  <!-- 5 · RouteRadar mark (light) -->
+  <section class="scene" id="s5" style="background:#f3f3f1">
+    <svg class="lines" id="s5lines"></svg>
+    <svg class="abs" id="s5pin" viewBox="0 0 100 120" style="width:230px;height:276px;overflow:visible">
+      <path id="s5pinStroke" d="M50 116 C50 116 10 76 10 46 A40 40 0 0 1 90 46 C90 76 50 116 50 116 Z" pathLength="1" style="fill:none;stroke:#0b0b10;stroke-width:3"/>
+      <path id="s5pinFill" d="M50 116 C50 116 10 76 10 46 A40 40 0 0 1 90 46 C90 76 50 116 50 116 Z M50 30 A16 16 0 1 0 50 62 A16 16 0 1 0 50 30 Z" fill-rule="evenodd" style="fill:#0b0b10"/>
+      <circle id="s5dot" cx="50" cy="46" r="7" fill="#fe4a23"/>
+    </svg>
+    <div class="title" id="s5title" style="color:#0b0b10">RouteRadar</div>
+  </section>
+
+  <!-- 6 · fleet cards (light, isometric) -->
+  <section class="scene" id="s6" style="background:#e2e5eb">
+    <div class="c p3" id="s6world">
+      <div class="card" id="s6a" style="width:820px;height:820px;left:0;top:0"><video id="v-fleet" src="../../public/video/fleet-tracking-hd.mp4" muted preload="auto" style="height:820px"></video></div>
+      <div class="card" id="s6b" style="width:400px;height:250px;left:860px;top:0;padding:34px 36px">
+        <div class="lbl">Live trips</div><div class="big" style="margin-top:6px">128</div>
+        <div style="display:flex;gap:12px;align-items:flex-end;height:54px;margin-top:8px" id="s6bars"></div>
+      </div>
+      <div class="card" id="s6c" style="width:400px;height:200px;left:860px;top:290px;padding:34px 36px">
+        <div style="font-size:30px;color:#0b0b10">Route 4 · Gandhipuram</div><div class="lbl" style="margin-top:8px">Arriving at Gate 2</div>
+        <div style="position:absolute;right:36px;bottom:30px;font-size:52px;color:#0b0b10">6<span style="font-size:26px"> min</span></div>
+      </div>
+      <div class="card" id="s6d" style="width:400px;height:290px;left:860px;top:530px;padding:34px 36px;background:#fe4a23">
+        <div class="lbl" style="color:rgba(255,255,255,.8)">Speed alert</div><div style="font-size:60px;color:#fff;margin-top:8px">Bus 12</div><div style="font-size:30px;color:#fff;margin-top:6px;font-family:Bk">62 km/h · Avinashi Rd</div>
+      </div>
+      <div class="card" id="s6e1" style="width:260px;height:180px;left:0;top:860px;padding:30px;background:#1f4bff"><div style="color:#fff;font-size:28px">Trip history</div></div>
+      <div class="card" id="s6e2" style="width:260px;height:180px;left:280px;top:860px;padding:30px;background:#ffc62e"><div style="color:#0b0b10;font-size:28px">Geofences</div></div>
+      <div class="card" id="s6e3" style="width:260px;height:180px;left:560px;top:860px;padding:30px;background:#8b5cf6"><div style="color:#fff;font-size:28px">Drivers</div></div>
+    </div>
+  </section>
+
+  <!-- 7 · Artisan dashboard (dark navy) -->
+  <section class="scene" id="s7" style="background:radial-gradient(80% 80% at 40% 30%, #2a3150, #161a28)">
+    <div class="c p3" id="s7world">
+      <div class="win p3" id="s7win" style="width:1560px;height:930px;left:-780px;top:-465px;background:#11131d">
+        <div class="bar" style="color:#8f95ad;background:#181b29"><span class="dot" style="background:#7c5cff"></span><span class="dot" style="background:#343a52"></span><span class="dot" style="background:#343a52"></span><span style="margin-left:18px;color:#fff">Artisan</span><span style="margin-left:auto">Leads · Calendar · Analytics</span></div>
+        <video id="v-art" src="../../public/video/artisan.mp4" muted preload="auto" style="height:884px"></video>
+      </div>
+      <div class="chip" id="s7c1" style="background:#fff;color:#0b0b10;display:flex;align-items:center;gap:16px"><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="11" fill="#1f4bff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Lead qualified</div>
+      <div class="chip" id="s7c2" style="background:#7c5cff;color:#fff">Budget · Timeline · Needs</div>
+    </div>
+  </section>
+
+  <!-- 8 · logo construction (dark grid) -->
+  <section class="scene" id="s8" style="background:#1d1d20">
+    <svg class="lines" id="s8lines"></svg>
+    <svg class="abs" id="s8chev" viewBox="0 0 60 30" style="left:930px;top:560px;width:60px;height:30px;overflow:visible"><path d="M4 4 L30 26 L56 4" pathLength="1" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/></svg>
+    <div class="c p3" id="s8grp">
+      <div class="mark" id="s8mark"><img id="s8blue" src="assets/mark-blue.png" alt="" /><img id="s8orange" src="assets/mark-orange.png" alt="" /></div>
+      <div class="wm" id="s8wm"><img src="assets/wordmark-light.png" alt="" /></div>
+    </div>
+  </section>
+
+  <!-- 9 · product page + tagline -->
+  <section class="scene" id="s9" style="background:radial-gradient(70% 80% at 60% 30%, #1c1d26, #0c0c0e)">
+    <div class="c p3" id="s9world">
+      <div class="abs" id="s9page" style="width:1180px;left:-590px;top:0;background:#09090b;border-radius:40px;padding:110px 90px 120px;box-shadow:0 80px 160px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.06)">
+        <div style="display:flex;align-items:center;gap:22px;margin-bottom:90px"><img src="assets/mark-blue.png" style="width:58px;position:absolute" alt=""/><img src="assets/mark-orange.png" style="width:58px" alt=""/><img src="assets/wordmark-light.png" style="height:44px" alt=""/></div>
+        <div style="font-size:104px;line-height:1.02;letter-spacing:-.04em;color:#fff">Intelligent software that <span style="color:#1f4bff">works</span> where you <span style="color:#fe4a23">work</span>.</div>
+        <div style="font-family:Bk;font-size:34px;line-height:1.4;color:rgba(255,255,255,.6);margin:46px 0 90px;max-width:900px">Ordering, business software, AI, transport and inclusion: products that solve real problems, built by one team.</div>
+        <img src="../../public/img/beyondlogikeis.webp" style="width:100%;border-radius:30px;display:block" alt="" />
+        <div style="color:#fff;font-size:38px;margin:30px 0 70px">Beyondlogik EIS <span style="font-family:Bk;color:rgba(255,255,255,.5)">— one app for every team</span></div>
+        <img src="../../public/img/craveo.webp" style="width:100%;border-radius:30px;display:block" alt="" />
+        <div style="color:#fff;font-size:38px;margin:30px 0 70px">Craveo <span style="font-family:Bk;color:rgba(255,255,255,.5)">— order ahead, skip the queue</span></div>
+        <img src="../../public/img/highway-hub.webp" style="width:100%;border-radius:30px;display:block" alt="" />
+        <div style="color:#fff;font-size:38px;margin:30px 0 0">Highway Hub <span style="font-family:Bk;color:rgba(255,255,255,.5)">— good food, on your way</span></div>
+      </div>
+    </div>
+    <div class="abs" id="s9end" style="inset:0;display:grid;place-items:center;background:#0c0c0e">
+      <div style="text-align:center"><div style="font-size:120px;letter-spacing:-.04em;color:#fff;line-height:1">10+ products.</div><div style="font-size:120px;letter-spacing:-.04em;color:#1f4bff;line-height:1.1">One team.</div></div>
+    </div>
+  </section>
+
+</div>
+<script>
+// ── helpers ───────────────────────────────────────────────────────────────────────────────────────────────
+const $ = (s) => document.querySelector(s);
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eo = (t) => 1 - (1 - t) ** 3;
+const eo5 = (t) => 1 - (1 - t) ** 5;
+const eio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const eback = (t) => { const c = 1.6; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svgEl(parent, tag, attrs) { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.setAttribute('pathLength', '1'); parent.appendChild(e); return e; }
+const draw = (el, p) => { el.style.strokeDasharray = '1'; el.style.strokeDashoffset = String(1 - p); };
+const W = 1920, H = 1080;
+
+// scenes: [id, start, end, update(localTime, duration)]
+const SCENES = [];
+const scene = (id, a, b, fn) => SCENES.push({ el: $('#' + id), a, b, fn });
+// videos: element, scene start, offset into the clip, playback rate
+const VIDEOS = [];
+const video = (sel, start, offset = 0, rate = 1) => VIDEOS.push({ el: $(sel), start, offset, rate });
+
+// mark + wordmark layout shared by scenes 1 and 8 (mark 336×350 at scale 1; wordmark 120 px tall)
+function logo(prefix, { build, blueP, orangeP, scale, x, y, wmP, wmX }) {
+  const g = $('#' + prefix + 'grp'), m = $('#' + prefix + 'mark'), wm = $('#' + prefix + 'wm');
+  g.style.transform = `translate(${x}px, ${y}px)`;
+  m.style.transform = `translate(-168px, -175px) scale(${scale})`;
+  const ob = $('#' + prefix + 'orange'), bb = $('#' + prefix + 'blue');
+  ob.style.transformOrigin = '26% 84%';
+  ob.style.transform = `scale(${eback(orangeP) * (orangeP > 0 ? 1 : 0)})`;
+  ob.style.opacity = orangeP > 0 ? 1 : 0;
+  const w = blueP * 140; // diagonal wipe along the B's slanted stem
+  bb.style.clipPath = `polygon(-10% -10%, ${w}% -10%, ${w - 30}% 110%, -10% 110%)`;
+  wm.style.left = (336 * scale) / 2 + 44 + 'px'; wm.style.top = '-60px';
+  const full = 720; // wordmark width at 120 px tall
+  wm.style.width = full * wmP + 'px';
+  wm.firstElementChild.style.transform = `translateX(${(1 - eo(wmP)) * -60}px)`;
+}
+
+// ── 1 · logo build (0 – 2.8) ──────────────────────────────────────────────────────────────────────────────
+{
+  const svg = $('#s1lines');
+  const L = [];
+  const st = 'stroke:rgba(255,255,255,.16);stroke-width:1.2';
+  // guides through the mark at its centred, scaled position (mark 336×350 × 1.25, centre 960,540)
+  const mx = 960, my = 540, mw = 336 * 1.25, mh = 350 * 1.25;
+  [my - mh / 2, my, my + mh / 2].forEach((y) => L.push(svgEl(svg, 'line', { x1: -50, y1: y, x2: W + 50, y2: y, style: st })));
+  [mx - mw / 2, mx + mw / 2].forEach((x) => L.push(svgEl(svg, 'line', { x1: x, y1: -50, x2: x, y2: H + 50, style: st })));
+  L.push(svgEl(svg, 'line', { x1: mx - mw * 0.32 + 300 * 0.11, y1: -50, x2: mx - mw * 0.45 - 900 * 0.11, y2: H + 50, style: st }));
+  L.push(svgEl(svg, 'circle', { cx: mx + mw * 0.2, cy: my - mh * 0.24, r: mh * 0.27, style: st }));
+  L.push(svgEl(svg, 'circle', { cx: mx + mw * 0.22, cy: my + mh * 0.22, r: mh * 0.3, style: st }));
+  scene('s1', 0, 2.8, (t) => {
+    L.forEach((l, i) => { draw(l, eio(seg(t, 0.05 + i * 0.06, 0.75 + i * 0.06))); l.style.opacity = 1 - 0.6 * seg(t, 1.6, 2.3); });
+    const mv = eio(seg(t, 1.25, 1.95));
+    logo('s1', {
+      orangeP: seg(t, 0.4, 0.95), blueP: eio(seg(t, 0.55, 1.2)),
+      scale: lerp(1.25, 0.62, mv), x: lerp(0, -382, mv), y: 0,
+      wmP: eo(seg(t, 1.5, 2.15)), wmX: lerp(-60, -160, mv),
+    });
+    const out = eio(seg(t, 2.5, 2.8));
+    $('#s1').style.transform = `scale(${1 + 0.03 * t / 2.8 + out * 0.25})`;
+    $('#s1').style.opacity = 1 - out;
+  });
+}
+
+// ── 2 · Calcubill fly-over (2.8 – 6.6) ────────────────────────────────────────────────────────────────────
+video('#v-calc', 2.8, 1.0, 1.2);
+scene('s2', 2.8, 6.6, (t, d) => {
+  const p = eio(seg(t, 0, d)), inn = eo(seg(t, 0, 0.6)), out = eio(seg(t, 3.35, 3.8));
+  const rx = lerp(60, 26, p), rz = lerp(-34, -12, p), z = lerp(-500, 80, p) - (1 - inn) * 600, y = lerp(320, -30, p) - out * 900;
+  $('#s2world').style.transform = `translate3d(${lerp(-160, 80, p)}px, ${y}px, ${z}px) rotateX(${rx}deg) rotateZ(${rz}deg)`;
+  $('#s2').style.opacity = inn * (1 - out * 0.9);
+  const chip = (id, x, y, z, a) => { const k = eback(seg(t, a, a + 0.5)); const e = $(id); e.style.transform = `translate3d(${x}px, ${y}px, ${z * k + Math.sin((t + a) * 2.2) * 10}px) scale(${k})`; e.style.opacity = seg(t, a, a + 0.2); };
+  chip('#s2c1', 430, -420, 160, 0.7);
+  chip('#s2c2', -620, 120, 110, 1.0);
+  chip('#s2c3', 180, 360, 140, 1.3);
+});
+
+// ── 3 · product icons → Craveo (6.6 – 9.0) ───────────────────────────────────────────────────────────────
+{
+  const G = {
+    eis: '<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',
+    calc: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    hiway: '<path d="M8 3L5 21M16 3l3 18M12 5v3M12 11v3M12 17v3"/>',
+    skill: '<path d="M4 20h4v-5h4v-5h4V5h4"/>',
+    crav: '<path d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 8.5c0-1.6 1.2-2 1.2-3.6M13.8 8.5c0-1.6 1.2-2 1.2-3.6"/>',
+    red: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+    art: '<path d="M4 5h16v11H9l-5 4z"/>',
+    route: '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    saha: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+    next: '<path d="M4 8h16v11H4z"/><path d="M9 8V5h6v3"/>',
+  };
+  const order = ['skill', 'eis', 'calc', 'hiway', 'crav', 'red', 'art', 'route', 'saha', 'next', 'eis', 'calc'];
+  const row = $('#s3row'), STEP = 194, CI = 4;
+  const tiles = order.map((k) => { const d = document.createElement('div'); d.className = 'tile'; d.innerHTML = `<svg viewBox="0 0 24 24">${G[k]}</svg>`; row.appendChild(d); return d; });
+  scene('s3', 6.6, 9.0, (t) => {
+    const slide = eo5(seg(t, 0, 1.25));
+    const off = lerp(STEP * 6.5, 0, slide);
+    const focus = eio(seg(t, 1.05, 1.4)), leave = eio(seg(t, 1.45, 1.95));
+    tiles.forEach((el, i) => {
+      const x = (i - CI) * STEP + off;
+      const dist = Math.abs(x) / 900;
+      if (i === CI) {
+        el.style.transform = `translate(${x - 75 + leave * -330}px, -75px) scale(${1 + focus * 0.12 - leave * 0.06})`;
+        el.style.opacity = 1;
+        el.style.background = `rgb(${lerp(34, 255, focus)}, ${lerp(34, 255, focus)}, ${lerp(38, 255, focus)})`;
+        el.firstElementChild.style.stroke = focus > 0.5 ? '#fe4a23' : '#fff';
+        el.firstElementChild.style.strokeWidth = String(1.7 + focus * 0.5);
+      } else {
+        el.style.transform = `translate(${x - 75}px, -75px)`;
+        el.style.opacity = cl(1 - dist * 0.75) * (1 - leave) * (1 - focus * 0.45);
+      }
+    });
+    const ti = $('#s3title');
+    ti.style.left = 960 - 330 + 120 + 'px'; ti.style.top = 540 - 60 + 'px';
+    ti.style.clipPath = `inset(-20% ${100 - eo(seg(t, 1.6, 2.15)) * 100}% -20% 0)`;
+    ti.style.transform = `translateX(${(1 - eo(seg(t, 1.6, 2.15))) * -40}px)`;
+    const out = eio(seg(t, 2.2, 2.4));
+    $('#s3').style.transform = `scale(${1 + out * 0.12})`; $('#s3').style.opacity = 1 - out;
+  });
+}
+
+// ── 4 · Craveo (9.0 – 12.4) ──────────────────────────────────────────────────────────────────────────────
+video('#v-crav', 9.0, 0, 1);
+scene('s4', 9.0, 12.4, (t, d) => {
+  const p = eio(seg(t, 0, d)), inn = eo(seg(t, 0, 0.7)), out = eio(seg(t, 3.1, 3.4));
+  $('#s4world').style.transform = `translate3d(${lerp(160, 260, p)}px, ${lerp(160, 10, inn)}px, ${lerp(-250, 40, p)}px)`;
+  $('#s4phone').style.transform = `rotateY(${lerp(38, -18, p)}deg) rotateX(${lerp(14, 4, p)}deg) rotateZ(${lerp(-9, 3, p)}deg)`;
+  $('#s4ring').style.transform = `scale(${lerp(0.7, 1.05, p)})`; $('#s4ring').style.opacity = 0.9 * inn;
+  const chip = (id, x, y, z, a) => { const k = eback(seg(t, a, a + 0.5)); const e = $(id); e.style.transform = `translate3d(${x + (p - 0.5) * z * -0.5}px, ${y + Math.sin((t + a) * 2) * 8}px, ${z}px) scale(${k})`; e.style.opacity = seg(t, a, a + 0.2); };
+  chip('#s4c1', -560, -300, 180, 0.5);
+  chip('#s4c2', 260, -120, 240, 0.8);
+  chip('#s4c3', -500, 220, 120, 1.1);
+  const cap = eo(seg(t, 1.2, 1.8));
+  $('#s4cap').style.opacity = cap; $('#s4cap').style.transform = `translateY(${(1 - cap) * 30}px)`;
+  $('#s4').style.opacity = inn * (1 - out); $('#s4').style.transform = `scale(${1 + out * 0.15})`;
+});
+
+// ── 5 · RouteRadar mark (12.4 – 14.2) ─────────────────────────────────────────────────────────────────────
+{
+  const svg = $('#s5lines'), L = [];
+  const st = 'stroke:#fe4a23;stroke-width:1.3';
+  const cx = 960, cy = 540, pw = 230, ph = 276;
+  const top = cy - ph / 2, cY = top + 46 * 2.3;
+  [top, cY, cy + ph / 2].forEach((y) => L.push(svgEl(svg, 'line', { x1: -50, y1: y, x2: W + 50, y2: y, style: st })));
+  [cx - pw / 2, cx, cx + pw / 2].forEach((x) => L.push(svgEl(svg, 'line', { x1: x, y1: -50, x2: x, y2: H + 50, style: st })));
+  L.push(svgEl(svg, 'circle', { cx, cy: cY, r: 40 * 2.3, style: st }));
+  L.push(svgEl(svg, 'circle', { cx, cy: cY, r: 16 * 2.3, style: st }));
+  scene('s5', 12.4, 14.2, (t) => {
+    L.forEach((l, i) => { draw(l, eio(seg(t, i * 0.04, 0.5 + i * 0.04))); l.style.opacity = 1 - 0.75 * seg(t, 1.0, 1.5); });
+    draw($('#s5pinStroke'), eio(seg(t, 0.25, 0.85)));
+    $('#s5pinFill').style.opacity = eio(seg(t, 0.75, 0.95));
+    const dot = eback(seg(t, 0.9, 1.25)); $('#s5dot').style.transform = `scale(${dot})`; $('#s5dot').style.transformOrigin = '50px 46px';
+    const mv = eio(seg(t, 1.0, 1.45));
+    const pin = $('#s5pin');
+    pin.style.left = lerp(cx - pw / 2, cx - 520 - pw / 2, mv) + 'px'; pin.style.top = top + 'px';
+    pin.style.transform = `scale(${lerp(1, 0.78, mv)})`;
+    const ti = $('#s5title'); ti.style.left = cx - 520 + 150 + 'px'; ti.style.top = cy - 60 + 'px';
+    const r = eo(seg(t, 1.15, 1.6)); ti.style.clipPath = `inset(-20% ${100 - r * 100}% -20% 0)`; ti.style.transform = `translateX(${(1 - r) * -40}px)`;
+    const out = eio(seg(t, 1.6, 1.8)); $('#s5').style.opacity = 1 - out; $('#s5').style.transform = `scale(${1 + out * 0.1})`;
+  });
+}
+
+// ── 6 · fleet cards (14.2 – 18.2) ─────────────────────────────────────────────────────────────────────────
+video('#v-fleet', 14.2, 3.8, 0.9); // the map part of the clip (3.8–7.4 s)
+{
+  const bars = $('#s6bars'); const hs = [0.45, 0.7, 0.5, 0.9, 0.65, 1, 0.8];
+  const bs = hs.map((h, i) => { const b = document.createElement('div'); b.style.cssText = `width:34px;border-radius:8px;background:${i === 5 ? '#fe4a23' : '#dfe3ec'}`; bars.appendChild(b); return { b, h }; });
+  scene('s6', 14.2, 18.2, (t, d) => {
+    const p = eio(seg(t, 0, d)), inn = eo(seg(t, 0, 0.5)), out = eio(seg(t, 3.7, 4.0));
+    $('#s6world').style.transform = `translate3d(${lerp(160, -140, p)}px, ${lerp(120, -90, p)}px, ${lerp(-120, 40, p)}px) rotateX(${lerp(54, 46, p)}deg) rotateZ(${lerp(-40, -30, p)}deg) translate(-630px, -520px)`; // pivot on the group's centre
+    const card = (id, a) => { const k = eo(seg(t, a, a + 0.6)); const e = $(id); e.style.transform = `translateZ(${lerp(-260, 0, k) + (k >= 1 ? 0 : 0)}px)`; e.style.opacity = k; };
+    card('#s6a', 0); card('#s6b', 0.2); card('#s6c', 0.35); card('#s6d', 0.5); card('#s6e1', 0.65); card('#s6e2', 0.75); card('#s6e3', 0.85);
+    bs.forEach(({ b, h }, i) => { b.style.height = 54 * h * eo(seg(t, 0.5 + i * 0.06, 1.0 + i * 0.06)) + 'px'; });
+    $('#s6').style.opacity = inn * (1 - out);
+  });
+}
+
+// ── 7 · Artisan dashboard (18.2 – 20.8) ──────────────────────────────────────────────────────────────────
+video('#v-art', 18.2, 22.5, 1.0);
+scene('s7', 18.2, 20.8, (t, d) => {
+  const p = eio(seg(t, 0, d)), inn = eo(seg(t, 0, 0.45)), out = eio(seg(t, 2.35, 2.6));
+  $('#s7world').style.transform = `translate3d(${lerp(-260, 200, p)}px, ${lerp(200, -40, p)}px, ${lerp(-300, 60, p)}px) rotateX(${lerp(42, 24, p)}deg) rotateY(${lerp(-10, 6, p)}deg) rotateZ(${lerp(-18, -8, p)}deg)`;
+  const chip = (id, x, y, z, a) => { const k = eback(seg(t, a, a + 0.5)); const e = $(id); e.style.transform = `translate3d(${x}px, ${y + Math.sin((t + a) * 2.4) * 8}px, ${z}px) scale(${k})`; e.style.opacity = seg(t, a, a + 0.2); };
+  chip('#s7c1', 380, -360, 170, 0.5);
+  chip('#s7c2', -700, 280, 130, 0.85);
+  $('#s7').style.opacity = inn * (1 - out);
+});
+
+// ── 8 · logo construction (20.8 – 24.4) ───────────────────────────────────────────────────────────────────
+{
+  const svg = $('#s8lines'), L = [];
+  const st = 'stroke:rgba(255,255,255,.13);stroke-width:1.1';
+  for (let i = -4; i <= 4; i++) {
+    const o = i * 230;
+    L.push(svgEl(svg, 'line', { x1: 960 + o - 700, y1: -160, x2: 960 + o + 700, y2: H + 160, style: st }));
+    L.push(svgEl(svg, 'line', { x1: 960 + o + 700, y1: -160, x2: 960 + o - 700, y2: H + 160, style: st }));
+  }
+  [270, 540, 810].forEach((y) => L.push(svgEl(svg, 'line', { x1: -50, y1: y, x2: W + 50, y2: y, style: st })));
+  const order = L.map((l, i) => [l, Math.abs((i % 18) - 9) * 0.035]);
+  scene('s8', 20.8, 24.4, (t) => {
+    order.forEach(([l, dl]) => { draw(l, eio(seg(t, dl, dl + 0.8))); l.style.opacity = 1 - 0.55 * seg(t, 2.2, 2.9); });
+    const ch = $('#s8chev').firstElementChild; draw(ch, eio(seg(t, 0.15, 0.5)));
+    $('#s8chev').style.opacity = 1 - seg(t, 0.75, 0.95);
+    $('#s8chev').style.transform = `translateY(${eo(seg(t, 0.15, 0.6)) * -14}px)`;
+    const grow = eo(seg(t, 0.8, 1.6)), mv = eio(seg(t, 2.0, 2.55));
+    logo('s8', {
+      orangeP: seg(t, 0.75, 1.2), blueP: eio(seg(t, 0.85, 1.45)),
+      scale: lerp(lerp(0.35, 1.55, grow) + 0.06 * seg(t, 1.6, 2.0), 0.62, mv), x: lerp(0, -382, mv), y: 0,
+      wmP: eo(seg(t, 2.3, 2.9)), wmX: -160,
+    });
+    const out = eio(seg(t, 3.3, 3.6)); $('#s8').style.opacity = 1 - out;
+  });
+}
+
+// ── 9 · product page + tagline (24.4 – 28.8) ─────────────────────────────────────────────────────────────
+scene('s9', 24.4, 28.8, (t, d) => {
+  const p = eio(seg(t, 0, 3.4)), inn = eo(seg(t, 0, 0.5));
+  $('#s9world').style.transform = `translate3d(${lerp(120, 40, p)}px, ${lerp(-120, -2420, p)}px, ${lerp(-500, -120, p)}px) rotateX(${lerp(38, 30, p)}deg) rotateY(${lerp(14, 6, p)}deg) rotateZ(${lerp(-14, -8, p)}deg)`;
+  $('#s9world').style.opacity = inn;
+  const e = eio(seg(t, 3.2, 3.6)); const end = $('#s9end');
+  end.style.opacity = e; end.firstElementChild.style.transform = `translateY(${(1 - eo(seg(t, 3.25, 3.8))) * 40}px)`;
+  end.style.background = `rgba(12,12,14,${e})`;
+  const fade = seg(t, 4.15, 4.4); $('#s9').style.filter = `brightness(${1 - fade})`;
+});
+
+const DURATION = 28.8;
+
+// ── frame driver ─────────────────────────────────────────────────────────────────────────────────────────
+window.DURATION = DURATION;
+window.ready = Promise.all([
+  document.fonts.ready,
+  ...[...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))),
+  ...VIDEOS.map(({ el }) => new Promise((r) => { if (el.readyState >= 2) r(); else { el.addEventListener('loadeddata', r, { once: true }); el.addEventListener('error', r, { once: true }); el.load(); } })),
+]);
+window.renderAt = async (t) => {
+  for (const s of SCENES) {
+    const on = t >= s.a && t < s.b;
+    s.el.style.display = on ? 'block' : 'none';
+    if (on) s.fn(t - s.a, s.b - s.a);
+  }
+  await Promise.all(VIDEOS.map(({ el, start, offset, rate }) => {
+    if (el.closest('.scene').style.display === 'none') return 0;
+    const dur = el.duration || 1;
+    const want = (offset + Math.max(0, t - start) * rate) % dur;
+    if (Math.abs(el.currentTime - want) < 0.001) return 0;
+    return new Promise((r) => { const to = setTimeout(r, 1500); el.addEventListener('seeked', () => { clearTimeout(to); r(); }, { once: true }); el.currentTime = want; });
+  }));
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+</script>
+</body>
+</html>

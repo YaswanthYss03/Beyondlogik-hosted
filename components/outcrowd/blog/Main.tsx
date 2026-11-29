@@ -28,7 +28,7 @@ export default function Main({ topic }: { topic?: string }) {
               <div role="list" className="category-links-wrap w-dyn-items">
                 {TOPICS.map((t) => (
                   <div role="listitem" className="w-dyn-item" key={t}>
-                    <a href={`/blog?topic=${topicKey(t)}`} aria-current={topic === topicKey(t) ? 'page' : undefined} className={`category-link w-inline-block${topic === topicKey(t) ? ' w--current' : ''}`}>
+                    <a href={`/blog/topic/${topicKey(t)}`} aria-current={topic === topicKey(t) ? 'page' : undefined} className={`category-link w-inline-block${topic === topicKey(t) ? ' w--current' : ''}`}>
                       <div className="category-name">{t}</div>
                     </a>
                   </div>

@@ -98,3 +98,28 @@ for (const kind of Object.keys(STORES)) test(`[${kind}] cross-site guard: POSTs 
   assert.equal(r.status, 403);
   srv.close();
 });
+
+test('CORS: only ALLOWED_ORIGINS may call cross-origin, with credentials', async () => {
+  const app = createApp({ GOOGLE_CLIENT_ID: CLIENT, SESSION_SECRET: 'x'.repeat(40), ALLOWED_ORIGINS: 'https://www.beyondlogik.com, https://beyondlogik.com/' },
+    { store: STORES.firestore(), keyFor: async () => publicKey });
+  const srv = createServer(app);
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  try {
+    const pre = await fetch(base + '/api/problems', { method: 'OPTIONS', headers: { Origin: 'https://www.beyondlogik.com', 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type,x-sirpi' } });
+    assert.equal(pre.status, 204);
+    assert.equal(pre.headers.get('access-control-allow-origin'), 'https://www.beyondlogik.com');
+    assert.equal(pre.headers.get('access-control-allow-credentials'), 'true');
+    assert.match(pre.headers.get('access-control-allow-headers'), /X-Sirpi/);
+
+    const get = await fetch(base + '/api/config', { headers: { Origin: 'https://beyondlogik.com' } });
+    assert.equal(get.status, 200);
+    assert.equal(get.headers.get('access-control-allow-origin'), 'https://beyondlogik.com');
+
+    const evil = await fetch(base + '/api/problems', { method: 'OPTIONS', headers: { Origin: 'https://evil.example', 'Access-Control-Request-Method': 'POST' } });
+    assert.equal(evil.status, 403);
+    assert.equal(evil.headers.get('access-control-allow-origin'), null);
+    const evilGet = await fetch(base + '/api/config', { headers: { Origin: 'https://evil.example' } });
+    assert.equal(evilGet.headers.get('access-control-allow-origin'), null);
+  } finally { srv.close(); }
+});

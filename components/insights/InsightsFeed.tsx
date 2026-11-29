@@ -128,7 +128,7 @@ export default function InsightsFeed({ posts, topics, picks, author, about }: Pr
           <section className="bl-ins-about">
             <h2 className="bl-ins-side-h">About Insights</h2>
             <p>{about}</p>
-            <a href="/contact-us" className="bl-ins-about-link">Get in touch →</a>
+            <a href="/contact-us" className="bl-ins-about-link">Get in touch</a>
           </section>
         </aside>
       </div>

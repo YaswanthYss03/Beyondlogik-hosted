@@ -144,7 +144,29 @@ export function createApp(env = process.env, deps = {}) {
     throw fail(404, 'not found');
   }
 
+  /* ── CORS: lets the static site on another subdomain (e.g. www.beyondlogik.com → api.beyondlogik.com) call this server
+     with its session cookie. Only the origins in ALLOWED_ORIGINS get the headers; with the X-Sirpi header that forces a
+     preflight, no other site can post or vote on a visitor's behalf. Unset = same-origin proxy only (the dev setup). ── */
+  const origins = new Set(String(env.ALLOWED_ORIGINS || '').split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean));
+  const cors = (req, res) => {
+    const o = req.headers.origin;
+    if (!o || !origins.has(o)) return false;
+    res.setHeader('Access-Control-Allow-Origin', o);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Vary', 'Origin');
+    return true;
+  };
+
   return async (req, res) => {
+    const allowed = cors(req, res);
+    if (req.method === 'OPTIONS') { // preflight
+      if (allowed) {
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Sirpi');
+        res.setHeader('Access-Control-Max-Age', '600');
+      }
+      res.writeHead(allowed ? 204 : 403); return res.end();
+    }
     try { await handle(req, res); }
     catch (e) {
       const status = e.status || 500;

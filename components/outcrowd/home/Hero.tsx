@@ -23,7 +23,7 @@ export default function Hero() {
           <div className="show-wrap">
             <div className="showreal-home">
               <div className="lap-top-bg" />
-              <div className="show-real-video w-embed" dangerouslySetInnerHTML={{ __html: "<div style=\"width: 100%; height: 100%;\" class=\"w-background-video w-background-video-atom\">\n  <video id=\"video\" playsinline=\"\" loop=\"\" muted=\"\" autoplay=\"\" data-wf-ignore=\"true\" data-object-fit=\"cover\">\n    <source src=\"/brand/showreel-beyondlogik.mp4\" data-wf-ignore=\"true\">\n  </video>\n</div>" }} />
+              <div className="show-real-video w-embed" dangerouslySetInnerHTML={{ __html: "<div style=\"width: 100%; height: 100%;\" class=\"w-background-video w-background-video-atom\">\n  <video id=\"video\" playsinline=\"\" loop=\"\" muted=\"\" autoplay=\"\" preload=\"auto\" poster=\"/video/showreel-beyondlogik-reel-poster.webp\" data-wf-ignore=\"true\" data-object-fit=\"cover\">\n    <source src=\"/video/showreel-beyondlogik-reel.mp4\" type=\"video/mp4\" data-wf-ignore=\"true\">\n  </video>\n</div>" }} />
               <div className="stats-card-gradient hero-gradient" />
             </div>
           </div>

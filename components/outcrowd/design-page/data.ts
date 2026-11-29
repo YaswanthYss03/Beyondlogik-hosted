@@ -3,9 +3,9 @@ import type { OcPageData } from '@/components/outcrowd/types';
 export const data: OcPageData = {
   "meta": {
     "title": "Design solutions for startups ✪ Beyondlogik ✪ Professional website design agency for startups and their digital products",
-    "description": "Design solutions for startups and their digital products ➠ Website design and development services ☑ We create great website designs for startups and fast growing companies ✓",
+    "description": "Design solutions for startups and their digital products – Website design and development services ☑ We create great website designs for startups and fast growing companies ✓",
     "ogTitle": "Design solutions for startups ✪ Beyondlogik ✪ Professional website design agency for startups and their digital products",
-    "ogDescription": "Design solutions for startups and their digital products ➠ Website design and development services ☑ We create great website designs for startups and fast growing companies ✓"
+    "ogDescription": "Design solutions for startups and their digital products – Website design and development services ☑ We create great website designs for startups and fast growing companies ✓"
   },
   "headStyles": [
     "\n  /* Scroll */\n  ::-webkit-scrollbar { width: 0px; }\n  ::-webkit-scrollbar-thumb { background: #ccc;}\n  ::-webkit-scrollbar-track { background: #fff;}   \n\n\n  html.lenis {\n    height: auto;\n  }\n  .lenis.lenis-smooth {\n    scroll-behavior: auto;\n  }\n  .lenis.lenis-smooth [data-lenis-prevent] {\n    overscroll-behavior: contain;\n  }\n  .lenis.lenis-stopped {\n    overflow: hidden;\n  }\n",

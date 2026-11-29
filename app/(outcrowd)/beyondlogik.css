@@ -68,6 +68,14 @@ body .case-rotate-img.set-1, body .case-rotate-img.set-3 { object-fit: cover; }
   body .case-list > .case-list-item .case-video video { object-fit: cover; }
 }
 
+/* phones: the stacked card keeps its square video on top (Webflow's mobile rule sets the box to height:auto, and the
+   absolutely positioned video inside gives it no height, so the film collapsed to 0 px) */
+@media (max-width: 767px) {
+  body .case-list > .case-list-item > .case-list-item-one { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+  body .case-list > .case-list-item .case-video { height: 100%; }
+  body .case-list > .case-list-item .case-video video { object-fit: cover; }
+}
+
 /* ── /contact-us: two offices (Coimbatore, Madurai) stacked in the left column, beside the photo ── */
 body .location-left { flex-direction: column; gap: 5.5rem; }
 @media (max-width: 767px) { body .location-left { gap: 3.5rem; padding: 3rem 0; } }
@@ -76,3 +84,139 @@ body .location-left { flex-direction: column; gap: 5.5rem; }
 body .collection-item.bl-more-hidden { display: none; }
 body .collection-item.bl-more-in { animation: bl-more-fade .4s ease both; }
 @keyframes bl-more-fade { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+
+/* ── FAQ (components/outcrowd/shared/Faq.tsx): phones show only the 6 main questions ── */
+@media (max-width: 767px) { body .faq-dropdown.bl-faq-desk { display: none; } }
+
+/* ── phones: pinned (position: sticky) sections ──
+   Webflow's `@media (max-width:479px) { .section { overflow: hidden } }` turns every section into a scroll container,
+   which stops position: sticky inside it from pinning: the /about-us hero, "Our values" and "The story of Beyondlogik"
+   scrolled away and left screens of empty background. overflow: clip still cuts off sideways overflow but keeps sticky working. */
+@media (max-width: 479px) { body .section { overflow: clip; } }
+
+/* ── /about-us "The story of Beyondlogik" on phones: a vertical timeline instead of the desktop sideways scroll ──
+   (the sideways track is sized for wide screens: on phones the images slid over the year text and the 900vh scroll
+   ran on for screens of empty black after 2027). The !important rules beat the inline styles the Webflow scroll
+   interaction keeps writing. */
+@media (max-width: 767px) {
+  body .heaight-about-3 { height: auto; }
+  body .section.black.pointer { margin-top: 0; } /* the desktop pulls this section up 100vh under the pinned panel; stacked, it would cover "curious minds" */
+  body .about-3-sticky { position: relative; height: auto; }
+  body .about-3-sticky .the-story { position: static; transform: none !important; opacity: 1 !important; padding: 4rem 1.25rem 0; font-size: 1.5rem; line-height: 1.2; white-space: normal; }
+  body .text--img-sticky-wrap { width: 100%; height: auto; overflow: visible; padding: 2rem 1.25rem 4rem; }
+  body .text--img-sticky-block { transform: none !important; flex-direction: column; align-items: stretch; gap: 1.25rem; height: auto; padding: 0; }
+  body .text-sticky-block, body .text-sticky-block._1, body .text-sticky-block._2, body .text-sticky-block._3, body .text-sticky-block._4 { align-self: stretch; gap: .75rem; margin-top: 2.5rem; }
+  body .text-sticky-block._1 { margin-top: 0; }
+  body .text-sticky-block._1, body .text-sticky-block._2 { flex-direction: column-reverse; } /* year above its text, like 2026 and 2027 */
+  body .text--img-sticky-block .year { font-size: 5.5rem; letter-spacing: -.3rem; line-height: 1; height: auto; padding-top: 0; }
+  body .text--img-sticky-block .year-desc, body .text--img-sticky-block .year-desc._2 { width: auto; max-width: none; }
+  body .text--img-sticky-block .canvas-wrapper { width: 100%; flex: none; }
+  body .text--img-sticky-block .img-sticky-block { display: block; width: 100% !important; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1rem; }
+  body .text--img-sticky-block .img-sticky-block._2, body .text--img-sticky-block .img-sticky-block._3, body .text--img-sticky-block .img-sticky-block._4 { aspect-ratio: 3 / 2; } /* the product images are 3:2: shown whole */
+  body .text--img-sticky-block .img-sticky-block._1 { aspect-ratio: 5 / 4; } /* 2024 collage: shown whole */
+  body .shadow-history-left, body .shadow-history-right { display: none; }
+}
+
+/* ── home: the floating "Book a demo" pill sat on top of the text on every phone screen; phones reach the same page
+   through the menu's Contact button and the in-page buttons ── */
+@media (max-width: 767px) { body .contact-book-a-call.home { display: none; } }
+
+/* ── /blog list cards on phones: the title size the original gives them there (its .text-style-2lines), so a long title
+   no longer runs to eight lines beside the thumbnail ── */
+@media (max-width: 767px) {
+  body .collection-item-link { gap: 1rem; }
+  body .collection-item-link .article-new-text-block { flex: 1; min-width: 0; padding-bottom: .5rem; gap: .6rem; }
+  body .collection-item-link .new-article-name { font-size: 1.125rem; line-height: 1.3; }
+}
+
+/* ── home "Insights": the section is pulled 5rem up under the white clients block, but on phones Webflow drops its top
+   padding to 2.25rem, so the heading sat under that block; put the 5rem back ── */
+@media (max-width: 767px) { body .section.is-blog { padding-top: 7.25rem; } }
+
+/* ── phones: a taller top bar (4rem → 4.75rem; the menu interaction in webflow.schunk.905be…js closes to the same
+   height) with a larger logo and burger ── */
+@media (max-width: 767px) {
+  body .header-wrapper { height: 4.75rem; padding: 1.15rem 1.25rem; }
+  body .nav-new { height: 2.45rem; }
+  body .logo-nav, body .logo-nav.w--current { width: 2.9rem; }
+  body .logo-white, body .logo-black { width: 2.9rem; }
+  body .burger-line { width: 1.85rem; }
+}
+
+/* ── /products on phones: each product's tags three to a row, under the "Product" label ── */
+@media (max-width: 767px) {
+  body .case-list-item-two-service-list { flex-flow: row wrap; align-items: center; column-gap: 1rem; row-gap: .6rem; }
+  body .case-list-item-two-service-list > .services { flex: 0 0 100%; margin-bottom: 0; }
+  body .case-list-item-two-service-list-item { flex: 0 0 calc((100% - 2rem) / 3); min-width: 0; gap: .5rem; }
+}
+
+/* ── /design-page on phones (components/outcrowd/design-page/MobileScrollFx.tsx adds html.bl-mfx and the --bl-* values) ──
+   hero: the device mockups fill the screen and rise away as you swipe; opening section: 420vh instead of 900vh, the
+   illustration rises from the bottom of the screen, "Design for business" fades in, then it all slides up onto black.
+   !important beats the inline styles of the Webflow interactions these pieces share with the desktop. */
+@media (max-width: 767px) {
+  html.bl-mfx body .hero_section_2 { min-height: calc(100svh - 100px); overflow: clip; }
+  html.bl-mfx body .hero_section_2 .devices_sc { flex: 1; height: auto; min-height: 58svh; }
+  html.bl-mfx body .hero_section_2 .devices_frame { transform: translateY(var(--bl-dev-y, 0px)) scale(1.85); transform-origin: 50% 0; margin-top: 8svh; will-change: transform; }
+  html.bl-mfx body .section-20 { height: 420vh !important; }
+  html.bl-mfx body .section-20 .div-block-369, html.bl-mfx body .section-20 .div-block-694 { display: none !important; }
+  html.bl-mfx body .section-20 .div-block-206 { transform: translateY(var(--bl-img-y, 100vh)) scale(1.15) !important; filter: brightness(calc(1 - .5 * var(--bl-img-dim, 0))); z-index: 1 !important; will-change: transform; }
+  html.bl-mfx body .section-20 .div-block-99 { opacity: var(--bl-ov-o, 0) !important; z-index: 0 !important; }
+  html.bl-mfx body .section-20 .div-block-207 { opacity: var(--bl-dfb-o, 0) !important; transform: translateY(var(--bl-dfb-y, 40px)) !important; z-index: 3 !important; }
+  html.bl-mfx body .section-20 .div-block-207 .heading-54,
+  html.bl-mfx body .section-20 .div-block-207 .design_paragraph { opacity: 1 !important; transform: none !important; }
+  html.bl-mfx body .section-20 .lottie_bl { opacity: var(--bl-lot-o, 0) !important; z-index: 2 !important; }
+}
+
+/* ── phones: the other long scroll-driven sections play over less scrolling (their Webflow timelines are fractions of
+   the section height, so a shorter section plays the same animation faster) ── */
+@media (max-width: 767px) {
+  body .flower_section.flower_1440 { height: 330vh; }   /* /design-page "Working Process": 600–620vh before */
+  body .dev_animation_section { height: 200vh; }        /* /development-page "</ Develop >": 300vh before */
+}
+
+/* ── /development-page on phones: "Frontend / Backend" swapped places by sliding through each other, so mid-scroll the
+   two words sat on top of one another; they now stay put and only the highlight (opacity) moves between them ── */
+@media (max-width: 767px) { body .mobile_front_back .mob_front, body .mobile_front_back .mob_back { transform: none !important; } }
+
+/* ── phones: empty stretches ──
+   /design-page: on small phones Webflow makes the pinned stage 140vh tall and pulls it 150px up, so the Synergy pills
+   sat near the top of the screen with a long black stretch under them before "What's our secret?"; one screen tall,
+   pinned at the top, the pills stay centred.
+   /development-page: the "</ Develop >" block kept the desktop's 350px of bottom padding. */
+@media (max-width: 767px) {
+  html.bl-mfx body .section-20 .div-block-203 { height: 100svh !important; top: 0 !important; }
+  html.bl-mfx body .section-20 .lottie_bl { top: 50% !important; transform: translateY(-50%) !important; }
+  html.bl-mfx body .black_block_pixels .icons_block { padding-top: 40px; }
+  body .dev_animation_section { padding-bottom: 0; }
+}
+
+/* ── /blog: the category filter row scrolls sideways without showing a scrollbar ── */
+body .category-list { scrollbar-width: none; -ms-overflow-style: none; }
+body .category-list::-webkit-scrollbar { display: none; height: 0; }
+
+/* ── /about-us timeline (desktop/tablet): 2025 Craveo, 2026 Beyondlogik EIS, 2027 Highway Hub are 3:2 images; Webflow
+   stretches each image to its slot (object-fit: fill), so the 2026 and 2027 slots get the same 3:2 shape as 2025 ── */
+@media (min-width: 768px) {
+  body .img-sticky-block._3, body .img-sticky-block._4 { width: 70vw; }
+  body .img-sticky-block._2, body .img-sticky-block._3, body .img-sticky-block._4 { object-fit: cover; }
+  body .img-sticky-block._1 { width: 58.33vw; object-fit: cover; } /* 2024: the client-work collage is 5:4 (46.67vw tall) */
+}
+
+/* ── footer "Our offices": a line-art landmark per city (components/outcrowd/shared/OfficeIcons.tsx) ── */
+body .bl-offices { display: flex; gap: 1.4rem; margin-top: .5rem; }
+body .bl-office { display: flex; flex-direction: column; align-items: center; gap: .7rem; text-decoration: none; }
+body .bl-office-badge { width: 4.6rem; height: 4.6rem; border-radius: 50%; background: #1a1a1c; border: 1px solid rgba(255, 255, 255, .1); display: grid; place-items: center; transition: border-color .3s ease, background-color .3s ease; }
+body .bl-office-badge svg { width: 3.3rem; height: 3.3rem; fill: none; stroke: #cfcfcf; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s ease; }
+body .bl-office-badge svg circle { fill: #cfcfcf; stroke: none; transition: fill .3s ease; }
+body .bl-office-name { color: #737373; font-size: .97222rem; line-height: 1.2; transition: color .3s ease; }
+body .bl-office:hover .bl-office-badge, body .bl-office:focus-visible .bl-office-badge { border-color: #fe4a23; background: #201512; }
+body .bl-office:hover .bl-office-badge svg, body .bl-office:focus-visible .bl-office-badge svg { stroke: #fff; }
+body .bl-office:hover .bl-office-badge svg circle { fill: #fff; }
+body .bl-office:hover .bl-office-name, body .bl-office:focus-visible .bl-office-name { color: #fff; }
+@media (max-width: 479px) {
+  body .bl-offices { gap: .8rem; }
+  body .bl-office-badge { width: 3.7rem; height: 3.7rem; }
+  body .bl-office-badge svg { width: 2.7rem; height: 2.7rem; }
+  body .bl-office-name { font-size: .875rem; }
+}

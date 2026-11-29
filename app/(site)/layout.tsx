@@ -3,7 +3,6 @@ import './webflow.css';
 import './inline.css';
 import './site.css';
 import './light.css';
-import SiteHeader from '@/components/SiteHeader';
 
 export const metadata: Metadata = {
   // absolute base for social-preview images (e.g. the Insights covers). Set SITE_URL=https://your-domain when building for production.
@@ -21,7 +20,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="w-mod-js">
       <body>
-        <SiteHeader />
         {children}
       </body>
     </html>

@@ -1,7 +1,7 @@
 /**
  * All copy on the site lives here (single source of truth).
  * The brand is "Beyondlogik" and the product is "Beyondlogik EIS".
- * Location and social links are real; the phone number is still a placeholder.
+ * Location, phone and social links are real.
  */
 export const brand = {
   name: 'Beyondlogik',
@@ -10,10 +10,10 @@ export const brand = {
 };
 
 export const contact = {
-  address: ['Coimbatore & Madurai, Tamil Nadu,', 'Coimbatore · Madurai, India'],
+  address: ['Coimbatore & Madurai, Tamil Nadu,', 'Coimbatore, India'],
   email: 'info@beyondlogik.com',
-  phone: '+00 000 000 0000',
-  phoneHref: 'tel:+000000000000',
+  phone: '+91 9159441887',
+  phoneHref: 'tel:+919159441887',
   // Where the demo form posts. Leave empty to fall back to opening a pre-filled email.
   formEndpoint: process.env.NEXT_PUBLIC_DEMO_FORM_ENDPOINT || '',
 };
@@ -96,8 +96,8 @@ export const modules = {
   tag: '10+ products',
   items: [
     { n: 1, title: 'Feeding people', text: 'Craveo and Highway Hub let people order ahead and collect without waiting.', video: '/video/focus-feeding.mp4', poster: '/video/focus-feeding-poster.webp' },
-    { n: 2, title: 'Empowering work', text: 'Calcubill, Safe Exam Browser and Skill Pro run billing, operations and exams.', video: '/video/focus-work.mp4', poster: '/video/focus-work-poster.webp' },
-    { n: 3, title: 'Hiring smarter', text: 'RedHander and Prospectra screen candidates and qualify leads with AI.', video: '/video/focus-hiring.mp4', poster: '/video/focus-hiring-poster.webp' },
+    { n: 2, title: 'Empowering work', text: 'Calcubill and Skill Pro run billing, operations and skill assessments.', video: '/video/focus-work.mp4', poster: '/video/focus-work-poster.webp' },
+    { n: 3, title: 'Hiring smarter', text: 'RedHander and Artisan screen candidates and qualify leads with AI.', video: '/video/focus-hiring.mp4', poster: '/video/focus-hiring-poster.webp' },
     { n: 4, title: 'Moving people', text: 'RouteRadar shows buses, fleets and field vehicles live, with instant safety alerts.', video: '/video/focus-moving.mp4', poster: '/video/focus-moving-poster.webp' },
     { n: 5, title: 'Including everyone', text: 'SahaBandh and NextStep bring matchmaking and jobs to differently-abled people.', video: '/video/focus-including.mp4', poster: '/video/focus-including-poster.webp' },
     { n: 6, title: 'Automating tasks', text: 'Agentic AI plans, runs and optimizes routine tasks so teams can focus on what matters.', video: '/video/focus-automating.mp4', poster: '/video/focus-automating-poster.webp' },
@@ -126,12 +126,12 @@ export const learning = {
 };
 
 /**
- * The hero showreel (taken from outcrowd.io: 1920×1080, 28.7 s). It is Outcrowd's own footage (it includes their logo and
- * client work) and only a stand-in: replace the files in /public/video (or these paths) with Beyondlogik footage.
+ * The home hero showreel: Beyondlogik's own reel (1920×1080, 28.8 s), rendered by tools/showreel (reel.html + render.mjs).
+ * The home page embeds it in components/outcrowd/home/Hero.tsx.
  */
 export const showreel = {
-  video: '/video/showreel-home.mp4',
-  poster: '/video/showreel-poster.webp',
+  video: '/video/showreel-beyondlogik-reel.mp4',
+  poster: '/video/showreel-beyondlogik-reel-poster.webp',
 };
 
 /** NOTE: not shown on the home page any more (the "10+ products" section was removed); kept for the Products page. */
@@ -142,10 +142,9 @@ export const products = {
     { cat: 'Ordering', type: 'Food ordering', year: '2025', name: 'Craveo', text: 'A modern preordering system for institutions and restaurants, helping users order ahead and collect without waiting.' },
     { cat: 'Ordering', type: 'Travel', year: '2025', name: 'Highway Hub', text: 'A location-aware preordering app that helps travellers find nearby stops, place orders and stay on schedule.' },
     { cat: 'Business Software', type: 'Business ops', year: '2026', name: 'Calcubill', text: 'An all-in-one business operations platform for billing, management, reporting and daily business control.' },
-    { cat: 'Business Software', type: 'Education security', year: '2025', name: 'Safe Exam Browser', text: 'A secure, ethical browser for students that helps institutions run exams with controlled access and fair usage.' },
     { cat: 'Business Software', type: 'Skill assessment', year: '2026', name: 'Skill Pro', text: 'Evaluate and enhance skills with assessments, progress visibility and guided improvement paths.' },
     { cat: 'AI', type: 'Recruitment', year: '2026', name: 'RedHander', text: 'Recruit the right way with AI-supported hiring workflows for screening, evaluation and smarter candidate decisions.' },
-    { cat: 'AI', type: 'Lead qualification', year: '2025', name: 'Prospectra', text: 'An AI sales assistant that reaches every lead by call and message, understands what they need, and captures requirements, budget, timelines and key details in a ready-to-act brief.' },
+    { cat: 'AI', type: 'Lead qualification', year: '2025', name: 'Artisan', text: 'An AI sales assistant that reaches every lead by call and message, understands what they need, and captures requirements, budget, timelines and key details in a ready-to-act brief.' },
     { cat: 'Transport', type: 'Fleet tracking', year: '2026', name: 'RouteRadar', text: 'Real-time GPS tracking for buses, fleets and field vehicles, with live locations, trip history, route visibility and instant safety alerts.' },
     { cat: 'Inclusion', type: 'Matrimony', year: '2025', name: 'SahaBandh', text: 'A matrimony platform designed for accessible, respectful matchmaking for differently-abled people.' },
     { cat: 'Inclusion', type: 'Jobs', year: '2025', name: 'NextStep', text: 'A job portal for differently-abled people, connecting candidates with inclusive opportunities and simpler applications.' },

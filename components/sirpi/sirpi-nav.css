@@ -1,0 +1,62 @@
+/* =====================================================================
+   The other pages' top navigation on /studio (components/sirpi/SirpiNav.tsx).
+   Webflow styles it already (app/(site)/webflow.css is the same stylesheet as public/outcrowd/css/webflow.css);
+   this adds the Beyondlogik glass from app/(outcrowd)/beyondlogik.css and undoes the older /studio header rules in
+   site.css / light.css that share class names with it. Everything is scoped to .bl-ocnav.
+   ===================================================================== */
+:root { --bl-nav-extra: 6rem; }
+
+/* glass bar (beyondlogik.css) */
+@media (min-width: 768px) {
+  body .bl-ocnav .header-wrapper { pointer-events: none; }
+  body .bl-ocnav .header-wrapper .nav-new {
+    pointer-events: auto;
+    width: calc(41.25rem + var(--bl-nav-extra));
+    background-color: rgba(250, 250, 250, 0.88);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+}
+@media (max-width: 767px) {
+  body .bl-ocnav .header-wrapper {
+    background-color: rgba(8, 8, 8, 0.82);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+    transition: background-color 0.3s ease;
+  }
+  body .bl-ocnav .header-wrapper.bl-light { background-color: rgba(250, 250, 250, 0.88); }
+}
+
+/* above the Sirpi loader, pen bar and grain */
+body .bl-ocnav { position: relative; z-index: 100000; color: #333; }
+
+/* undo site.css: the old header drew a wide text wordmark in these slots */
+body .bl-ocnav .logo-nav,
+body .bl-ocnav .logo-nav.w--current { width: 2.46569rem; height: auto; }
+body .bl-ocnav .logo-white,
+body .bl-ocnav .logo-black { width: 2.46569rem; padding-top: .5rem; font-size: inherit; line-height: inherit; transition: opacity 0.3s ease, z-index 0.3s ease; }
+body .bl-ocnav .nav-new { transition: background-color 0.3s ease; }
+
+/* undo light.css (the dark full-screen phone menu keeps its dark buttons) */
+body .bl-ocnav .mob-menu .social-footer { background-color: #171717; border-color: #ffffff1a; }
+body .bl-ocnav .mob-menu .icon-footer { filter: none; }
+
+/* link text: darker than the other pages' #9c9c9c, so it reads over the film's dark frames too */
+body .bl-ocnav .nav-new .footer-nav-link.nav { color: #525252; }
+body .bl-ocnav[data-tone="dark"] .nav-new .footer-nav-link.nav { color: rgba(255, 255, 255, 0.78); }
+
+/* current page and keyboard focus */
+body .bl-ocnav .footer-link.w--current .footer-nav-link.nav { color: #080808; }
+body .bl-ocnav[data-tone="dark"] .footer-link.w--current .footer-nav-link.nav { color: #fff; }
+body .bl-ocnav a:focus-visible, body .bl-ocnav .burger-wrap:focus-visible { outline: 2px solid #fe4a23; outline-offset: 3px; }
+body .bl-ocnav .burger-wrap { cursor: pointer; }
+
+/* phones: the same taller bar as the other pages (app/(outcrowd)/beyondlogik.css) */
+@media (max-width: 767px) {
+  body .bl-ocnav .header-wrapper { height: 4.75rem; padding: 1.15rem 1.25rem; }
+  body .bl-ocnav .nav-new { height: 2.45rem; }
+  body .bl-ocnav .logo-nav, body .bl-ocnav .logo-nav.w--current { width: 2.9rem; }
+  body .bl-ocnav .logo-white, body .bl-ocnav .logo-black { width: 2.9rem; }
+  body .bl-ocnav .burger-line { width: 1.85rem; }
+}

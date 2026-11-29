@@ -5,3 +5,6 @@ out
 next-env.d.ts
 .env*.local
 tools/parity/*.json
+
+# local secrets (session secret, Google client id, EmailJS keys) — never commit
+.env

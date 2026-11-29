@@ -12,7 +12,7 @@ export default function PlaceholderPage({ slug }: { slug: keyof typeof placehold
           <h1 className="bl-ph-title">{p.title}</h1>
           <p className="bl-ph-lead">{p.lead}</p>
           <p className="bl-ph-soon"><span aria-hidden="true" />This page is coming soon</p>
-          <a href="/" className="bl-ph-back">← Back to home</a>
+          <a href="/" className="bl-ph-back">Back to home</a>
         </main>
         <Footer base="/" />
       </div>

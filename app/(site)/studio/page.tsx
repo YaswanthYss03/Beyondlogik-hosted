@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { Noto_Sans_Tamil, Noto_Sans_Devanagari, Noto_Sans_Telugu, Noto_Sans_Malayalam, Noto_Sans_Kannada, Noto_Sans_Bengali, Noto_Sans_Arabic } from 'next/font/google';
+import { TAMIL_SIRPI_GLYPHS } from '@/lib/sirpi/tamil';
 import Footer from '@/components/Footer';
 import SirpiMotion from '@/components/sirpi/SirpiMotion';
+import SirpiNav from '@/components/sirpi/SirpiNav';
 import { contact } from '@/lib/content';
 import './studio.css';
 
@@ -10,7 +12,7 @@ export const metadata: Metadata = {
   description: 'Sirpi (சிற்பி, “the one who carves”) is the Beyondlogik studio: Yali, our own LLM; Muse; Saalai, the highway companion; small tools; and a monthly Stupid Problem Prize.',
 };
 
-/* Scripts for the rotating "We all are Sirpi" word, the Tamil names and the Yali glyph field.
+/* Scripts for the rotating "We are all Sirpi" word, the Tamil names and the Yali glyph field.
    next/font self-hosts them at build time, so visitors' browsers never contact Google. */
 const tamil = Noto_Sans_Tamil({ subsets: ['tamil'], weight: 'variable', variable: '--sp-tamil', display: 'swap' });
 const deva = Noto_Sans_Devanagari({ subsets: ['devanagari'], weight: 'variable', variable: '--sp-deva', display: 'swap', preload: false });
@@ -25,11 +27,13 @@ const fontVars = [tamil, deva, telugu, malayalam, kannada, bengali, arabic].map(
  * /studio — Sirpi, the Beyondlogik studio.
  * Layer 1: a 1185-frame film (parts 1–5) scrubbed by scroll, with story beats; it leaves faster than layer 2 arrives (parallax).
  * Layer 2: intro → products (image showcase) → signature pen → monthly contest → CTA.
- * Then the "We all are Sirpi" background layer is revealed, followed by the site footer.
+ * Then the "We are all Sirpi" background layer is revealed, followed by the site footer.
  * Static markup lives here; all behaviour is in lib/sirpi (booted by SirpiMotion after hydration).
  */
 export default function Page() {
   return (
+    <>
+    <SirpiNav />
     <div className={`bl-sirpi ${fontVars}`}>
       {/* Loader */}
       <div className="sp-loader" id="sp-loader" aria-hidden="true">
@@ -171,7 +175,7 @@ export default function Page() {
                 <div className="sp-unmark__img">
                 <svg className="sp-unmark__scene" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><circle cx="290" cy="70" r="26" fill="#fe4a23" opacity=".9"/><path d="M0 200 L0 140 L70 90 L120 130 L190 70 L260 140 L320 105 L400 150 L400 200 Z" fill="#b8c0cc"/><path d="M0 200 L0 170 L90 135 L170 165 L250 140 L330 170 L400 160 L400 200 Z" fill="#8e98a6"/></svg>
                 <span className="sp-unmark__spark">✦</span><span className="sp-unmark__scan"></span>
-                <span className="sp-unmark__tag sp-mono">before → after</span>
+                <span className="sp-unmark__tag sp-mono">before / after</span>
                 </div>
                 <p className="sp-mono">Unmark · image &amp; video</p>
                 </div>
@@ -261,7 +265,7 @@ export default function Page() {
               <textarea id="sp-entryText" maxLength={160} rows={3} required placeholder="e.g. Everyone stops right at the top of the escalator to check their phone."></textarea>
               <div className="sp-entry__row">
                 <input id="sp-entryWhere" maxLength={40} placeholder="Where? (city, place)" />
-                <button className="sp-btn sp-btn--small" type="submit">Post <span>↗</span></button>
+                <button className="sp-btn sp-btn--small" type="submit">Post</button>
               </div>
               <p className="sp-entry__note sp-mono" id="sp-entryNote">Sign in with Google to post · up to 3 problems a month</p>
             </form>
@@ -269,7 +273,7 @@ export default function Page() {
             <div className="sp-contest__board">
               <p className="sp-board__label sp-mono"><span>Leaderboard · top 5</span><span id="sp-boardNote"></span></p>
               <ol className="sp-board" id="sp-board"></ol>
-              <button type="button" className="sp-btn sp-btn--all" id="sp-allBtn">See all problems &amp; vote <span id="sp-allCount"></span> <span aria-hidden="true">→</span></button>
+              <button type="button" className="sp-btn sp-btn--all" id="sp-allBtn">See all problems &amp; vote <span id="sp-allCount"></span></button>
             </div>
           </div>
 
@@ -304,16 +308,16 @@ export default function Page() {
         <section className="sp-cta" id="sp-contact">
           <p className="sp-eyebrow sp-mono">Got a stone?</p>
           <h2>Bring us a problem.<br /><em>We’ll find what’s inside it.</em></h2>
-          <a className="sp-btn" href={`mailto:${contact.email}`}>{contact.email} <span>↗</span></a>
+          <a className="sp-btn" href={`mailto:${contact.email}`}>{contact.email}</a>
         </section>
       </main>
 
       {/* Footer — background layer revealed as layer 2 scrolls away */}
       <footer className="sp-footer" id="sp-footer">
         <div className="sp-footer__bg" id="sp-footerBg">
-          <span className="sp-footer__we">We all are</span>
-          <span className="sp-footer__word" id="sp-sirpiWord" aria-live="off">Sirpi</span>
-          <span className="sp-footer__lang sp-mono" id="sp-sirpiLang">Tamil · transliterated</span>
+          <span className="sp-footer__we">We are all</span>
+          <span className="sp-footer__word sp-ta" id="sp-sirpiWord" aria-live="off" aria-label="சிற்பி" lang="ta">{TAMIL_SIRPI_GLYPHS}</span>
+          <span className="sp-footer__lang sp-mono" id="sp-sirpiLang">Tamil</span>
         </div>
       </footer>
 
@@ -334,5 +338,6 @@ export default function Page() {
       </div>
       <SirpiMotion />
     </div>
+    </>
   );
 }
