@@ -7,7 +7,6 @@ interactions, filled with Beyondlogik's text and products. Images and logos are 
 npm install
 npm run dev            # http://localhost:3100
 npm run build && npm start
-cd backend/sirpi && npm start   # the Sirpi contest backend (Google sign-in, problems, votes) — see backend/sirpi/README.md
 ```
 
 > **The site uses outcrowd.io's page designs (exact markup and animations) with Beyondlogik's content.**
@@ -87,10 +86,11 @@ Typography follows the site: "Itcavantgardestd Md" (headings), "Itcav Bk" (text)
   the visitor can pick it up and draw anywhere: *Clear ink* / *Set the pen down* / Esc), the monthly **Stupid Problem Prize**
   and a CTA (uses `contact.email`). Then the "We all are Sirpi" layer (the word cycles through "sculptor" in 18
   languages) is revealed, followed by the site footer.
-* **Contest backend** — the Stupid Problem Prize (dark band: a bonfire burning on the prize money with the countdown in the flames,
-  leaderboard, **See all problems & vote** dialog) talks to `backend/sirpi` through the proxy `/sirpi-api/*` (`next.config.mjs`,
-  `SIRPI_API_URL`, default `http://127.0.0.1:8787`). Data is stored in **Firebase Firestore**; posting and voting need **Google sign-in**. Setup, rules and API: `backend/sirpi/README.md`.
-  Only real posts are shown: without the backend the section says it is offline; without `GOOGLE_CLIENT_ID` it is read-only. Code: `lib/sirpi/contest.ts`, `lib/sirpi/bonfire.ts`.
+* **Contest** — the Stupid Problem Prize (dark band: a bonfire burning on the prize money with the countdown in the flames,
+  leaderboard, **See all problems & vote** dialog) uses the site's own API `/api/sirpi/*` with data in **MongoDB**
+  (`lib/server/sirpi.ts`); posting and voting use the site-wide **Google sign-in** (Firebase). Prize, limit, moderation and the
+  monthly winner: **/admin/sirpi**. Only real posts are shown; without the database the section says it is offline.
+  Code: `lib/sirpi/contest.ts`, `lib/sirpi/bonfire.ts`. Setup: `INSIGHTS-SETUP.md`.
 
 ## Yali, the pet — on every page
 `components/YaliPet.tsx` (mounted in `app/layout.tsx`) + `lib/yali/roam.ts` + `app/yali.css`, using the same `<Mascot />`. It replaces the

@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import { wModJs } from '@/components/outcrowd/wmod';
+import { SiteJsonLd } from '@/components/JsonLd';
+import Analytics from '@/components/Analytics';
+import { SITE_URL, SITE_NAME, verification } from '@/lib/seo';
 import './beyondlogik.css';
+import './insights.css';
 
 /**
  * Root layout of the home page and its sub-pages (outcrowd.io design, Beyondlogik brand). It has its own <html>/<body>
@@ -9,7 +13,10 @@ import './beyondlogik.css';
  * Beyondlogik additions: logo/name (tools/outcrowd-replica/brand.mjs), translucent top nav (beyondlogik.css).
  */
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL || 'http://localhost:3100'),
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  verification,
+  formatDetection: { telephone: false },
   icons: {
     icon: { url: '/img/logo-mark-168.webp', type: 'image/webp' },
     apple: '/img/logo-mark-168.webp',
@@ -18,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function OutcrowdLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html data-wf-domain="www.outcrowd.io" data-wf-site="667a7576e7e7ef3ba89b3f2a" lang="en" suppressHydrationWarning>
+    <html data-wf-domain="www.beyondlogik.com" data-wf-site="667a7576e7e7ef3ba89b3f2a" lang="en" suppressHydrationWarning>
       <head>
         <link href="/outcrowd/css/webflow.css" rel="stylesheet" type="text/css" />
         {/* Lora (blog article text): the original loads it from Google Fonts via WebFont.load; self-hosted here */}
@@ -27,6 +34,8 @@ export default function OutcrowdLayout({ children }: { children: React.ReactNode
       </head>
       <body>
         {children}
+        <SiteJsonLd />
+        <Analytics />
       </body>
     </html>
   );

@@ -266,7 +266,9 @@
 .bl-sirpi .sp-footer__word.sp-is-in { opacity: 0; transform: translateY(18%); filter: blur(12px); transition: none; }
 .bl-sirpi .sp-footer__word.wide { letter-spacing: 0; }
 .bl-sirpi .sp-footer__lang { color: #6d6a63; margin-top: 12px; }
-.bl-sirpi .sp-grain { position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: 0.035;
+/* film grain: just larger than the screen (it was twice the screen each way, a huge layer to blend on phones); the
+   jitter below moves it at most ~5% of its size, which the 8% margin covers. Looks the same: it is random noise at 3.5%. */
+.bl-sirpi .sp-grain { position: fixed; inset: -8%; z-index: 60; pointer-events: none; opacity: 0.035;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: grain 1s steps(6) infinite; }
 @keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -4%); } 60% { transform: translate(-4%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); } }
@@ -448,6 +450,9 @@
 /* "Ka Setham" (public/fonts/1764594633_058.TTF): classical bold Tamil, a pre-Unicode font, see lib/sirpi/tamil.ts */
 @font-face { font-family: "Ka Setham"; src: url("/fonts/1764594633_058.TTF") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
 .bl-sirpi .sp-footer__word.sp-ta { font-family: "Ka Setham", var(--sp-tamil), serif; font-weight: 700; letter-spacing: 0; } /* the Tamil word: Ka Setham, classical bold Tamil */
+/* every word sits on the left under "We are all", including right-to-left ones (Arabic keeps dir="rtl" so it is still
+   shaped and read correctly; only its position follows the layout) */
+.bl-sirpi .sp-footer__word, .bl-sirpi .sp-footer__word[dir="rtl"] { text-align: left; }
 .bl-sirpi .sp-footer__we { margin-bottom: clamp(18px, 3.2vw, 60px); } /* breathing room between "We are all" and the word */
 .bl-sirpi .sp-glyphs { font-family: var(--sp-tamil), var(--sp-deva), var(--sp-telugu), var(--sp-malayalam), var(--sp-kannada), var(--sp-bengali), var(--cn); }
 .bl-sirpi .sp-loader { z-index: 99980; } /* just under the site header */
@@ -458,3 +463,133 @@
   .bl-sirpi .sp-contest { padding-top: 64px; padding-bottom: 56px; }
   .bl-sirpi .sp-cta { padding-top: 72px; padding-bottom: 88px; }
 }
+
+/* ── a goody prize in the bonfire (set in /admin/sirpi; lib/sirpi/contest.ts → showPrize) ──
+   The product PNG replaces the money pile and floats over a glowing pedestal, with a warm halo, slowly turning light
+   rays, a shine that sweeps across the product's own outline (mask = the same image) and twinkling sparkles.
+   The fire keeps burning behind it. */
+.bl-sirpi .sp-has-goody .sp-bonfire__money { display: none; }
+.bl-sirpi .sp-bonfire__prize b.sp-is-goody { font-size: clamp(17px, 1.6vw, 24px); max-width: 16ch; line-height: 1.15; text-wrap: balance; }
+.bl-sirpi .sp-goody { position: absolute; left: 50%; bottom: 52px; translate: -50% 0; z-index: 2; width: min(88%, 480px); height: clamp(230px, 47%, 320px); display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+.bl-sirpi .sp-goody[hidden] { display: none; }
+.bl-sirpi .sp-goody__item { position: relative; height: 100%; animation: sp-goody-float 4.2s ease-in-out infinite; }
+.bl-sirpi .sp-goody__item img { display: block; height: 100%; width: auto; max-width: min(84vw, 480px); object-fit: contain;
+  filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 8px rgba(255, 196, 100, 0.5)); } /* tight: big blurs get clipped at the image box and show a rectangle; the halo gives the glow */
+.bl-sirpi .sp-goody__shine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 246, 220, 0.85) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 160% 0;
+  -webkit-mask: var(--goody) center / contain no-repeat; mask: var(--goody) center / contain no-repeat; animation: sp-goody-shine 4.8s ease-in-out 1s infinite; }
+.bl-sirpi .sp-goody__halo { position: absolute; left: 50%; bottom: 45%; height: 105%; aspect-ratio: 1; translate: -50% 50%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 140, 0.62), rgba(255, 150, 50, 0.26) 55%, transparent 100%); animation: sp-goody-pulse 3.2s ease-in-out infinite; }
+.bl-sirpi .sp-goody__rays { position: absolute; left: 50%; bottom: 45%; height: 175%; aspect-ratio: 1; translate: -50% 50%; border-radius: 50%; mix-blend-mode: screen;
+  background: repeating-conic-gradient(rgba(255, 220, 150, 0.2) 0deg 5deg, transparent 5deg 15deg);
+  -webkit-mask: radial-gradient(closest-side, #000 22%, transparent 66%); mask: radial-gradient(closest-side, #000 22%, transparent 66%); /* stays around the goody */
+  animation: sp-goody-rays 40s linear infinite; }
+.bl-sirpi .sp-goody__pedestal { position: absolute; left: 50%; bottom: -10px; width: 76%; height: 30px; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 232, 180, 0.75), rgba(255, 150, 50, 0.3) 55%, transparent); box-shadow: 0 0 40px 6px rgba(254, 120, 30, 0.25); }
+.bl-sirpi .sp-goody__spark { position: absolute; width: 14px; height: 14px; background: #fff3d1; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 6px rgba(255, 210, 120, 0.95)); opacity: 0; animation: sp-goody-twinkle 2.6s ease-in-out infinite; }
+.bl-sirpi .sp-goody__spark.s1 { left: 16%; top: 14%; animation-delay: 0s; }
+.bl-sirpi .sp-goody__spark.s2 { right: 18%; top: 4%; width: 10px; height: 10px; animation-delay: .7s; }
+.bl-sirpi .sp-goody__spark.s3 { right: 10%; top: 48%; width: 18px; height: 18px; animation-delay: 1.3s; }
+.bl-sirpi .sp-goody__spark.s4 { left: 9%; top: 56%; width: 9px; height: 9px; animation-delay: 1.9s; }
+.bl-sirpi .sp-goody__spark.s5 { left: 34%; top: -6%; width: 8px; height: 8px; animation-delay: 1s; }
+.bl-sirpi .sp-goody__spark.s6 { right: 32%; bottom: 8%; width: 11px; height: 11px; animation-delay: 2.2s; }
+@keyframes sp-goody-float { 50% { transform: translateY(-9px); } }
+@keyframes sp-goody-shine { 0%, 15% { background-position: 160% 0; } 55%, 100% { background-position: -60% 0; } }
+@keyframes sp-goody-pulse { 50% { opacity: .7; transform: scale(.94); } }
+@keyframes sp-goody-rays { to { transform: rotate(360deg); } }
+@keyframes sp-goody-twinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); } 45% { opacity: 1; transform: scale(1) rotate(45deg); } }
+/* with a goody: a taller bonfire, and the countdown moves up into its own dark glass panel, clear of the goody's glow */
+.bl-sirpi .sp-bonfire.sp-has-goody { height: clamp(580px, 72vh, 680px); }
+.bl-sirpi .sp-has-goody .sp-bonfire__count { top: 25%; padding: 14px 24px 12px; border-radius: 20px; background: rgba(16, 12, 10, 0.66);
+  border: 1px solid rgba(255, 196, 120, 0.16); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 220, 170, 0.06);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.bl-sirpi .sp-has-goody .sp-bonfire__count b { font-size: clamp(34px, 3.5vw, 54px); color: #fff4df; text-shadow: 0 0 14px rgba(255, 170, 70, 0.45), 0 2px 2px rgba(0, 0, 0, 0.5); }
+.bl-sirpi .sp-has-goody .sp-bonfire__count i { color: rgba(255, 222, 176, 0.75); text-shadow: none; }
+.bl-sirpi .sp-has-goody .sp-bonfire__stats { bottom: 12px; }
+@media (max-width: 900px) {
+  .bl-sirpi .sp-bonfire.sp-has-goody { height: 560px; }
+  .bl-sirpi .sp-has-goody .sp-bonfire__count { top: 28%; padding: 12px 16px 10px; }
+  .bl-sirpi .sp-goody { height: 230px; bottom: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-sirpi .sp-goody__item, .bl-sirpi .sp-goody__shine, .bl-sirpi .sp-goody__halo, .bl-sirpi .sp-goody__rays { animation: none; }
+  .bl-sirpi .sp-goody__spark { animation: none; opacity: .8; }
+}
+
+/* account: the avatar is a button that opens the avatar maker; leaderboard rows link to each problem's page */
+.bl-sirpi .sp-account__ava { padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; line-height: 0; transition: transform .2s var(--ease); }
+.bl-sirpi .sp-account__ava:hover { transform: scale(1.06); }
+.bl-sirpi .sp-account__ava img { box-shadow: 0 0 0 2px rgba(255, 255, 255, .2); }
+.bl-sirpi .sp-board__link { color: inherit; }
+.bl-sirpi .sp-board__link:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.bl-sirpi .sp-board__by img { width: 18px; height: 18px; border-radius: 50%; vertical-align: -4px; margin-right: 6px; object-fit: cover; }
+
+/* ---------- contest rules, terms, votes left, the latest winner, solutions (lib/sirpi/contest.ts) ---------- */
+.bl-sirpi .sp-contest .sp-rules li { padding: 13px 0; }
+.bl-sirpi .sp-terms-link { display: inline-block; margin-top: 14px; color: var(--mute); font-size: 14px; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .25); text-underline-offset: 4px; }
+.bl-sirpi .sp-terms-link:hover { color: #fff; text-decoration-color: var(--accent); }
+.bl-sirpi .sp-entry__agree { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; }
+.bl-sirpi .sp-entry__agree a { color: var(--mute); text-decoration: underline; text-underline-offset: 3px; }
+.bl-sirpi .sp-entry.sp-is-closed textarea, .bl-sirpi .sp-entry.sp-is-closed input { opacity: .55; cursor: not-allowed; }
+.bl-sirpi .sp-entry.sp-is-closed .sp-btn--small { opacity: .45; cursor: not-allowed; }
+
+.bl-sirpi .sp-winner { display: grid; gap: 6px; margin: 0 0 18px; padding: 16px 18px; border-radius: 16px; border: 1px solid rgba(255, 196, 107, .55);
+  background: linear-gradient(110deg, rgba(255, 196, 107, .16), rgba(255, 196, 107, .03) 70%); color: var(--ink); transition: border-color .3s var(--ease), transform .3s var(--ease); }
+.bl-sirpi .sp-winner:hover { border-color: #ffc46b; transform: translateY(-1px); }
+.bl-sirpi .sp-winner__tag { justify-self: start; padding: 3px 10px; border-radius: 999px; background: #ffc46b; color: #2a1600; font-size: 11px; }
+.bl-sirpi .sp-winner__tag::before { content: '★ '; }
+.bl-sirpi .sp-winner__text { font: 500 18px/1.3 var(--md); color: #fff; }
+.bl-sirpi .sp-winner__by { color: #ffe0ad; font-size: 11px; }
+
+.bl-sirpi .sp-votesbar { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); font-size: 14px; color: var(--mute); }
+.bl-sirpi .sp-votesbar__dots { display: inline-flex; gap: 5px; }
+.bl-sirpi .sp-votesbar__dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(254, 74, 35, .5); }
+.bl-sirpi .sp-votesbar__dots i.is-used { background: rgba(255, 255, 255, .14); box-shadow: none; }
+.bl-sirpi .sp-votesbar__dots i.is-bonus:not(.is-used) { background: #ffc46b; box-shadow: 0 0 10px rgba(255, 196, 107, .55); }
+.bl-sirpi .sp-votesbar__text b { color: #fff; }
+.bl-sirpi .sp-votesbar__share { margin-left: auto; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 196, 107, .6); background: transparent; color: #ffd27a; font: 500 13px var(--md); cursor: pointer; transition: all .3s var(--ease); }
+.bl-sirpi .sp-votesbar__share:hover { background: #ffc46b; color: #2a1600; }
+.bl-sirpi .sp-votesbar__earned { margin-left: auto; color: #ffd27a; font-size: 13px; }
+
+.bl-sirpi .sp-built { margin-top: clamp(60px, 8vw, 100px); padding-top: clamp(40px, 5vw, 60px); border-top: 1px solid var(--line); }
+.bl-sirpi .sp-built__head h3 { color: #fff; font-size: clamp(30px, 3.6vw, 52px); letter-spacing: -.04em; line-height: 1; }
+.bl-sirpi .sp-built__head h3 em { color: var(--accent); font-weight: 400; }
+.bl-sirpi .sp-built__lede { margin-top: 14px; max-width: 56ch; color: var(--mute); }
+.bl-sirpi .sp-built__list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 28px; }
+.bl-sirpi .sp-built__item { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; border: 1px solid var(--line); background: #1a1917; }
+.bl-sirpi .sp-built__for { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.bl-sirpi .sp-built__for a { color: var(--mute); text-decoration: underline; text-underline-offset: 3px; text-transform: none; letter-spacing: 0; font-family: var(--bk); font-size: 13px; }
+.bl-sirpi .sp-built__item h4 { margin: 0; color: #fff; font: 500 21px/1.2 var(--md); letter-spacing: -.02em; }
+.bl-sirpi .sp-built__sum { color: var(--mute); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.bl-sirpi .sp-built__foot { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.bl-sirpi .sp-built__by { display: inline-flex; align-items: center; gap: 8px; }
+.bl-sirpi .sp-built__by img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+.bl-sirpi .sp-built__by b { color: var(--ink); }
+.bl-sirpi .sp-built__open { padding: 8px 14px; border-radius: 999px; background: var(--accent); color: #fff; font: 500 13px var(--md); }
+.bl-sirpi .sp-built__open:hover { background: #fff; color: #080808; }
+@media (max-width: 767px) {
+  .bl-sirpi .sp-votesbar__share, .bl-sirpi .sp-votesbar__earned { margin-left: 0; }
+  .bl-sirpi .sp-built__list { grid-template-columns: 1fr; }
+}
+
+/* contest layout: two columns that flow independently (page.tsx), so the prize is followed straight away by the
+   winner, votes and leaderboard however long the intro on the left is */
+.bl-sirpi .sp-contest__col { display: flex; flex-direction: column; gap: clamp(36px, 4vw, 56px); min-width: 0; }
+.bl-sirpi .sp-contest__col--right { gap: clamp(20px, 2.4vw, 32px); }
+.bl-sirpi .sp-contest__col--left .sp-account { margin-top: 22px; }
+/* phones and tablets: one column, in the order intro → prize → form → leaderboard */
+@media (max-width: 900px) {
+  .bl-sirpi .sp-contest__col { display: contents; }
+  .bl-sirpi .sp-contest__intro { order: 1; }
+  .bl-sirpi .sp-contest__grid > .sp-contest__col > .sp-bonfire { order: 2; }
+  .bl-sirpi .sp-contest__grid > .sp-contest__col > .sp-entry { order: 3; }
+  .bl-sirpi .sp-contest__grid > .sp-contest__col > .sp-contest__board { order: 4; }
+}
+
+/* the film covers the tallest the screen gets (a phone with its address bar hidden), so the address bar sliding in and
+   out while scrolling never resizes it (lib/sirpi/film.ts) */
+@supports (height: 100lvh) { .bl-sirpi .sp-film { bottom: auto; height: 100lvh; } }
+
+/* off-screen sections and product cards pause their decorative animations (lib/sirpi/film.ts) */
+.bl-sirpi .sp-paused, .bl-sirpi .sp-paused *, .bl-sirpi .sp-paused *::before, .bl-sirpi .sp-paused *::after { animation-play-state: paused !important; }

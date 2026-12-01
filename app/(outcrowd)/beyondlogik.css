@@ -6,7 +6,7 @@
 /* ── navigation: at the top (as designed), on a translucent, blurred background ──
    The colours themselves are set by the nav-theme script (public/outcrowd/js/inline/nav-theme-*.js): a dark glass over dark
    sections, a light glass over white ones. It also marks the bar with .bl-light over white sections (used on phones). */
-:root { --bl-nav-extra: 6rem; } /* Products · Services · Blog · About us · Sirpi need ~25.6rem (the original slot is 20rem) */
+:root { --bl-nav-extra: 8rem; } /* Products · Services · Insights · About us · Sirpi need ~27rem (the original slot is 20rem) */
 @media (min-width: 768px) {
   /* the wrapper is 70 % wide and transparent: let clicks through it, only the pill takes them */
   body .header-wrapper { pointer-events: none; }
@@ -38,7 +38,7 @@ body .brand-image.bl-client { object-fit: contain; background: #fff; box-sizing:
 
 /* ── /about-us "curious minds" cards (components/outcrowd/about-us/BgBlackWrap.tsx): Beyondlogik's posters and the film ──
    Desktop: a 3 × 3 block, three columns of different widths, cards of different heights, top and bottom edges aligned.
-   Phones keep the original strip (.office-img-wrap-mob) as a 2 × 2 poster grid with the film below. */
+   Phones: .office-img-wrap-mob only — four photos (2 × 2), the film, four photos (2 × 2). */
 @media (min-width: 768px) {
   body .office-img-wrap.bl-office { display: flex; flex-wrap: nowrap; justify-content: center; align-items: flex-start; gap: 1.11rem; }
 }
@@ -48,7 +48,7 @@ body .bl-office .bl-card.bl-video { background: #000; }
 body .bl-office .bl-card.bl-video video,
 body .office-img-wrap-mob video.bl-video { display: block; width: 100%; height: 100%; object-fit: cover; }
 body .office-img-wrap-mob video.bl-video { height: auto; aspect-ratio: 4 / 3; border-radius: .5rem; }
-@media (max-width: 767px) { body .office-img-wrap-mob img { width: calc(50% - .28rem); height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: .5rem; } } /* phones: 2 × 2 square posters, film below */
+@media (max-width: 767px) { body .office-img-wrap-mob img { width: calc(50% - .28rem); height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: .5rem; } } /* phones: 2 × 2 photos, the film, 2 × 2 photos (BgBlackWrap MOBILE) */
 
 /* ── /services: the long "Industry–Academia Collaboration" title at a smaller size than the other section titles ── */
 body .section-tittle.bl-smaller { font-size: 5.2rem; line-height: 1.05; }
@@ -79,6 +79,10 @@ body .case-rotate-img.set-1, body .case-rotate-img.set-3 { object-fit: cover; }
 /* ── /contact-us: two offices (Coimbatore, Madurai) stacked in the left column, beside the photo ── */
 body .location-left { flex-direction: column; gap: 5.5rem; }
 @media (max-width: 767px) { body .location-left { gap: 3.5rem; padding: 3rem 0; } }
+/* both offices share one column (as wide as the wider one, centred as a group) and everything in it starts on the same
+   left edge: city, address and phone line up, instead of each block being centred on its own width */
+body .location-left { display: grid; grid-template-columns: max-content; justify-content: center; align-content: center; }
+body .main-info-location-wrap, body .main-info-location-wrap .heading-3.text-align-center, body .main-info-location-wrap .link-location { text-align: left; }
 
 /* ── /blog: "View more" reveals the next batch of "More articles" (components/outcrowd/blog/ViewMore.tsx) ── */
 body .collection-item.bl-more-hidden { display: none; }
@@ -94,28 +98,31 @@ body .collection-item.bl-more-in { animation: bl-more-fade .4s ease both; }
    scrolled away and left screens of empty background. overflow: clip still cuts off sideways overflow but keeps sticky working. */
 @media (max-width: 479px) { body .section { overflow: clip; } }
 
-/* ── /about-us "The story of Beyondlogik" on phones: a vertical timeline instead of the desktop sideways scroll ──
-   (the sideways track is sized for wide screens: on phones the images slid over the year text and the 900vh scroll
-   ran on for screens of empty black after 2027). The !important rules beat the inline styles the Webflow scroll
-   interaction keeps writing. */
+/* ── /about-us "The story of Beyondlogik" on phones: the same pinned sideways scroll as on desktop, sized for phones ──
+   components/outcrowd/about-us/StoryScrollMobile.tsx measures the row and drives it: --bl-story-h (how much page the
+   pinned panel takes) and --bl-story-x (how far the row has slid). Each year is one column: year and text over its image
+   (a two-row grid filled column by column, in the markup's text/image order). The !important rules beat the inline
+   transforms of the template's own phone animation, which slid the row a fixed desktop-sized distance. */
 @media (max-width: 767px) {
-  body .heaight-about-3 { height: auto; }
-  body .section.black.pointer { margin-top: 0; } /* the desktop pulls this section up 100vh under the pinned panel; stacked, it would cover "curious minds" */
-  body .about-3-sticky { position: relative; height: auto; }
-  body .about-3-sticky .the-story { position: static; transform: none !important; opacity: 1 !important; padding: 4rem 1.25rem 0; font-size: 1.5rem; line-height: 1.2; white-space: normal; }
-  body .text--img-sticky-wrap { width: 100%; height: auto; overflow: visible; padding: 2rem 1.25rem 4rem; }
-  body .text--img-sticky-block { transform: none !important; flex-direction: column; align-items: stretch; gap: 1.25rem; height: auto; padding: 0; }
-  body .text-sticky-block, body .text-sticky-block._1, body .text-sticky-block._2, body .text-sticky-block._3, body .text-sticky-block._4 { align-self: stretch; gap: .75rem; margin-top: 2.5rem; }
-  body .text-sticky-block._1 { margin-top: 0; }
+  body .section.black.pointer { margin-top: 0; } /* the desktop pulls this section up 100vh under the pinned panel */
+  body .heaight-about-3 { height: var(--bl-story-h, 420vh); }
+  body .about-3-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: 3.5rem; }
+  body .about-3-sticky .the-story { position: static; transform: none !important; opacity: 1 !important; padding: 0 6vw 1.6rem; font-size: 1.25rem; line-height: 1.2; white-space: normal; text-align: left; color: #a3a3a3; }
+  body .text--img-sticky-wrap { width: 100%; height: auto; overflow: visible; padding: 0; }
+  body .text--img-sticky-block { transform: translate3d(var(--bl-story-x, 0px), 0, 0) !important; display: grid; grid-auto-flow: column; grid-template-rows: auto auto;
+    grid-auto-columns: 80vw; column-gap: 10vw; row-gap: 1.3rem; align-items: end; width: max-content; height: auto; padding: 0 10vw 0 6vw; will-change: transform; }
+  body .text-sticky-block, body .text-sticky-block._1, body .text-sticky-block._2, body .text-sticky-block._3, body .text-sticky-block._4 { align-self: start; justify-content: flex-start; gap: .6rem; margin: 0; } /* years line up across columns */
   body .text-sticky-block._1, body .text-sticky-block._2 { flex-direction: column-reverse; } /* year above its text, like 2026 and 2027 */
-  body .text--img-sticky-block .year { font-size: 5.5rem; letter-spacing: -.3rem; line-height: 1; height: auto; padding-top: 0; }
-  body .text--img-sticky-block .year-desc, body .text--img-sticky-block .year-desc._2 { width: auto; max-width: none; }
-  body .text--img-sticky-block .canvas-wrapper { width: 100%; flex: none; }
-  body .text--img-sticky-block .img-sticky-block { display: block; width: 100% !important; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1rem; }
-  body .text--img-sticky-block .img-sticky-block._2, body .text--img-sticky-block .img-sticky-block._3, body .text--img-sticky-block .img-sticky-block._4 { aspect-ratio: 3 / 2; } /* the product images are 3:2: shown whole */
+  body .text--img-sticky-block .year { font-size: 4.6rem; letter-spacing: -.25rem; line-height: 1; height: auto; padding-top: 0; }
+  body .text--img-sticky-block .year-desc, body .text--img-sticky-block .year-desc._2 { width: auto; max-width: none; font-size: .95rem; line-height: 1.45; }
+  body .text--img-sticky-block .canvas-wrapper { width: 80vw; flex: none; align-self: start; }
+  body .text--img-sticky-block .img-sticky-block { display: block; width: 100% !important; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 1rem; }
   body .text--img-sticky-block .img-sticky-block._1 { aspect-ratio: 5 / 4; } /* 2024 collage: shown whole */
   body .shadow-history-left, body .shadow-history-right { display: none; }
+  body .bl-story-bar { position: relative; height: 2px; margin: 1.8rem 6vw 0; background: rgba(255, 255, 255, .14); border-radius: 2px; overflow: hidden; }
+  body .bl-story-bar span { position: absolute; inset: 0; background: #fe4a23; transform-origin: 0 50%; transform: scaleX(var(--bl-story-p, 0)); }
 }
+@media (min-width: 768px) { body .bl-story-bar { display: none; } }
 
 /* ── home: the floating "Book a demo" pill sat on top of the text on every phone screen; phones reach the same page
    through the menu's Contact button and the in-page buttons ── */
@@ -203,20 +210,50 @@ body .category-list::-webkit-scrollbar { display: none; height: 0; }
   body .img-sticky-block._1 { width: 58.33vw; object-fit: cover; } /* 2024: the client-work collage is 5:4 (46.67vw tall) */
 }
 
-/* ── footer "Our offices": a line-art landmark per city (components/outcrowd/shared/OfficeIcons.tsx) ── */
-body .bl-offices { display: flex; gap: 1.4rem; margin-top: .5rem; }
-body .bl-office { display: flex; flex-direction: column; align-items: center; gap: .7rem; text-decoration: none; }
-body .bl-office-badge { width: 4.6rem; height: 4.6rem; border-radius: 50%; background: #1a1a1c; border: 1px solid rgba(255, 255, 255, .1); display: grid; place-items: center; transition: border-color .3s ease, background-color .3s ease; }
-body .bl-office-badge svg { width: 3.3rem; height: 3.3rem; fill: none; stroke: #cfcfcf; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s ease; }
-body .bl-office-badge svg circle { fill: #cfcfcf; stroke: none; transition: fill .3s ease; }
-body .bl-office-name { color: #737373; font-size: .97222rem; line-height: 1.2; transition: color .3s ease; }
-body .bl-office:hover .bl-office-badge, body .bl-office:focus-visible .bl-office-badge { border-color: #fe4a23; background: #201512; }
-body .bl-office:hover .bl-office-badge svg, body .bl-office:focus-visible .bl-office-badge svg { stroke: #fff; }
-body .bl-office:hover .bl-office-badge svg circle { fill: #fff; }
-body .bl-office:hover .bl-office-name, body .bl-office:focus-visible .bl-office-name { color: #fff; }
+/* ── footer "Our offices": a line-art landmark per city (components/outcrowd/shared/OfficeIcons.tsx); class names bl-loc*, not bl-office* (taken by the About collage) ── */
+body .bl-locs { display: flex; gap: 1.4rem; margin-top: .5rem; }
+body .bl-loc { display: flex; flex-direction: column; align-items: center; gap: .7rem; text-decoration: none; }
+body .bl-loc-badge { width: 4.6rem; height: 4.6rem; border-radius: 50%; background: #1a1a1c; border: 1px solid rgba(255, 255, 255, .1); display: grid; place-items: center; transition: border-color .3s ease, background-color .3s ease; }
+body .bl-loc-badge svg { width: 3.3rem; height: 3.3rem; fill: none; stroke: #cfcfcf; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s ease; }
+body .bl-loc-badge svg circle { fill: #cfcfcf; stroke: none; transition: fill .3s ease; }
+body .bl-loc-name { color: #737373; font-size: .97222rem; line-height: 1.2; transition: color .3s ease; }
+body .bl-loc:hover .bl-loc-badge, body .bl-loc:focus-visible .bl-loc-badge { border-color: #fe4a23; background: #201512; }
+body .bl-loc:hover .bl-loc-badge svg, body .bl-loc:focus-visible .bl-loc-badge svg { stroke: #fff; }
+body .bl-loc:hover .bl-loc-badge svg circle { fill: #fff; }
+body .bl-loc:hover .bl-loc-name, body .bl-loc:focus-visible .bl-loc-name { color: #fff; }
 @media (max-width: 479px) {
-  body .bl-offices { gap: .8rem; }
-  body .bl-office-badge { width: 3.7rem; height: 3.7rem; }
-  body .bl-office-badge svg { width: 2.7rem; height: 2.7rem; }
-  body .bl-office-name { font-size: .875rem; }
+  body .bl-locs { gap: .8rem; }
+  body .bl-loc-badge { width: 3.7rem; height: 3.7rem; }
+  body .bl-loc-badge svg { width: 2.7rem; height: 2.7rem; }
+  body .bl-loc-name { font-size: .875rem; }
 }
+
+/* the privacy note's styles: components/outcrowd/shared/cookies.css (it is on the Sirpi pages too) */
+
+/* ── /products card videos (components/outcrowd/products/ProductVideos.tsx): poster at once, spinner while buffering,
+   play button on Data Saver / 2G / reduced motion. The plain dark background replaces the template's grey
+   "Background Image" placeholder that showed while a video loaded. ── */
+body .case-video.bl-own { background: #161618; }
+body .case-video.bl-own .bl-vstate { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; }
+body .case-video.bl-own .bl-vspin { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .28); border-top-color: #fff;
+  background: rgba(8, 8, 8, .35); box-shadow: 0 0 0 .5rem rgba(8, 8, 8, .35); opacity: 0; transition: opacity .25s ease; animation: bl-vspin .8s linear infinite; }
+body .case-video.bl-own[data-video="loading"] .bl-vspin { opacity: 1; transition-delay: .45s; } /* only if loading takes a moment */
+@keyframes bl-vspin { to { transform: rotate(360deg); } }
+body .case-video.bl-own .bl-vplay { position: absolute; left: 50%; top: 50%; z-index: 2; width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; padding: 0;
+  border: 1px solid rgba(255, 255, 255, .25); border-radius: 50%; background: rgba(8, 8, 8, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  display: none; place-items: center; cursor: pointer; transition: transform .2s ease, background-color .2s ease; }
+body .case-video.bl-own[data-video="tap"] .bl-vplay { display: grid; }
+body .case-video.bl-own .bl-vplay:hover { transform: scale(1.06); background: rgba(254, 74, 35, .85); }
+body .case-video.bl-own .bl-vplay:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+body .case-video.bl-own .bl-vplay svg { width: 1.6rem; height: 1.6rem; margin-left: .2rem; fill: #fff; }
+
+/* footer: the legal pages, on the right of the copyright line (stacked under it on phones) */
+body .bl-footer-legal { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; align-items: center; }
+body .bl-footer-legal a { color: #a3a3a3; font-size: 1rem; line-height: 1.75rem; text-decoration: none; transition: color .3s ease; }
+body .bl-footer-legal a:hover { color: #fff; }
+@media (max-width: 767px) { body .bl-footer-legal { gap: .3rem 1.2rem; } body .bl-footer-legal a { font-size: .875rem; } }
+/* products: footer links land on each product below the fixed header */
+body .case-list-item[id] { scroll-margin-top: 6rem; }
+/* contact form: how the details are used */
+body .bl-form-privacy { margin: 1rem 0 0; color: #737373; font-size: .9rem; line-height: 1.4; }
+body .bl-form-privacy a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }

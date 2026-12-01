@@ -79,13 +79,6 @@ export const data: OcPageData = {
       },
       {
         "src": "/outcrowd/js/inline/button-main-explode-8e880cc1.js"
-      },
-      {
-        "src": "/outcrowd/js/vendor/fs-cc.js",
-        "defer": true,
-        "attrs": {
-          "fs-cc-mode": "opt-in"
-        }
       }
     ]
   }

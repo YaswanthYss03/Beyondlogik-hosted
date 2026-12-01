@@ -25,10 +25,10 @@ export default function SiteNav() {
                 <div className="footer-nav-link hover">Services</div>
               </div>
             </a>
-            <a href="/blog" className="footer-link w-inline-block">
+            <a href="/insights" className="footer-link w-inline-block">
               <div className="footer-flip-hover">
-                <div className="footer-nav-link nav">Blog</div>
-                <div className="footer-nav-link hover">Blog</div>
+                <div className="footer-nav-link nav">Insights</div>
+                <div className="footer-nav-link hover">Insights</div>
               </div>
             </a>
             <a href="/about-us" className="footer-link w-inline-block">
@@ -66,7 +66,7 @@ export default function SiteNav() {
           <div className="mob-nav-block">
             <a href="/products" className="mob-nav-link">Products</a>
             <a href="/services" className="mob-nav-link">Services</a>
-            <a href="/blog" className="mob-nav-link">Blog</a>
+            <a href="/insights" className="mob-nav-link">Insights</a>
             <a href="/about-us" className="mob-nav-link">About us</a>
             <a href="/studio" className="mob-nav-link">Sirpi</a>
           </div>

@@ -16,12 +16,20 @@
     requestAnimationFrame(raf);
 
     // Сброс прокрутки при загрузке страницы
+    // Beyondlogik: a link to a section (e.g. /products#calcubill from the footer, /cookie-policy#cookie) opens at that
+    // section, below the fixed header (its scroll-margin-top); any other page still starts at the top.
     window.addEventListener('load', () => {
       if (window.innerWidth > 767) {
         setTimeout(() => {
-          lenis.scrollTo(0, {
-            immediate: true
-          });
+          let target = null;
+          try { target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch (e) { target = null; }
+          if (target) {
+            lenis.scrollTo(target, { immediate: true, offset: -(parseFloat(getComputedStyle(target).scrollMarginTop) || 96) });
+          } else {
+            lenis.scrollTo(0, {
+              immediate: true
+            });
+          }
         }, 0);
       }
     });

@@ -1,43 +1,55 @@
 /**
- * Sirpi contest (the monthly Stupid Problem Prize) — talks to backend/sirpi (dev: the same-origin proxy /sirpi-api;
- * the hosted static site: NEXT_PUBLIC_SIRPI_API_URL).
- *  · countdown to the end of the contest month (server time zone), burning in the bonfire; prize from the server (PRIZE env)
- *  · leaderboard (top 5) and "See all problems & vote": a dialog with every problem this month, Most votes / Newest, search, paging
- *  · posting and voting need Google sign-in: Google's own button (Google Identity Services, loaded only when someone signs in)
- *    gives us an ID token, the backend verifies it and sets an HttpOnly session cookie.
- *  · only real posts are ever shown. If the backend is unreachable the section says so; if no Google client ID is configured yet,
- *    the contest is read-only.
+ * Sirpi contest (the monthly Stupid Problem Prize). Data: the site's own API (/api/sirpi, MongoDB; lib/server/sirpi.ts).
+ *  · the calendar (contest time zone): posting closes at 12:00 noon on the last day, voting goes on until midnight, when
+ *    the winner is announced. The bonfire counts down to whichever comes next; the form closes at noon by itself.
+ *  · limits per person a month (admin settings): problems, votes (each on a different problem, never their own; a vote
+ *    taken back can go elsewhere), and an extra vote once a friend opens their share link (lib/sirpi/share.ts)
+ *  · leaderboard (top 5), the latest winner, staged solutions ("Built by the crowd"); every problem: /studio/problems
+ *  · a first-time poster is offered the avatar maker (lib/avatar-maker.ts); the account line can change it any time
+ *  · posting and voting need Google sign-in: the site-wide sign-in (Firebase, lib/firebase-client.ts)
+ *  · only real posts are ever shown. If the backend is unreachable the section says so. Terms: /studio/terms
  */
 import type { Ctx } from './film';
+import { signInWithGoogle, signOutSite } from '@/lib/firebase-client';
+import { openAvatarMaker } from '@/lib/avatar-maker';
+import { cld } from '@/lib/markdown';
+import { showPrize, type Prize } from './prize';
+import { captureRef, shareContest } from './share';
 
-// The backend's address. Dev: the same-origin proxy in next.config.mjs. Static export (no proxy): the backend's own address
-// on a subdomain of the site, e.g. https://api.beyondlogik.com/api (set in .env.production), so its cookie stays same-site.
-const API = (process.env.NEXT_PUBLIC_SIRPI_API_URL || '/sirpi-api').replace(/\/+$/, '');
-type User = { id: number; name: string; firstName: string; picture: string | null };
+const API = '/api/sirpi';
+type Quota = { postsUsed: number; postLimit: number; votesUsed: number; voteLimit: number; voteAllowance: number; shareBonus: number; shareEarned: boolean };
+type User = { id: string; name: string; firstName: string; picture: string | null; hasAvatar?: boolean; quota: Quota | null; refCode: string | null };
 type Item = { id: string; text: string; place: string; votes: number; voted: boolean; mine: boolean; author: { name: string; picture: string | null } };
-type Config = { googleClientId: string | null; prize: string | null; month: string; monthLabel: string; closesAt: string; maxPerMonth: number };
+type Winner = { month: string; monthLabel: string; id: string; text: string; author: string; picture: string | null; votes: number; prize: Prize };
+type Solution = { id: string; problemId: string; problemText: string; title: string; summary: string; url: string; builder: { name: string; picture: string | null } };
+type Config = {
+  signIn: boolean; prize: Prize; month: string; monthLabel: string; phase: 'posting' | 'voting' | 'closed'; postingClosesAt: string; closesAt: string;
+  postLimit: number; voteLimit: number; shareBonus: number; lastWinner: Winner | null; solutions: Solution[];
+};
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
 
 const GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-3.9-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
+const dayIST = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
 
 export function initContest(ctx: Ctx) {
   const { root, on, every } = ctx;
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector(s) as T;
   const account = $('#sp-account'), board = $('#sp-board'), boardNote = $('#sp-boardNote');
-  const allDlg = $<HTMLDialogElement>('#sp-all'), loginDlg = $<HTMLDialogElement>('#sp-login');
-  const allList = $('#sp-allList'), allMore = $('#sp-allMore'), allEmpty = $('#sp-allEmpty'), allSearch = $<HTMLInputElement>('#sp-allSearch');
+  const loginDlg = $<HTMLDialogElement>('#sp-login');
+  const form = $<HTMLFormElement>('#sp-entryForm');
   const text = $<HTMLTextAreaElement>('#sp-entryText'), where = $<HTMLInputElement>('#sp-entryWhere'), note = $('#sp-entryNote');
   const postBtn = $<HTMLButtonElement>('#sp-entryForm button[type="submit"]');
+  const votesBar = $('#sp-votesBar');
   const toastEl = $('#sp-toast');
 
   let cfg: Config | null = null, me: User | null = null, offline = false;
-  const items = new Map<string, Item>(); // every item currently shown, by id (board + dialog share them)
+  const items = new Map<string, Item>(); // every item on the leaderboard, by id
 
   /* ── helpers ── */
   async function api<T = Any>(path: string, body?: unknown): Promise<T> {
     const r = await fetch(API + path, {
-      method: body === undefined ? 'GET' : 'POST', credentials: 'include', // send the session cookie to the api subdomain too
+      method: body === undefined ? 'GET' : 'POST', credentials: 'same-origin',
       headers: body === undefined ? {} : { 'Content-Type': 'application/json', 'X-Sirpi': '1' },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
@@ -47,46 +59,126 @@ export function initContest(ctx: Ctx) {
     return j;
   }
   let toastT = 0;
-  const toast = (msg: string, error = false) => {
+  const toast = (msg: string, error = false, ms = 3600) => {
     toastEl.textContent = msg;
     toastEl.classList.toggle('sp-is-error', error);
     toastEl.classList.add('sp-is-show');
     clearTimeout(toastT);
-    toastT = window.setTimeout(() => toastEl.classList.remove('sp-is-show'), 3600);
+    toastT = window.setTimeout(() => toastEl.classList.remove('sp-is-show'), ms);
   };
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  /* ── countdown in the fire ── */
+  /* ── the calendar: countdown to noon (posting closes), then to midnight (the winner) ── */
   const clockEls = Array.from(root.querySelectorAll('#sp-clock b')) as HTMLElement[];
-  const endsAt = () => {
-    if (cfg?.closesAt) return Date.parse(cfg.closesAt);
-    const t = new Date();
-    return new Date(t.getFullYear(), t.getMonth() + 1, 1).getTime();
+  const clockLabel = $('#sp-clockLabel');
+  let refreshing = false;
+  const target = () => {
+    if (!cfg) { const t = new Date(); return new Date(t.getFullYear(), t.getMonth() + 1, 1).getTime(); }
+    return cfg.phase === 'posting' ? Date.parse(cfg.postingClosesAt) : Date.parse(cfg.closesAt);
   };
   const tick = () => {
-    const s = Math.max(0, Math.floor((endsAt() - Date.now()) / 1000));
+    if (cfg) {
+      const now = Date.now();
+      if (cfg.phase === 'posting' && now >= Date.parse(cfg.postingClosesAt)) { cfg.phase = 'voting'; applyPhase(); }
+      if (now >= Date.parse(cfg.closesAt) && !refreshing) { refreshing = true; ctx.later(() => boot().finally(() => { refreshing = false; }), 2500); } // a new month: the winner is in
+    }
+    const s = Math.max(0, Math.floor((target() - Date.now()) / 1000));
     [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60].forEach((v, i) => (clockEls[i].textContent = String(v).padStart(2, '0')));
   };
   tick();
   every(tick, 1000);
 
+  /** what changes between posting and voting-only: the countdown's label, the form, the note under it */
+  function applyPhase() {
+    if (!cfg) return;
+    const voting = cfg.phase !== 'posting';
+    clockLabel.textContent = voting ? 'winner announced in' : 'posting closes in';
+    form.classList.toggle('sp-is-closed', voting);
+    text.disabled = where.disabled = voting;
+    text.placeholder = voting ? `Posting for ${cfg.monthLabel} has closed. Vote for your favourites before midnight.` : 'e.g. Everyone stops right at the top of the escalator to check their phone.';
+    postBtn.disabled = voting;
+    renderNote();
+  }
+  function renderNote() {
+    if (!cfg) return;
+    if (cfg.phase !== 'posting') { note.textContent = `Posting closed at 12:00 noon · voting is open until midnight, when the winner is announced`; return; }
+    const until = `until ${dayIST(cfg.postingClosesAt)}, 12:00 noon`;
+    const q = me?.quota;
+    note.textContent = me
+      ? `Posting as ${me.firstName} · ${q ? `${Math.max(0, q.postLimit - q.postsUsed)} of ${q.postLimit} problems left` : `up to ${cfg.postLimit} problems`} · ${until}`
+      : `Sign in with Google to post · up to ${cfg.postLimit} problems a month · ${until}`;
+  }
+
+  /** the rules in the intro follow the settings */
+  function renderRules() {
+    if (!cfg) return;
+    $('#sp-ruPost').textContent = String(cfg.postLimit);
+    $('#sp-ruVote').textContent = String(cfg.voteLimit);
+    const share = $('#sp-ruShare');
+    share.hidden = !cfg.shareBonus;
+    share.innerHTML = `<b>Share</b> the contest with a friend for ${cfg.shareBonus === 1 ? 'one more' : `${cfg.shareBonus} more`}.`;
+  }
+
   /* ── account ── */
   function renderAccount() {
-    if (offline) { account.innerHTML = '<span>The contest is offline right now. Please check back soon.</span>'; return; }
+    if (offline) { account.innerHTML = '<span>The contest is offline right now. Please check back soon.</span>'; votesBar.hidden = true; return; }
     if (me) {
-      account.innerHTML = `${me.picture ? `<img src="${esc(me.picture)}" alt="" referrerpolicy="no-referrer" />` : ''}<span>Signed in as <b>${esc(me.firstName)}</b></span><button type="button" class="sp-linkbtn" data-signout>Sign out</button>`;
-    } else if (cfg && !cfg.googleClientId) {
+      account.innerHTML = `${me.picture ? `<button type="button" class="sp-account__ava" data-avatar title="Change your avatar"><img src="${esc(me.picture)}" alt="Your avatar" referrerpolicy="no-referrer" /></button>` : ''}<span>Signed in as <b>${esc(me.firstName)}</b></span><button type="button" class="sp-linkbtn" data-avatar>${me.hasAvatar ? 'Change avatar' : 'Make your avatar'}</button><button type="button" class="sp-linkbtn" data-signout>Sign out</button>`;
+    } else if (cfg && !cfg.signIn) {
       account.innerHTML = '<span>Sign-in opens soon — you can already read this month’s problems.</span>';
     } else {
       account.innerHTML = `<button type="button" class="sp-gsign" data-signin>${GOOGLE_G}Sign in with Google</button><span>to post and vote</span>`;
     }
-    note.textContent = me ? `Posting as ${me.firstName} · up to ${cfg?.maxPerMonth ?? 3} problems a month` : `Sign in with Google to post · up to ${cfg?.maxPerMonth ?? 3} problems a month`;
+    renderNote();
+    renderVotes();
   }
   on(account, 'click', (e: Event) => {
     const t = e.target as HTMLElement;
     if (t.closest('[data-signin]')) requireLogin('post and vote', () => {});
     if (t.closest('[data-signout]')) signOut();
+    if (t.closest('[data-avatar]')) makeAvatar(me?.hasAvatar ? 'edit' : 'new');
   });
+
+  /* ── votes left, and the extra vote for sharing ── */
+  function renderVotes() {
+    const q = me?.quota;
+    if (!me || !q || !cfg) { votesBar.hidden = true; return; }
+    votesBar.hidden = false;
+    const left = Math.max(0, q.voteAllowance - q.votesUsed);
+    const dots = Array.from({ length: q.voteAllowance }, (_, i) => `<i class="${i < q.votesUsed ? 'is-used' : ''}${i >= q.voteLimit ? ' is-bonus' : ''}"></i>`).join('');
+    const share = !q.shareBonus || !me.refCode ? ''
+      : q.shareEarned ? `<span class="sp-votesbar__earned">✓ Extra vote earned for sharing</span>`
+      : `<button type="button" class="sp-votesbar__share" data-share>Share with a friend · +${q.shareBonus} vote${q.shareBonus === 1 ? '' : 's'}</button>`;
+    votesBar.innerHTML = `<span class="sp-votesbar__dots" aria-hidden="true">${dots}</span><span class="sp-votesbar__text"><b>${left}</b> of ${q.voteAllowance} votes left this month</span>${share}`;
+  }
+  on(votesBar, 'click', async (e: Event) => {
+    if (!(e.target as HTMLElement).closest('[data-share]') || !me?.refCode) return;
+    const r = await shareContest(me.refCode);
+    if (r === 'copied') toast('Link copied. Send it to a friend: your extra vote unlocks when they open it.', false, 5200);
+    if (r === 'shared') toast('Shared! Your extra vote unlocks when your friend opens the link.', false, 5200);
+    if (r === 'manual') toast(`Send this link to a friend: ${location.origin}/studio?ref=${me.refCode}`, false, 9000);
+  });
+  const refreshMe = async () => { try { const r = await api<{ user: User | null }>('/me'); if (r.user) { me = r.user; renderAccount(); } } catch { /* keep what we have */ } };
+
+  /* ── avatar ── */
+  const skipKey = () => `bl_avatar_skip:${me?.id}`;
+  async function makeAvatar(mode: 'new' | 'edit') {
+    if (!me) return false;
+    const r = await openAvatarMaker({ mode, mount: root });
+    if (!r) { if (mode === 'new') try { localStorage.setItem(skipKey(), '1'); } catch { /* private mode */ } return false; }
+    me.picture = r.picture;
+    me.hasAvatar = !!r.picture && r.picture.startsWith('/api/avatar/');
+    renderAccount();
+    toast(me.hasAvatar ? 'Avatar saved. It now shows wherever you take part.' : 'Back to your Google photo.');
+    loadTop();
+    return true;
+  }
+  /** before someone's first post: offer the avatar maker once (they can skip) */
+  async function offerAvatar() {
+    if (!me || me.hasAvatar) return;
+    try { if (localStorage.getItem(skipKey())) return; } catch { /* ignore */ }
+    await makeAvatar('new');
+  }
 
   /* ── rows ── */
   function row(it: Item, rank: number) {
@@ -96,7 +188,7 @@ export function initContest(ctx: Ctx) {
     if (it.mine) li.classList.add('sp-is-mine');
     const by = `${it.author.picture ? `<img src="${esc(it.author.picture)}" alt="" referrerpolicy="no-referrer" />` : ''}by ${esc(it.author.name)}${it.mine ? ' (you)' : ''}`;
     li.innerHTML = `<span class="sp-board__rank">${rank}</span>
-      <div class="sp-board__text">${esc(it.text)}<span class="sp-board__where">${it.place ? esc(it.place) + ' · ' : ''}<span class="sp-board__by">${by}</span></span></div>`;
+      <div class="sp-board__text"><a href="/studio/problems/${encodeURIComponent(it.id)}" class="sp-board__link">${esc(it.text)}</a><span class="sp-board__where">${it.place ? esc(it.place) + ' · ' : ''}<span class="sp-board__by">${by}</span></span></div>`;
     const v = document.createElement('button');
     v.type = 'button';
     v.className = 'sp-vote';
@@ -109,7 +201,7 @@ export function initContest(ctx: Ctx) {
     v.disabled = it.mine || offline;
     v.setAttribute('aria-pressed', String(it.voted));
     v.setAttribute('aria-label', it.mine ? 'Your problem' : `${it.voted ? 'Remove your vote for' : 'Vote for'}: ${it.text}`);
-    v.title = it.mine ? 'You can’t vote for your own problem' : '';
+    v.title = it.mine ? 'You can’t vote for your own problem' : it.voted ? 'Take your vote back' : '';
     v.innerHTML = `▲ ${it.votes}<small>${it.voted ? 'voted' : 'vote'}</small>`;
   }
   const repaint = (id: string) => {
@@ -123,17 +215,18 @@ export function initContest(ctx: Ctx) {
     requireLogin('vote', () => vote(id));
   };
   on(board, 'click', onVoteClick);
-  on(allList, 'click', onVoteClick);
 
   async function vote(id: string) {
     const it = items.get(id);
     if (!it || it.mine) return;
     try {
-      const r = await api<{ votes: number; voted: boolean }>(`/problems/${encodeURIComponent(id)}/vote`, {});
+      const r = await api<{ votes: number; voted: boolean; me: Quota }>(`/problems/${encodeURIComponent(id)}/vote`, {});
       const delta = r.voted === it.voted ? 0 : r.voted ? 1 : -1;
       it.votes = r.votes; it.voted = r.voted;
       repaint(id);
       bumpStats(0, delta);
+      if (me && r.me) { me.quota = r.me; renderVotes(); }
+      if (!r.voted && delta) toast('Vote taken back. You can give it to another problem.');
     } catch (e) { handleError(e); }
   }
 
@@ -143,6 +236,8 @@ export function initContest(ctx: Ctx) {
   const paintStats = () => {
     statP.textContent = String(stats.problems);
     statV.textContent = String(stats.votes);
+    $('#sp-statProblemsW').textContent = stats.problems === 1 ? 'problem' : 'problems';
+    $('#sp-statVotesW').textContent = stats.votes === 1 ? 'vote' : 'votes';
     allCount.textContent = stats.problems ? `(${stats.problems})` : '';
     if (!offline) boardNote.textContent = stats.problems ? `${stats.votes} ${stats.votes === 1 ? 'vote' : 'votes'} so far` : '';
   };
@@ -168,42 +263,34 @@ export function initContest(ctx: Ctx) {
     renderAccount();
   }
 
-  /* ── all problems dialog ── */
-  const all = { sort: 'top', q: '', offset: 0, loading: false, seq: 0 };
-  async function loadAll(reset: boolean) {
-    if (all.loading && !reset) return;
-    const seq = ++all.seq;
-    all.loading = true;
-    if (reset) { all.offset = 0; allList.textContent = ''; }
-    try {
-      if (offline) throw new Error('offline');
-      const r = await api<{ items: Item[]; more: boolean }>(`/problems?sort=${all.sort}&limit=30&offset=${all.offset}&q=${encodeURIComponent(all.q)}`);
-      if (seq !== all.seq) return; // a newer search/tab replaced this one
-      r.items.forEach((it, i) => allList.appendChild(row(it, all.offset + i + 1)));
-      all.offset += r.items.length;
-      allMore.hidden = !r.more;
-      allEmpty.hidden = allList.children.length > 0;
-    } catch {
-      if (seq !== all.seq) return;
-      if (offline) { allEmpty.textContent = 'The contest is offline right now. Please check back soon.'; allEmpty.hidden = false; allMore.hidden = true; }
-      else toast('Could not load the problems. Try again in a moment.', true);
-    } finally { if (seq === all.seq) all.loading = false; }
+  /* ── the latest winner, and solutions staged by the team ── */
+  function renderWinner() {
+    const w = cfg?.lastWinner, box = $<HTMLAnchorElement>('#sp-lastWinner');
+    box.hidden = !w;
+    if (!w) return;
+    box.href = `/studio/problems/${encodeURIComponent(w.id)}`;
+    $('#sp-lastWinnerTag').textContent = `${w.monthLabel} winner`;
+    $('#sp-lastWinnerText').textContent = `“${w.text}”`;
+    const prize = !w.prize ? '' : w.prize.type === 'cash' ? ` · won ${w.prize.label}` : ` · won ${w.prize.name}`;
+    $('#sp-lastWinnerBy').textContent = `${w.author} · ${w.votes} ${w.votes === 1 ? 'vote' : 'votes'}${prize}`;
   }
-  on($('#sp-allBtn'), 'click', () => {
-    $('#sp-allMonth').textContent = cfg ? cfg.monthLabel : '';
-    allDlg.showModal();
-    loadAll(true);
-  });
-  on(allMore, 'click', () => loadAll(false));
-  root.querySelectorAll('.sp-tabs [data-sort]').forEach((t) => on(t, 'click', () => {
-    all.sort = (t as HTMLElement).dataset.sort;
-    root.querySelectorAll('.sp-tabs [data-sort]').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
-    loadAll(true);
-  }));
-  let searchT = 0;
-  on(allSearch, 'input', () => { clearTimeout(searchT); searchT = window.setTimeout(() => { all.q = allSearch.value.trim(); loadAll(true); }, 300); });
+  function renderBuilt() {
+    const list = cfg?.solutions || [], box = $('#sp-built');
+    box.hidden = !list.length;
+    $('#sp-builtList').innerHTML = list.map((x) => `
+      <li class="sp-built__item">
+        <p class="sp-built__for sp-mono">For: <a href="/studio/problems/${encodeURIComponent(x.problemId)}">${esc(x.problemText)}</a></p>
+        <h4>${esc(x.title)}</h4>
+        <p class="sp-built__sum">${esc(x.summary)}</p>
+        <div class="sp-built__foot">
+          <span class="sp-built__by">${x.builder.picture ? `<img src="${esc(x.builder.picture.startsWith('https://res.cloudinary') ? cld(x.builder.picture, 80) : x.builder.picture)}" alt="" referrerpolicy="no-referrer" />` : ''}Built by <b>${esc(x.builder.name)}</b></span>
+          <a class="sp-built__open" href="${esc(x.url)}" target="_blank" rel="noopener nofollow ugc">See the solution</a>
+        </div>
+      </li>`).join('');
+  }
+
   // close buttons and clicks on the backdrop
-  for (const d of [allDlg, loginDlg]) {
+  for (const d of [loginDlg]) {
     on(d, 'click', (e: MouseEvent) => {
       if ((e.target as HTMLElement).closest('[data-close]')) { d.close(); return; }
       const r = d.getBoundingClientRect();
@@ -211,56 +298,45 @@ export function initContest(ctx: Ctx) {
     });
   }
 
-  /* ── sign in with Google ── */
+  /* ── sign in with Google (the site-wide sign-in) ── */
   let pending: (() => void) | null = null;
-  let gisReady: Promise<void> | null = null;
-  const loadGis = () => (gisReady ??= new Promise<void>((res, rej) => {
-    if ((window as Any).google?.accounts?.id) return res();
-    const s = document.createElement('script');
-    s.src = 'https://accounts.google.com/gsi/client';
-    s.async = true;
-    s.onload = () => res();
-    s.onerror = () => { gisReady = null; rej(new Error('gsi')); };
-    document.head.appendChild(s);
-  }));
-  async function signedIn(user: User) {
+  async function signedIn() {
+    const { user } = await api<{ user: User | null }>('/me');
+    if (!user) throw new Error('Sign-in did not complete. Please try again.');
     me = user;
     loginDlg.close();
     renderAccount();
     toast(`Welcome, ${user.firstName}!`);
     await loadTop();
-    if (allDlg.open) loadAll(true);
     const p = pending; pending = null;
     p?.();
   }
   function requireLogin(why: string, then: () => void) {
     if (me) { then(); return; }
-    if (offline) { toast('The contest server is offline right now.', true); return; }
+    if (offline) { toast('The contest is offline right now.', true); return; }
     pending = then;
     $('#sp-loginWhy').textContent = why;
     const msg = $('#sp-loginMsg'), gbtn = $('#sp-gbtn');
-    msg.textContent = ''; gbtn.textContent = '';
+    msg.textContent = '';
+    gbtn.innerHTML = '';
     loginDlg.showModal();
-    if (!cfg?.googleClientId) { msg.textContent = 'Google sign-in is not switched on yet.'; return; }
-    msg.textContent = 'Loading Google sign-in…';
-    loadGis().then(() => {
-      const gid = (window as Any).google.accounts.id;
-      gid.initialize({
-        client_id: cfg.googleClientId,
-        callback: async (resp: { credential: string }) => {
-          msg.textContent = 'Signing you in…';
-          try { signedIn((await api<{ user: User }>('/auth/google', { credential: resp.credential })).user); }
-          catch (e) { msg.textContent = (e as Error).message; }
-        },
-        auto_select: false, cancel_on_tap_outside: true, context: 'signin', ux_mode: 'popup',
-      });
-      gid.renderButton(gbtn, { theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', logo_alignment: 'left', width: 280 });
-      msg.textContent = '';
-    }).catch(() => { msg.textContent = 'Could not reach Google. Check your connection and try again.'; });
+    if (!cfg?.signIn) { msg.textContent = 'Google sign-in is not switched on yet.'; return; }
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sp-gsign';
+    b.innerHTML = `${GOOGLE_G}Continue with Google`;
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      msg.textContent = 'Signing you in…';
+      try { await signInWithGoogle(); await signedIn(); }
+      catch (e) { msg.textContent = (e as { cancelled?: boolean }).cancelled ? '' : (e as Error).message; }
+      finally { b.disabled = false; }
+    });
+    gbtn.appendChild(b);
+    b.focus();
   }
   async function signOut() {
-    try { await api('/auth/logout', {}); } catch { /* the cookie expires anyway */ }
-    (window as Any).google?.accounts?.id?.disableAutoSelect?.();
+    try { await signOutSite(); } catch { /* the cookie expires anyway */ }
     me = null;
     renderAccount();
     toast('Signed out.');
@@ -268,47 +344,53 @@ export function initContest(ctx: Ctx) {
   }
 
   /* ── post a problem ── */
-  on($('#sp-entryForm'), 'submit', (ev: Event) => {
+  on(form, 'submit', (ev: Event) => {
     ev.preventDefault();
+    if (cfg && cfg.phase !== 'posting') { toast('Posting has closed for this month. You can still vote until midnight.', true); return; }
     const t = text.value.trim().replace(/\s+/g, ' ');
     if (t.length < 8) { toast('Tell us a little more (at least 8 characters).', true); text.focus(); return; }
     requireLogin('post your problem', async () => {
       postBtn.disabled = true;
       try {
+        await offerAvatar(); // first post: they can make an avatar to go with it
         await api('/problems', { text: t, place: where.value.trim() });
         text.value = ''; where.value = '';
         toast('Posted! It’s in the fire — now get people to vote.');
-        await loadTop();
-        if (allDlg.open) loadAll(true);
+        await Promise.all([loadTop(), refreshMe()]);
       } catch (e) { handleError(e); }
-      finally { postBtn.disabled = false; }
+      finally { postBtn.disabled = cfg?.phase !== 'posting'; }
     });
   });
 
   function handleError(e: unknown) {
     const err = e as { status?: number; message: string };
     if (err.status === 401) { me = null; renderAccount(); toast('Please sign in again.', true); return; }
-    toast(err.message.charAt(0).toUpperCase() + err.message.slice(1), true);
+    if (err.status === 403 && cfg) { cfg.phase = 'voting'; applyPhase(); } // posting closed while the page was open
+    toast(err.message.charAt(0).toUpperCase() + err.message.slice(1), true, 6000);
   }
 
   /* ── boot ── */
-  (async () => {
+  async function boot() {
     try {
       const [c, m] = await Promise.all([api<Config>('/config'), api<{ user: User | null }>('/me')]);
       if (ctx.dead()) return;
       cfg = c; me = m.user;
       $('#sp-contestMonth').textContent = `${c.monthLabel} edition`;
-      const prize = $('#sp-prize');
-      prize.textContent = c.prize || 'to be announced';
-      prize.classList.toggle('sp-is-tba', !c.prize);
+      showPrize(root, c.prize);
+      renderRules();
+      applyPhase();
       tick();
       renderAccount();
+      renderWinner();
+      renderBuilt();
       await loadTop();
     } catch {
       if (!ctx.dead()) goOffline();
     }
-  })();
+  }
+  captureRef(); // opened through a friend's share link
+  boot();
   account.innerHTML = '<span>Connecting to the contest…</span>';
 
-  return () => { clearTimeout(toastT); clearTimeout(searchT); if (allDlg.open) allDlg.close(); if (loginDlg.open) loginDlg.close(); };
+  return () => { clearTimeout(toastT); if (loginDlg.open) loginDlg.close(); };
 }

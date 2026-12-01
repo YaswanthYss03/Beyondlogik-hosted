@@ -33,16 +33,26 @@ export function initBonfire(ctx: Ctx) {
   // white-hot core → yellow → orange → red
   const SPR = [sprite(255, 246, 214), sprite(255, 196, 70), sprite(250, 110, 25), sprite(190, 40, 12)];
 
-  let W = 0, H = 0, dpr = 1, baseY = 0, cx = 0, spread = 0, scale = 1;
+  let W = 0, H = 0, dpr = 1, baseY = 0, cx = 0, spread = 0, scale = 1, lift = 1;
   const size = () => {
     const r = box.getBoundingClientRect();
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    const m = money.getBoundingClientRect();
-    cx = m.left - r.left + m.width / 2;
-    baseY = m.top - r.top + m.height * 0.42; // the flames start in the crossed notes
-    spread = m.width * 0.34;
+    const goody = box.classList.contains('sp-has-goody') ? (root.querySelector('#sp-goodyItem') as HTMLElement | null) : null;
+    if (goody && goody.offsetWidth) { // a goody prize: the fire burns behind it
+      const m = goody.getBoundingClientRect();
+      cx = m.left - r.left + m.width / 2;
+      baseY = m.top - r.top + m.height * 0.92; // low and wide: a glow around the goody's base, not a jet out of its top
+      spread = Math.max(90, m.width * 0.62);
+      lift = 0.5;
+    } else {
+      const m = money.getBoundingClientRect();
+      cx = m.left - r.left + m.width / 2;
+      baseY = m.top - r.top + m.height * 0.42; // the flames start in the crossed notes
+      spread = m.width * 0.34;
+      lift = 1;
+    }
     scale = Math.max(0.7, Math.min(1.25, H / 500));
   };
 
@@ -62,7 +72,7 @@ export function initBonfire(ctx: Ctx) {
       const k = 1 - Math.min(1, Math.abs(off) / spread); // 1 in the middle, 0 at the edges
       px[i] = cx + off; py[i] = baseY + rand(-6, 6);
       vx[i] = rand(-14, 14) - off * 0.35; // lean in, so the fire makes a tongue shape
-      vy[i] = -rand(110, 190) * (0.5 + 0.8 * k) * scale; // tall in the middle: the flames rise through the countdown
+      vy[i] = -rand(110, 190) * (0.5 + 0.8 * k) * scale * lift; // tall in the middle: the flames rise through the countdown
       life[i] = 0; max[i] = rand(0.75, 1.35) * (0.55 + 0.75 * k);
       sz[i] = rand(40, 78) * scale * (0.7 + 0.5 * k); seed[i] = Math.random() * 100;
       alive[i] = 1; return;
@@ -71,7 +81,7 @@ export function initBonfire(ctx: Ctx) {
   const spark = () => {
     for (let i = 0; i < SP; i++) if (!sAlive[i]) {
       sx[i] = cx + gauss() * spread * 0.7; sy[i] = baseY - rand(10, 60);
-      svx[i] = rand(-40, 40); svy[i] = -rand(140, 260) * scale; sl[i] = 0; sm[i] = rand(0.8, 1.8); sAlive[i] = 1; return;
+      svx[i] = rand(-40, 40); svy[i] = -rand(140, 260) * scale * lift; sl[i] = 0; sm[i] = rand(0.8, 1.8); sAlive[i] = 1; return;
     }
   };
 
@@ -84,7 +94,7 @@ export function initBonfire(ctx: Ctx) {
     for (let i = 0; i < N; i++) if (alive[i]) {
       life[i] += dt;
       if (life[i] >= max[i]) { alive[i] = 0; continue; }
-      vy[i] -= 55 * scale * dt; // buoyancy
+      vy[i] -= 55 * scale * lift * dt; // buoyancy
       vx[i] += (Math.sin(clock * 2.6 + py[i] * 0.025 + seed[i]) * 70 + (cx - px[i]) * 0.9) * dt; // sway + pull to the centre line
       px[i] += vx[i] * dt; py[i] += vy[i] * dt;
     }
@@ -133,6 +143,7 @@ export function initBonfire(ctx: Ctx) {
       step(dt); draw();
     });
   }
+  on(root, 'sp-prize', () => { size(); if (reduce) draw(); });
   let rt = 0;
   on(window, 'resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { size(); if (reduce) draw(); }, 150); });
   document.fonts?.ready.then(() => { if (!ctx.dead()) size(); });

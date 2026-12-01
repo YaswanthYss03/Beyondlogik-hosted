@@ -1,19 +1,25 @@
 import type { Metadata } from 'next';
+import { SiteJsonLd } from '@/components/JsonLd';
+import Analytics from '@/components/Analytics';
+import Cookies from '@/components/outcrowd/shared/Cookies';
+import { SITE_URL, SITE_NAME, verification } from '@/lib/seo';
 import './webflow.css';
 import './inline.css';
 import './site.css';
 import './light.css';
 
 export const metadata: Metadata = {
-  // absolute base for social-preview images (e.g. the Insights covers). Set SITE_URL=https://your-domain when building for production.
-  metadataBase: new URL(process.env.SITE_URL || 'http://localhost:3000'),
+  // absolute base for canonical URLs and social-preview images (lib/seo.ts: SITE_URL, default https://www.beyondlogik.com)
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  verification,
+  formatDetection: { telephone: false },
   icons: {
     icon: { url: '/img/logo-mark-168.webp', type: 'image/webp' },
     apple: '/img/logo-mark-168.webp',
   },
-  title: 'Beyondlogik EIS – Enterprise Intelligence System',
-  description:
-    'Beyondlogik EIS is one app for your workplace: an AI agent that answers employee questions, AI attendance, live bus tracking and cafeteria pre-ordering.',
+  title: 'Sirpi — the Beyondlogik studio',
+  description: 'Sirpi is the Beyondlogik studio: our own LLM, small tools and the monthly Stupid Problem Prize.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -21,6 +27,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className="w-mod-js">
       <body>
         {children}
+        <SiteJsonLd />
+        <Analytics />
+        <Cookies />
       </body>
     </html>
   );

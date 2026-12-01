@@ -12,7 +12,7 @@ import './sirpi-nav.css';
 const links = [
   { href: '/products', label: 'Products' },
   { href: '/services', label: 'Services' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/insights', label: 'Insights' },
   { href: '/about-us', label: 'About us' },
   { href: '/studio', label: 'Sirpi' },
 ];
@@ -41,7 +41,9 @@ export default function SirpiNav() {
       t.addEventListener(ev, fn, opt);
       offs.push(() => t.removeEventListener(ev, fn, opt));
     };
-    const phone = () => window.innerWidth <= 767;
+    // remembered (and updated on resize): reading the width on every scroll event forces the page to be re-measured
+    let isPhone = window.innerWidth <= 767;
+    const phone = () => isPhone;
     let open = false;
 
     /* logo: the Lottie "B" mark, played once on hover (Webflow's PLUGIN_LOTTIE_EFFECT on mouse over) */
@@ -111,6 +113,10 @@ export default function SirpiNav() {
     probe.width = probe.height = 1;
     const probeCtx = probe.getContext('2d', { willReadFrequently: true })!;
     const darkAt = (x: number, y: number) => {
+      // over the Sirpi film, the film says how bright it is there (no hit-testing of the whole page)
+      const filmAt = (window as unknown as { __spFilmAt?: (x: number, y: number) => number | null }).__spFilmAt;
+      const f = filmAt ? filmAt(x, y) : null;
+      if (f !== null) return f < 0.45;
       for (const el of document.elementsFromPoint(x, y)) {
         if (header.contains(el)) continue;
         if (el instanceof HTMLCanvasElement || el instanceof HTMLVideoElement || el instanceof HTMLImageElement) {
@@ -121,10 +127,12 @@ export default function SirpiNav() {
         const bg = lum(getComputedStyle(el).backgroundColor);
         if (bg && bg.a > 0.6) return bg.l < 0.4;
       }
-      // the film canvas ignores the pointer (so elementsFromPoint skips it): sample it directly
+      // the film canvas ignores the pointer (so elementsFromPoint skips it). The film reports its brightness from the
+      // frame's own pixels (lib/sirpi/film.ts): reading pixels back from its canvas would stall every scroll on phones
       const film = document.getElementById('sp-filmCanvas') as HTMLCanvasElement | null;
       if (film && film.getBoundingClientRect().height) {
-        const l = pixelLum(film, x, y);
+        const fromFilm = (window as unknown as { __spFilmLum?: (x: number, y: number) => number | null }).__spFilmLum;
+        const l = fromFilm ? fromFilm(x, y) : pixelLum(film, x, y);
         if (l !== null) return l < 0.45;
       }
       return false;
@@ -154,14 +162,15 @@ export default function SirpiNav() {
     /* collapse: scrolling down folds the links away and shows "Book a demo"; scrolling up brings them back (nav-collapse-*.js) */
     let lastY = window.scrollY;
     const collapse = () => {
+      if (isPhone) return; // phones have no links to fold away
       const y = window.scrollY;
-      if (!phone() && !open && y !== lastY) {
+      if (!open && y !== lastY) {
         const down = y > lastY && y > 0;
         btnWrap.style.transition = 'width 0.7s ease';
         btnWrap.style.width = down ? '16rem' : '7rem';
         linkWrap.style.transition = 'transform 0.7s ease, width 0.7s ease, opacity 0.7s ease';
         linkWrap.style.transform = down ? 'scale(0.6)' : 'scale(1)';
-        linkWrap.style.width = down ? '0rem' : '26rem';
+        linkWrap.style.width = down ? '0rem' : '28rem';
         linkWrap.style.opacity = down ? '0' : '1';
         nav.style.transition = 'width 0.7s ease, background-color 0.3s ease';
         nav.style.width = down ? '24rem' : 'calc(41.25rem + var(--bl-nav-extra))';
@@ -207,6 +216,7 @@ export default function SirpiNav() {
     on(document, 'keydown', ((e: KeyboardEvent) => e.key === 'Escape' && open && setOpen(false)) as EventListener);
 
     const onResize = () => {
+      isPhone = window.innerWidth <= 767;
       if (!phone() && open) setOpen(false);
       if (phone()) {
         for (const el of [btnWrap, linkWrap, nav, greyBtn]) el.removeAttribute('style');
@@ -214,9 +224,16 @@ export default function SirpiNav() {
       dark = null;
       applyTheme();
     };
+    // the theme check (hit-testing what is behind the bar) runs at most every 120 ms while scrolling, plus once at the end
+    let themeT = 0, themeAt = 0;
+    const themeSoon = () => {
+      const wait = 120 - (performance.now() - themeAt);
+      if (themeT) return;
+      themeT = window.setTimeout(() => { themeT = 0; themeAt = performance.now(); applyTheme(); }, Math.max(0, wait));
+    };
     on(window, 'scroll', () => {
       collapse();
-      applyTheme();
+      themeSoon();
     }, { passive: true });
     on(window, 'resize', onResize);
     applyTheme();
@@ -227,6 +244,7 @@ export default function SirpiNav() {
       offs.forEach((f) => f());
       anims.forEach((a) => a.destroy());
       window.clearInterval(iv);
+      window.clearTimeout(themeT);
     };
   }, []);
 

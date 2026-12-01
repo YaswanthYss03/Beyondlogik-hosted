@@ -1,0 +1,36 @@
+/* /studio/terms: the contest's terms, on the contest's dark page (problems.css) */
+.bl-sirpi.sp-terms .sp-pp__main { max-width: 1120px; }
+.bl-sirpi .sp-terms__head { margin: 26px 0 40px; }
+.bl-sirpi .sp-terms__head h1 { font-size: clamp(42px, 5.6vw, 84px); line-height: .96; letter-spacing: -.05em; color: #fff; }
+.bl-sirpi .sp-terms__head h1 em { color: var(--accent); font-weight: 400; letter-spacing: -.02em; }
+.bl-sirpi .sp-terms__head .sp-pp__lede { max-width: 62ch; }
+.bl-sirpi .sp-terms__grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: start; }
+.bl-sirpi .sp-terms__toc { position: sticky; top: 100px; }
+.bl-sirpi .sp-terms__toc > p { color: var(--muted); font-size: 11px; margin-bottom: 12px; }
+.bl-sirpi .sp-terms__toc ol { list-style: none; display: grid; gap: 2px; counter-reset: t; }
+.bl-sirpi .sp-terms__toc li { counter-increment: t; }
+.bl-sirpi .sp-terms__toc a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--mute); font-size: 14px; line-height: 1.35; }
+.bl-sirpi .sp-terms__toc a::before { content: counter(t) ". "; color: var(--muted); }
+.bl-sirpi .sp-terms__toc a:hover { background: rgba(255, 255, 255, .05); color: #fff; }
+.bl-sirpi .sp-terms__body { max-width: 720px; }
+.bl-sirpi .sp-terms__body section { padding: 28px 0; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
+.bl-sirpi .sp-terms__body section:first-child { border-top: 0; padding-top: 0; }
+.bl-sirpi .sp-terms__body h2 { color: #fff; font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -.02em; margin-bottom: 12px; }
+.bl-sirpi .sp-terms__body p, .bl-sirpi .sp-terms__body li { color: var(--mute); font-size: 16px; line-height: 1.65; }
+.bl-sirpi .sp-terms__body p + p { margin-top: 12px; }
+.bl-sirpi .sp-terms__body ul { list-style: none; display: grid; gap: 10px; margin-top: 10px; }
+.bl-sirpi .sp-terms__body ul li { position: relative; padding-left: 22px; }
+.bl-sirpi .sp-terms__body ul li::before { content: ''; position: absolute; left: 4px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.bl-sirpi .sp-terms__body b { color: #fff; }
+.bl-sirpi .sp-terms__body a { color: #fff; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.bl-sirpi .sp-terms__summary { margin-bottom: 18px; padding: 24px 26px !important; border: 1px solid rgba(255, 196, 107, .35) !important; border-radius: 20px; background: linear-gradient(120deg, rgba(255, 196, 107, .1), transparent 70%); }
+.bl-sirpi .sp-terms__summary h2 { font-size: 20px; }
+.bl-sirpi .sp-terms__summary li { color: var(--ink) !important; }
+.bl-sirpi .sp-terms__back { margin-top: 50px; }
+.bl-sirpi .sp-terms__back .sp-btn { margin-top: 0; }
+@media (max-width: 900px) {
+  .bl-sirpi .sp-terms__grid { grid-template-columns: 1fr; }
+  .bl-sirpi .sp-terms__toc { position: static; padding: 18px; border: 1px solid var(--line); border-radius: 16px; }
+  .bl-sirpi .sp-terms__toc ol { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) { .bl-sirpi .sp-terms__toc ol { grid-template-columns: 1fr; } }

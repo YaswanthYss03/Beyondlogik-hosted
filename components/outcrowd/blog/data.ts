@@ -2,9 +2,9 @@
 import type { OcPageData } from '@/components/outcrowd/types';
 export const data: OcPageData = {
   "meta": {
-    "title": "Blog — Beyondlogik",
+    "title": "Insights — Beyondlogik",
     "description": "Notes from the Beyondlogik team on the technology shaping how people learn, build and work: AI, security, the web and more.",
-    "ogTitle": "Blog — Beyondlogik",
+    "ogTitle": "Insights — Beyondlogik",
     "ogDescription": "Notes from the Beyondlogik team on AI, security, the web and more.",
     "ogImage": "/brand/og-beyondlogik.png"
   },
@@ -77,13 +77,6 @@ export const data: OcPageData = {
       },
       {
         "src": "/outcrowd/js/inline/explode-opacity-31968b5a.js"
-      },
-      {
-        "src": "/outcrowd/js/vendor/fs-cc.js",
-        "defer": true,
-        "attrs": {
-          "fs-cc-mode": "opt-in"
-        }
       }
     ]
   }

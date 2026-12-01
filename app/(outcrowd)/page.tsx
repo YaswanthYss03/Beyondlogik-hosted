@@ -20,7 +20,10 @@ import Footer from '@/components/outcrowd/shared/Footer';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
 import Cookies from '@/components/outcrowd/shared/Cookies';
 
-export const metadata = pageMetadata(data.meta);
+export const metadata = pageMetadata({ ...data.meta, path: '/' }, {description: "Beyondlogik is an IT and AI company in Coimbatore, India, building intelligent software for enterprises, campuses and growing teams, from the first idea to everyday use."});
+
+// the "Insights" section reads the newest insights from the database: refreshed at most once a minute
+export const revalidate = 60;
 
 export default function Page() {
   return (

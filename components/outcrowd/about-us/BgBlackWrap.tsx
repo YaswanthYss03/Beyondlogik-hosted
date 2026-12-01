@@ -29,13 +29,11 @@ const OFFICE_COLS: { w: number; cards: Card[] }[] = [
   ] },
 ];
 const ALT = Object.fromEntries(OFFICE_COLS.flatMap((c) => c.cards).map((c) => [c.src || c.video, c.alt]));
-/** phones show a shorter strip of five; the film stays fifth */
-const MOBILE = [
-  { cls: 'first-img', src: '/img/aboutus1.jpg', alt: ALT['/img/aboutus1.jpg'] },
-  { cls: 'second-img', src: '/img/aboutus2.jpg', alt: ALT['/img/aboutus2.jpg'] },
-  { cls: 'second-img', src: '/img/aboutus6.jpg', alt: ALT['/img/aboutus6.jpg'] },
-  { cls: 'first-img', src: '/img/aboutus8.jpg', alt: ALT['/img/aboutus8.jpg'] },
-  { cls: 'third-img', video: '/img/aboutus5.mp4', alt: ALT['/img/aboutus5.mp4'] },
+/** phones: four photos in a 2 × 2 grid, the film across the full width, then the other four photos (2 × 2) */
+const MOBILE: { src?: string; video?: string; alt: string }[] = [
+  ...['/img/aboutus1.jpg', '/img/aboutus2.jpg', '/img/aboutus6.jpg', '/img/aboutus8.jpg'].map((src) => ({ src, alt: ALT[src] })),
+  { video: '/img/aboutus5.mp4', alt: ALT['/img/aboutus5.mp4'] },
+  ...['/img/aboutus7.jpg', '/img/aboutus4.jpg', '/img/aboutus3.jpg', ninth].map((src) => ({ src, alt: ALT[src] })),
 ];
 
 export default function BgBlackWrap() {
@@ -114,7 +112,7 @@ export default function BgBlackWrap() {
               c.video ? (
                 <video key={i} src={c.video} autoPlay muted loop playsInline preload="metadata" aria-label={c.alt} className="third-img bl-video" />
               ) : (
-                <img key={i} src={c.src} loading="lazy" alt={c.alt} className={c.cls} />
+                <img key={i} src={c.src} loading="lazy" alt={c.alt} className="bl-mob-photo" />
               ),
             )}
           </div>

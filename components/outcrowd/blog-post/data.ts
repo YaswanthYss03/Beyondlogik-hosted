@@ -35,9 +35,6 @@ export const data: OcPageData = {
         "src": "/outcrowd/js/inline/nav-collapse-d6e0bc12.js"
       },
       {
-        "src": "/outcrowd/js/inline/contact-form-f4442058.js"
-      },
-      {
         "src": "/outcrowd/js/inline/calendly-call-button-8646c4ec.js"
       },
       {
@@ -84,13 +81,6 @@ export const data: OcPageData = {
       },
       {
         "src": "/outcrowd/js/inline/inline-60eba2ad.js"
-      },
-      {
-        "src": "/outcrowd/js/vendor/fs-cc.js",
-        "defer": true,
-        "attrs": {
-          "fs-cc-mode": "opt-in"
-        }
       },
       {
         "src": "/outcrowd/js/vendor/selectcustom.js",

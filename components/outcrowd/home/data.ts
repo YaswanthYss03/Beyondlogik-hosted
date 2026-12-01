@@ -122,13 +122,6 @@ export const data: OcPageData = {
       },
       {
         "src": "/outcrowd/js/inline/showreel-resize-05a62890.js"
-      },
-      {
-        "src": "/outcrowd/js/vendor/fs-cc.js",
-        "defer": true,
-        "attrs": {
-          "fs-cc-mode": "opt-in"
-        }
       }
     ]
   }

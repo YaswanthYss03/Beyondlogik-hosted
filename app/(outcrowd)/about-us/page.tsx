@@ -17,8 +17,9 @@ import ZeroBlockDark from '@/components/outcrowd/about-us/ZeroBlockDark';
 import Footer from '@/components/outcrowd/shared/Footer';
 import Cookies from '@/components/outcrowd/shared/Cookies';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
+import StoryScrollMobile from '@/components/outcrowd/about-us/StoryScrollMobile';
 
-export const metadata = pageMetadata(data.meta);
+export const metadata = pageMetadata({ ...data.meta, path: '/about-us' }, {title: "About Beyondlogik — our story, team and offices"});
 
 export default function Page() {
   return (
@@ -42,6 +43,7 @@ export default function Page() {
         <Cookies />
       </div>
       <GlobalStyles />
+      <StoryScrollMobile />
       <OutcrowdRuntime {...data.runtime} />
     </>
   );

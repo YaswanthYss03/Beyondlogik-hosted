@@ -1,0 +1,23 @@
+/* privacy note (Cookies.tsx): small, bottom-left, appears after the page has loaded. Self-contained: used on the main
+   site and on the Sirpi pages, which have different base styles. */
+body .bl-note { position: fixed; left: 1rem; bottom: 1rem; z-index: 998; display: flex; align-items: center; gap: .9rem; max-width: 25rem;
+  padding: .6rem .6rem .6rem 1.05rem; background: rgba(25, 25, 25, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, .1); border-radius: .9rem; box-shadow: 0 .8rem 2rem rgba(0, 0, 0, .25);
+  color: #c4c4c4; font-size: .85rem; line-height: 1.35; animation: bl-note-in .45s cubic-bezier(.2, .8, .2, 1) both; }
+body .bl-note p { margin: 0; }
+body .bl-note button { flex: none; border: 0; border-radius: .55rem; background: #fe4a23; color: #fff; font: inherit; font-size: .82rem;
+  line-height: 1; padding: .62rem .95rem .5rem; cursor: pointer; transition: background-color .2s ease; }
+body .bl-note button:hover { background: #ff6a47; }
+body .bl-note button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+body .bl-note.is-leaving { animation: bl-note-out .3s ease both; }
+@keyframes bl-note-in { from { opacity: 0; transform: translateY(.75rem); } to { opacity: 1; transform: none; } }
+@keyframes bl-note-out { to { opacity: 0; transform: translateY(.75rem); } }
+@media (max-width: 767px) { body .bl-note { left: .75rem; right: .75rem; bottom: .75rem; max-width: none; font-size: .8rem; } }
+@media (prefers-reduced-motion: reduce) { body .bl-note, body .bl-note.is-leaving { animation-duration: .01s; } }
+body .bl-note p a { color: #fff; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+body .bl-note { font-family: "Itcav Bk", "Itcavantgardestd Md", system-ui, sans-serif; z-index: 9990; }
+/* the consent question: text above, two buttons */
+body .bl-note.is-ask { flex-direction: column; align-items: stretch; gap: .7rem; padding: .9rem 1rem; max-width: 23rem; }
+body .bl-note__btns { display: flex; justify-content: flex-end; gap: .5rem; }
+body .bl-note button.is-quiet { background: transparent; color: #e5e5e5; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+body .bl-note button.is-quiet:hover { background: rgba(255, 255, 255, .08); }

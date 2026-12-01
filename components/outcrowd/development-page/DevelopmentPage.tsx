@@ -3,6 +3,7 @@
 // Generated from the original outcrowd.io markup (tools/outcrowd-replica/generate.mjs): classes, data-w-id anchors used by the
 // Webflow interaction engine and initial inline styles are kept exactly.
 import SiteNav from '@/components/outcrowd/shared/SiteNav';
+import Cookies from '@/components/outcrowd/shared/Cookies';
 
 export default function DevelopmentPage() {
   return (
@@ -256,20 +257,7 @@ export default function DevelopmentPage() {
           </div>
         </div>
       </div>
-      <div className="cookies">
-        <div fs-cc="banner" className="fs-cc-banner_component">
-          <div className="fs-cc-banner-content">
-            <div className="fs-cc-banner_container">
-              <div className="fs-cc-banner_text">By clicking “Accept All Cookies”, you agree to the storing of cookies on your device to enhance site navigation, analyze site usage, and assist in our marketing efforts.</div>
-              <div className="fs-cc-banner_buttons-wrapper">
-                <a fs-cc="deny" href="#" className="fs-cc-banner_button fs-cc-button-alt w-button">Deny all</a>
-                <a fs-cc="allow" href="#" className="fs-cc-banner_button w-button">Accept</a>
-              </div>
-            </div>
-          </div>
-          <div fs-cc="interaction" className="fs-cc-banner_trigger" />
-        </div>
-      </div>
+      <Cookies />
     </div>
     </>
   );

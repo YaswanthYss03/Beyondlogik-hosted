@@ -10,7 +10,7 @@ import Footer from '@/components/outcrowd/shared/Footer';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
 import Cookies from '@/components/outcrowd/shared/Cookies';
 
-export const metadata = pageMetadata(data.meta);
+export const metadata = pageMetadata({ ...data.meta, path: '/contact-us' });
 
 export default function Page() {
   return (

@@ -22,7 +22,7 @@ import Footer from '@/components/outcrowd/shared/Footer';
 import Cookies from '@/components/outcrowd/shared/Cookies';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
 
-export const metadata = pageMetadata(data.meta);
+export const metadata = pageMetadata({ ...data.meta, path: '/design-page' }, {title: "Digital design services — Beyondlogik", description: "Beyondlogik designs websites, apps and digital products for startups and growing companies: research, UX and UI design, branding and design systems."});
 
 export default function Page() {
   return (

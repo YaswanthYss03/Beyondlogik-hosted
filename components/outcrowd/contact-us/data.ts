@@ -78,13 +78,6 @@ export const data: OcPageData = {
         "src": "/outcrowd/js/inline/inline-60eba2ad.js"
       },
       {
-        "src": "/outcrowd/js/vendor/fs-cc.js",
-        "defer": true,
-        "attrs": {
-          "fs-cc-mode": "opt-in"
-        }
-      },
-      {
         "src": "/outcrowd/js/vendor/selectcustom.js",
         "defer": true
       }

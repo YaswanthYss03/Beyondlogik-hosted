@@ -11,12 +11,21 @@ function FLink({ href, children, main, external }: { href: string; children: Rea
   );
 }
 
-export default function Footer({ base = '' }: { base?: string }) {
+type Social = { instagram?: string; x?: string; linkedin?: string; youtube?: string };
+
+/**
+ * The site footer. Pages with their own contact details (Sirpi: lib/content.ts sirpiContact) pass `phone` and/or
+ * `socials`; everything else shows Beyondlogik's.
+ */
+export default function Footer({ base = '', phone, socials, extraLegal = [] }: { base?: string; phone?: { label: string; href: string }; socials?: Social; extraLegal?: { label: string; href: string }[] }) {
   const h = (x: string) => (x.startsWith('#') ? base + x : x); // in-page links get a '/' base on other pages
+  const links: Social = socials || social;
+  const tel = phone || { label: contact.phone, href: contact.phoneHref };
   const icons = [
-    { href: social.instagram, src: '/svg/social-instagram.svg', set: 'set-2', label: 'Instagram' },
-    { href: social.x, src: '/svg/social-x.svg', set: 'set-1', label: 'X' },
-    { href: social.linkedin, src: '/svg/social-linkedin.svg', set: 'set-3', label: 'LinkedIn' },
+    { href: links.instagram, src: '/svg/social-instagram.svg', set: 'set-2', label: 'Instagram' },
+    { href: links.youtube, src: '/svg/social-youtube.svg', set: 'set-2', label: 'YouTube' },
+    { href: links.x, src: '/svg/social-x.svg', set: 'set-1', label: 'X' },
+    { href: links.linkedin, src: '/svg/social-linkedin.svg', set: 'set-3', label: 'LinkedIn' },
   ].filter((i) => i.href); // accounts without a link are not shown
   return (
     <footer section-color="white" className="footer">
@@ -25,21 +34,21 @@ export default function Footer({ base = '' }: { base?: string }) {
           <div className="nav-block">
             <div className="footer-col">
               <div className="footer-secondary-link-list">
-                <FLink href={h('#top')} main>Navigate</FLink>
+                <FLink href="/" main>Navigate</FLink>
                 {nav.map((l) => <FLink key={l.href} href={h(l.href)}>{l.label}</FLink>)}
                 <FLink href={h(cta.href)}>{cta.primary}</FLink>
               </div>
             </div>
             <div className="footer-col">
               <div className="footer-secondary-link-list">
-                <FLink href="#" main>Legal</FLink>
-                {legal.map((l) => <FLink key={l.label} href={l.href} external>{l.label}</FLink>)}
+                <FLink href="/terms" main>Legal</FLink>
+                {[...legal, ...extraLegal].map((l) => <FLink key={l.label} href={l.href}>{l.label}</FLink>)}
               </div>
             </div>
             <div id="contact" className="footer-col">
               <div className="footer-secondary-link-list">
                 <FLink href="/contact-us" main>Contact</FLink>
-                <FLink href={contact.phoneHref}>{contact.phone}</FLink>
+                <FLink href={tel.href}>{tel.label}</FLink>
               </div>
             </div>
           </div>

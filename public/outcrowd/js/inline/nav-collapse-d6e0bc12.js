@@ -28,11 +28,11 @@ document.addEventListener("scroll", () => {
 
       document.querySelector('.nav-link-wrap').style.transition = 'transform 0.7s ease, width 0.7s ease, opacity 0.7s ease';
       document.querySelector('.nav-link-wrap').style.transform = 'scale(1)';
-      document.querySelector('.nav-link-wrap').style.width = '26rem';
+      document.querySelector('.nav-link-wrap').style.width = '28rem'; // Beyondlogik: fits Products · Services · Insights · About us · Sirpi
       document.querySelector('.nav-link-wrap').style.opacity = '1';
 
       document.querySelector('.nav-new').style.transition = 'width 0.7s ease';
-      document.querySelector('.nav-new').style.width = '47rem';
+      document.querySelector('.nav-new').style.width = 'calc(41.25rem + var(--bl-nav-extra))';
 
       document.querySelector('.nav_link-c.contact.grey').style.transition = 'transform 0.7s ease, opacity 0.7s ease';
       document.querySelector('.nav_link-c.contact.grey').style.transform = 'scale(0.6)';

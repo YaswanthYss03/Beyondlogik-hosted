@@ -2,14 +2,13 @@
 // /
 // Generated from the original outcrowd.io markup (tools/outcrowd-replica/generate.mjs): classes, data-w-id anchors used by the
 // Webflow interaction engine and initial inline styles are kept exactly.
-import fs from 'fs';
-import path from 'path';
-import { getPosts } from '@/lib/insights';
+import { latestInsights } from '@/lib/server/insights';
+import { cld } from '@/lib/markdown';
 
-/** the three newest Insights posts whose cover image exists (content/insights/*.md) */
-const news = getPosts().filter((p) => fs.existsSync(path.join(process.cwd(), 'public', p.cover))).slice(0, 3);
-
-export default function AwardsNews() {
+/** the three newest published insights (lib/server/insights.ts) */
+export default async function AwardsNews() {
+  const news = await latestInsights(3);
+  if (news.length < 3) return null;
   return (
     <>
     <div className="bg-style">
@@ -25,9 +24,9 @@ export default function AwardsNews() {
               <div className="collection-list-wrapper-2 w-dyn-list">
                 <div role="list" className="w-dyn-items">
                   <div role="listitem" className="w-dyn-item">
-                    <a transition-link="" href={`/blog/${news[0].slug}`} className="blog-feature-link w-inline-block">
+                    <a transition-link="" href={`/insights/${news[0].slug}`} className="blog-feature-link w-inline-block">
                       <div className="featured-img-wrap">
-                        <img src={news[0].cover} loading="lazy" alt={news[0].coverAlt} className="feature-img" />
+                        <img src={cld(news[0].cover, 900)} loading="lazy" alt={news[0].coverAlt} className="feature-img" />
                         <img src="/img/leaf-blue.png" loading="lazy" alt="" className="vect-comp set-1" />
                         <img src="/img/leaf-orange.png" loading="lazy" alt="" className="vect-comp set-2" />
                         <img src="/img/leaf-yellow.png" loading="lazy" alt="" className="vect-comp2 set-3" />
@@ -44,8 +43,8 @@ export default function AwardsNews() {
               <div className="collection-list-wrapper w-dyn-list">
                 <div role="list" className="blog-home w-dyn-items">
                   <div role="listitem" className="w-dyn-item">
-                    <a transition-link="" href={`/blog/${news[1].slug}`} className="blog-feature-link w-inline-block">
-                      <img src={news[1].cover} loading="lazy" alt={news[1].coverAlt} className="blog-news-home-img" />
+                    <a transition-link="" href={`/insights/${news[1].slug}`} className="blog-feature-link w-inline-block">
+                      <img src={cld(news[1].cover, 900)} loading="lazy" alt={news[1].coverAlt} className="blog-news-home-img" />
                       <div className="news-info max-w-22-7">
                         <div className="haeding-blog">{news[1].title}</div>
                         <div className="desc-blog w-dyn-bind-empty" />
@@ -53,8 +52,8 @@ export default function AwardsNews() {
                     </a>
                   </div>
                   <div role="listitem" className="w-dyn-item">
-                    <a transition-link="" href={`/blog/${news[2].slug}`} className="blog-feature-link w-inline-block">
-                      <img src={news[2].cover} loading="lazy" alt={news[2].coverAlt} className="blog-news-home-img" />
+                    <a transition-link="" href={`/insights/${news[2].slug}`} className="blog-feature-link w-inline-block">
+                      <img src={cld(news[2].cover, 900)} loading="lazy" alt={news[2].coverAlt} className="blog-news-home-img" />
                       <div className="news-info max-w-22-7">
                         <div className="haeding-blog">{news[2].title}</div>
                         <div className="desc-blog w-dyn-bind-empty" />
@@ -65,7 +64,7 @@ export default function AwardsNews() {
               </div>
             </div>
           </div>
-          <a href="/blog" className="btn-secondary news w-inline-block">
+          <a href="/insights" className="btn-secondary news w-inline-block">
             <div className="btn-text-wrap">
               <div className="btn-text-secondary first-txt">All insights</div>
               <div className="btn-text-secondary second-txt">All insights</div>

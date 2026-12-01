@@ -72,13 +72,6 @@ export const data: OcPageData = {
       },
       {
         "src": "/outcrowd/js/inline/lenis-83e546ba.js"
-      },
-      {
-        "src": "/outcrowd/js/vendor/fs-cc.js",
-        "defer": true,
-        "attrs": {
-          "fs-cc-mode": "opt-in"
-        }
       }
     ]
   }

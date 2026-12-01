@@ -1,35 +1,57 @@
-# Render Blueprint for the Sirpi contest backend (backend/sirpi). Render → New → Blueprint → pick this repo.
-# The website itself is the static out/ folder (npm run export) and is hosted separately.
+# Render Blueprint: the website (Next.js server: pages, Insights, the Sirpi contest and the admin panel).
+# Render → New → Blueprint → pick this repo. Settings marked sync: false are filled in on the dashboard (INSIGHTS-SETUP.md).
 services:
   - type: web
-    name: sirpi-api
+    name: beyondlogik-site
     runtime: node
-    rootDir: backend/sirpi
-    buildCommand: npm ci
+    buildCommand: npm ci && npm run build
     startCommand: npm start
-    healthCheckPath: /api/health
-    region: singapore          # closest Render region to India
-    plan: free                 # free sleeps after ~15 min idle (first visit then waits ~1 min); "starter" stays awake
+    healthCheckPath: /
+    region: singapore          # closest Render region to India (put the Atlas cluster in Mumbai)
+    plan: starter              # a public website should not sleep (the free plan sleeps after ~15 min idle)
     domains:
-      - api.beyondlogik.com    # add the CNAME Render shows you; the site calls https://api.beyondlogik.com/api
+      - www.beyondlogik.com
+      - beyondlogik.com
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: NODE_ENV
-        value: production
-      - key: HOST
-        value: 0.0.0.0         # listen publicly (the default 127.0.0.1 is for running behind a local proxy)
-      - key: ALLOWED_ORIGINS
-        value: https://www.beyondlogik.com,https://beyondlogik.com
+      - key: SITE_URL
+        value: https://www.beyondlogik.com
+      - key: MONGODB_URI
+        sync: false            # Atlas → Connect → Drivers
+      - key: MONGODB_DB
+        value: beyondlogik
+      - key: AUTH_SECRET
+        generateValue: true    # signs the sign-in cookie
+      - key: ADMIN_EMAILS
+        sync: false            # comma-separated Google accounts with full admin access
+      - key: NEXT_PUBLIC_FIREBASE_API_KEY
+        sync: false
+      - key: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+        sync: false
+      - key: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+        sync: false
+      - key: NEXT_PUBLIC_FIREBASE_APP_ID
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: NEXT_PUBLIC_EMAILJS_SERVICE_ID
+        sync: false
+      - key: NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
+        sync: false
+      - key: NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+        sync: false
       - key: CONTEST_TZ
-        value: Asia/Kolkata
-      - key: FIRESTORE_PREFIX
-        value: sirpi_
-      - key: FIREBASE_SERVICE_ACCOUNT
-        value: /etc/secrets/firebase-service-account.json   # upload the key as a Secret File with this name
-      - key: SESSION_SECRET
-        generateValue: true    # Render makes a long random one
-      - key: GOOGLE_CLIENT_ID
-        sync: false            # you paste it in the dashboard
-      - key: PRIZE
+        value: Asia/Kolkata    # the Sirpi contest runs by calendar month in this time zone
+      # Microsoft Clarity analytics (public ID; it only runs for visitors who allow it). Read at build time.
+      - key: NEXT_PUBLIC_CLARITY_ID
+        value: zm4hvlwoil
+      # search engine ownership checks (SEO-SETUP.md): the content="…" code from each site's "HTML tag" method
+      - key: GOOGLE_SITE_VERIFICATION
+        sync: false
+      - key: BING_SITE_VERIFICATION
         sync: false

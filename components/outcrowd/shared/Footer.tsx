@@ -19,31 +19,31 @@ export default function Footer() {
                     <div className="footer-nav-link hover">Products</div>
                   </div>
                 </a>
-                <a internal-link="" href="/products" className="footer-link w-inline-block">
+                <a internal-link="" href="/products#craveo" className="footer-link w-inline-block">
                   <div className="footer-flip-hover">
                     <div className="footer-nav-link">Craveo</div>
                     <div className="footer-nav-link hover">Craveo</div>
                   </div>
                 </a>
-                <a internal-link="" href="/products" className="footer-link w-inline-block">
+                <a internal-link="" href="/products#calcubill" className="footer-link w-inline-block">
                   <div className="footer-flip-hover">
                     <div className="footer-nav-link">Calcubill</div>
                     <div className="footer-nav-link hover">Calcubill</div>
                   </div>
                 </a>
-                <a internal-link="" href="/products" className="footer-link w-inline-block">
+                <a internal-link="" href="/products#redhander" className="footer-link w-inline-block">
                   <div className="footer-flip-hover">
                     <div className="footer-nav-link">RedHander</div>
                     <div className="footer-nav-link hover">RedHander</div>
                   </div>
                 </a>
-                <a internal-link="" href="/products" className="footer-link w-inline-block">
+                <a internal-link="" href="/products#routeradar" className="footer-link w-inline-block">
                   <div className="footer-flip-hover">
                     <div className="footer-nav-link">RouteRadar</div>
                     <div className="footer-nav-link hover">RouteRadar</div>
                   </div>
                 </a>
-                <a internal-link="" href="/products" className="footer-link w-inline-block">
+                <a internal-link="" href="/products#nextstep" className="footer-link w-inline-block">
                   <div className="footer-flip-hover">
                     <div className="footer-nav-link">NextStep</div>
                     <div className="footer-nav-link hover">NextStep</div>
@@ -65,10 +65,10 @@ export default function Footer() {
                     <div className="footer-nav-link hover">About us</div>
                   </div>
                 </a>
-                <a internal-link="" href="/blog" className="footer-link w-inline-block">
+                <a internal-link="" href="/insights" className="footer-link w-inline-block">
                   <div className="footer-flip-hover">
-                    <div className="footer-nav-link">Blog</div>
-                    <div className="footer-nav-link hover">Blog</div>
+                    <div className="footer-nav-link">Insights</div>
+                    <div className="footer-nav-link hover">Insights</div>
                   </div>
                 </a>
                 <a internal-link="" href="/studio" className="footer-link w-inline-block">
@@ -93,14 +93,14 @@ export default function Footer() {
                     <div className="footer-nav-link hover">Our offices</div>
                   </div>
                 </a>
-                <div className="bl-offices">
-                  <a href="/contact-us" className="bl-office">
-                    <span className="bl-office-badge"><CoimbatoreIcon /></span>
-                    <span className="bl-office-name">Coimbatore</span>
+                <div className="bl-locs">
+                  <a href="/contact-us" className="bl-loc">
+                    <span className="bl-loc-badge"><CoimbatoreIcon /></span>
+                    <span className="bl-loc-name">Coimbatore</span>
                   </a>
-                  <a href="/contact-us" className="bl-office">
-                    <span className="bl-office-badge"><MaduraiIcon /></span>
-                    <span className="bl-office-name">Madurai</span>
+                  <a href="/contact-us" className="bl-loc">
+                    <span className="bl-loc-badge"><MaduraiIcon /></span>
+                    <span className="bl-loc-name">Madurai</span>
                   </a>
                 </div>
               </div>
@@ -128,6 +128,13 @@ export default function Footer() {
         </div>
         <div className="footer-bot">
           <div className="copy max-w-14">Copyright © 2026 Beyondlogik. All rights reserved.</div>
+          <nav className="bl-footer-legal" aria-label="Legal">
+            <a href="/terms">Terms &amp; Conditions</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/cookie-policy">Cookie Policy</a>
+            <a href="/accessibility">Accessibility</a>
+            <a href="/cookie-policy#choice">Cookie settings</a>
+          </nav>
         </div>
       </div>
     </footer>

@@ -47,6 +47,7 @@ export default function Main() {
                       <input type="hidden" name="utm_content" id="utm_content" className="utm-input" />
                     </div>
                     <button type="submit" className="submit-form">Submit</button>
+                    <p className="bl-form-privacy">We use your details only to reply to you. See our <a href="/privacy-policy">Privacy Policy</a>.</p>
                     <div id="contactFormStatus" role="status" aria-live="polite" className="b1" style={{ display: 'none', marginTop: 16 }} />
                   </form>
                   <div className="form-js w-embed w-script" dangerouslySetInnerHTML={{ __html: "\n\n<!-- Cloudflare Turnstile -->\n" }} />

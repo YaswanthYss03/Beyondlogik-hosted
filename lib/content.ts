@@ -24,19 +24,37 @@ export const social = {
   x: '', // no X account: the icon is hidden
 };
 
+/** Sirpi (/studio and its pages) has its own phone number and social accounts, shown in the footer of those pages only */
+export const sirpiContact = {
+  phone: '+91 90259 58422',
+  phoneHref: 'tel:+919025958422',
+  social: {
+    instagram: 'https://www.instagram.com/sirpi.beyond?cnvx=ejJydzVnb2U2ejd2',
+    youtube: 'https://www.youtube.com/channel/UC5SbA9LoJ_n7InekFSrm2oQ',
+  },
+};
+/** the footer of the Sirpi pages: <Footer base="/" {...sirpiFooter} /> */
+export const sirpiFooter = {
+  phone: { label: sirpiContact.phone, href: sirpiContact.phoneHref },
+  socials: sirpiContact.social,
+  extraLegal: [{ label: 'Contest Terms', href: '/studio/terms' }],
+};
+
+/** The legal pages (app/(outcrowd)/terms, privacy-policy, cookie-policy, accessibility), linked from every footer. */
 export const legal = [
-  { label: 'Terms & Conditions', href: '#' },
-  { label: 'Privacy Policy', href: '#' },
-  { label: 'Cookie Policy', href: '#' },
-  { label: 'Accessibility Statement', href: '#' },
+  { label: 'Terms & Conditions', href: '/terms' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Cookie Policy', href: '/cookie-policy' },
+  { label: 'Accessibility Statement', href: '/accessibility' },
 ];
 
-/** The floating in-page bar at the bottom of the home page: one link per major section (ids in the components). */
+/** The site's main pages: the "Navigate" column of the light footer (components/Footer.tsx, on the Sirpi pages). */
 export const nav = [
-  { label: 'Results', href: '#results' },
-  { label: 'Approach', href: '#approach' },
-  { label: 'Focus', href: '#focus' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Home', href: '/' },
+  { label: 'Products', href: '/products' },
+  { label: 'Services', href: '/services' },
+  { label: 'Insights', href: '/insights' },
+  { label: 'About us', href: '/about-us' },
 ];
 
 export const cta = { primary: 'Book a Demo', secondary: 'Start Your Pilot', href: '/contact-us' };
@@ -177,7 +195,7 @@ export const demo = {
   phone: 'Phone Number',
   message: 'Message',
   consent: 'I agree to the Privacy Policy and to Beyondlogik contacting me about this request.',
-  note: "We use these details only to respond to your request. We don't use cookies or tracking.",
+  note: "We use these details only to respond to your request. We don't use tracking cookies.",
   submit: 'Submit',
   countries: [
     ['🇮🇳', 'IN', '+91'], ['🇺🇸', 'US', '+1'], ['🇬🇧', 'GB', '+44'], ['🇩🇪', 'DE', '+49'],
@@ -187,7 +205,7 @@ export const demo = {
 };
 
 export const cookie = {
-  text: "We don't use cookies or tracking on this site.",
+  text: "We don't track you. Signing in only sets a cookie to keep you signed in.",
   link: 'Cookie Policy',
   ok: 'Got it',
 };
@@ -196,7 +214,7 @@ export const cookie = {
 export const siteNav = [
   { label: 'Products', href: '/products' },
   { label: 'Services', href: '/services' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Insights', href: '/insights' },
   { label: 'About us', href: '/about-us' },
   { label: 'Sirpi', href: '/studio' }, // Sirpi (சிற்பி) is the studio; the URL stays /studio
 ];

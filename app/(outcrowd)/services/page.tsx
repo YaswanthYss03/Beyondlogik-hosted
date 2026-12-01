@@ -12,7 +12,7 @@ import Footer from '@/components/outcrowd/shared/Footer';
 import Cookies from '@/components/outcrowd/shared/Cookies';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
 
-export const metadata = pageMetadata(data.meta);
+export const metadata = pageMetadata({ ...data.meta, path: '/services' }, {title: "Services — design, development, collaboration | Beyondlogik"});
 
 export default function Page() {
   return (

@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import type { OcPageData } from './types';
+import { pageMeta } from '@/lib/seo';
 
-/** Per-page <title>/<meta> exactly as on the original page. */
-export function pageMetadata(m: OcPageData['meta']): Metadata {
-  const images = m.ogImage ? [m.ogImage] : undefined;
+/** A main-site page's <title>/<meta>: its own canonical address (`path`), social previews and, where given, a title and
+ *  description that replace the template's (`override`). See lib/seo.ts. */
+export function pageMetadata(m: OcPageData['meta'] & { path?: string }, override: { title?: string; description?: string } = {}): Metadata {
+  const title = override.title || m.title, description = override.description || m.description || '';
+  const base = pageMeta({ title, description, path: m.path || '/', image: m.ogImage || undefined });
   return {
-    title: m.title,
-    description: m.description,
-    openGraph: { title: m.ogTitle || m.title, description: m.ogDescription || m.description, images, type: 'website' },
-    twitter: { card: 'summary_large_image', title: m.ogTitle || m.title, description: m.ogDescription || m.description, images },
+    ...base,
+    openGraph: { ...base.openGraph, title: override.title || m.ogTitle || title, description: override.description || m.ogDescription || description },
+    twitter: { ...base.twitter, title: override.title || m.ogTitle || title, description: override.description || m.ogDescription || description },
   };
 }

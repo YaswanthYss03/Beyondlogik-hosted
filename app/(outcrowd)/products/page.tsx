@@ -9,8 +9,9 @@ import Cta from '@/components/outcrowd/shared/Cta';
 import Footer from '@/components/outcrowd/shared/Footer';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
 import Cookies from '@/components/outcrowd/shared/Cookies';
+import ProductVideos from '@/components/outcrowd/products/ProductVideos';
 
-export const metadata = pageMetadata(data.meta);
+export const metadata = pageMetadata({ ...data.meta, path: '/products' }, {title: "Products — Beyondlogik EIS, Craveo, Calcubill and more"});
 
 export default function Page() {
   return (
@@ -19,6 +20,7 @@ export default function Page() {
       <div section-color="black" className="page-wrapper dark">
         <SiteNav />
         <Main />
+        <ProductVideos />
         <Cta />
         <Footer />
         <GlobalStyles />
