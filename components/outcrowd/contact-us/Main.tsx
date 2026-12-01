@@ -19,24 +19,24 @@ export default function Main() {
                   </div>
                 </div>
                 <div className="contact-form-wrapper">
-                  <form id="contactForm" className="contact-form">
+                  <form id="contactForm" className="contact-form" {...({ toolname: "contact_beyondlogik", tooldescription: "Send a message to Beyondlogik: ask for a product demo or a pilot, propose a partnership, or ask anything else. The visitor reviews it and presses Submit; Beyondlogik replies by email." } as Record<string, string>)}>
                     <div className="inputs-block">
                       <div className="required-input-wrapper">
-                        <input type="text" id="nameInput" placeholder="Your Name" name="Name" className="input" />
+                        <input type="text" id="nameInput" placeholder="Your Name" name="Name" className="input" {...({ toolparamdescription: "The visitor’s full name (required)" } as Record<string, string>)} />
                         <div input-error="" className="input-error-message">Please fill in this field.</div>
                       </div>
                       <div className="required-input-wrapper">
-                        <input type="email" id="emailInput" placeholder="Email" name="Email" className="input" />
+                        <input type="email" id="emailInput" placeholder="Email" name="Email" className="input" {...({ toolparamdescription: "The visitor’s email address, where Beyondlogik will reply (required)" } as Record<string, string>)} />
                         <div input-error="" className="input-error-message">Please fill in this field.</div>
                       </div>
-                      <select id="budgetInput" name="Budget" className="input select">
+                      <select id="budgetInput" name="Budget" className="input select" {...({ toolparamdescription: "What the message is about" } as Record<string, string>)}>
                         <option value="Not specified">What brings you here?</option>
                         <option value="Product demo">A product demo</option>
                         <option value="Pilot">A pilot</option>
                         <option value="Partnership">A partnership</option>
                         <option value="Other">Something else</option>
                       </select>
-                      <textarea id="commentInput" placeholder="Message" name="Comment" className="input text-area" />
+                      <textarea id="commentInput" placeholder="Message" name="Comment" className="input text-area" {...({ toolparamdescription: "The message: what the visitor needs, for which product, team or institution" } as Record<string, string>)} />
                       <div className="turnstile-embed w-embed" dangerouslySetInnerHTML={{ __html: "<div id=\"turnstile-container\"></div>" }} />
                     </div>
                     <div className="utm-inputs">

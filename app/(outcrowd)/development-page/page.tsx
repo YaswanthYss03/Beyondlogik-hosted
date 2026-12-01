@@ -9,6 +9,7 @@ import Cta from '@/components/outcrowd/shared/Cta';
 import Footer from '@/components/outcrowd/shared/Footer';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
 import ModulPopup from '@/components/outcrowd/development-page/ModulPopup';
+import { PageLd } from '@/components/JsonLd';
 
 export const metadata = pageMetadata({ ...data.meta, path: '/development-page' }, {title: "Web and app development services — Beyondlogik", description: "Beyondlogik builds fast, reliable websites, web apps and mobile apps for startups and growing companies, from the first version to scale."});
 
@@ -16,6 +17,7 @@ export default function Page() {
   return (
     <>
       <HeadStyles styles={data.headStyles} />
+      <PageLd meta={metadata} path="/development-page" />
       <DevelopmentPage />
       <Faq />
       <Cta />

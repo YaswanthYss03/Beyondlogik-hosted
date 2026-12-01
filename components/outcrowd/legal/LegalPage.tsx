@@ -9,6 +9,8 @@ import SiteNav from '@/components/outcrowd/shared/SiteNav';
 import Footer from '@/components/outcrowd/shared/Footer';
 import Cookies from '@/components/outcrowd/shared/Cookies';
 import { pageMetadata } from '@/components/outcrowd/metadata';
+import JsonLd from '@/components/JsonLd';
+import { webPageLd } from '@/lib/seo';
 import TocLinks from './TocLinks';
 import './legal.css';
 
@@ -28,6 +30,7 @@ export default function LegalPage({ path, title, lead, updated, sections }: { pa
   return (
     <>
       <HeadStyles styles={data.headStyles} />
+      <JsonLd data={webPageLd({ name: `${title} — Beyondlogik`, description: `The ${title} of beyondlogik.com.`, path })} />
       <div className="page-wrapper">
         <GlobalStyles />
         <SiteNav />

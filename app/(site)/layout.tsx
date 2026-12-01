@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SiteJsonLd } from '@/components/JsonLd';
 import Analytics from '@/components/Analytics';
+import WebMcp from '@/components/WebMcp';
 import Cookies from '@/components/outcrowd/shared/Cookies';
 import { SITE_URL, SITE_NAME, verification } from '@/lib/seo';
 import './webflow.css';
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <SiteJsonLd />
         <Analytics />
+        <WebMcp />
         <Cookies />
       </body>
     </html>

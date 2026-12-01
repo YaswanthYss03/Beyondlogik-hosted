@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/lib/seo';
+import { pageMeta, SIRPI_ID } from '@/lib/seo';
+import { PageLd } from '@/components/JsonLd';
 import { Noto_Sans_Tamil, Noto_Sans_Devanagari, Noto_Sans_Telugu, Noto_Sans_Malayalam, Noto_Sans_Kannada, Noto_Sans_Bengali, Noto_Sans_Arabic } from 'next/font/google';
 import { TAMIL_SIRPI_GLYPHS } from '@/lib/sirpi/tamil';
+import { PROBLEM_MAX } from '@/lib/sirpi/limits';
 import Footer from '@/components/Footer';
 import SirpiMotion from '@/components/sirpi/SirpiMotion';
 import SirpiNav from '@/components/sirpi/SirpiNav';
-import Bonfire from '@/components/sirpi/Bonfire';
+import ContestClock from '@/components/sirpi/ContestClock';
+import PrizeCard from '@/components/sirpi/PrizeCard';
 import { contact, sirpiFooter } from '@/lib/content';
 import './studio.css';
 
@@ -37,6 +40,7 @@ const fontVars = [tamil, deva, telugu, malayalam, kannada, bengali, arabic].map(
 export default function Page() {
   return (
     <>
+    <PageLd meta={metadata} path="/studio" extra={{ about: { '@id': SIRPI_ID } }} />
     <SirpiNav />
     <div className={`bl-sirpi ${fontVars}`}>
       {/* Loader */}
@@ -221,68 +225,92 @@ export default function Page() {
           </div>
         </section>
 
-        {/* CONTEST — the monthly Stupid Problem Prize (dark band). Data and votes: /api/sirpi (MongoDB); sign-in: the site-wide Google sign-in. */}
-        <section className="sp-contest" id="sp-contest" data-yali-tone="dark">
-          {/* two columns that flow on their own (left: intro, then the form; right: the prize, then the leaderboard), so a long
-              intro never leaves a gap under the prize. Phones: one column in the order intro, prize, form, leaderboard (studio.css). */}
-          <div className="sp-contest__grid">
-            <div className="sp-contest__col sp-contest__col--left">
-            <div className="sp-contest__intro">
-              <p className="sp-eyebrow sp-mono">Monthly · Sirpi Open</p>
-              <h2>The Stupid Problem <em>Prize.</em></h2>
-              <p className="sp-contest__lede">Every month we ask for the silliest problem the crowd keeps creating: the honking that fixes nothing, the queue nobody needed. You post it, everyone votes, and we build a fix for the winner, free.</p>
-              {/* what a participant needs to know; the rest is in the terms (/studio/terms). Numbers follow the admin settings (lib/sirpi/contest.ts). */}
-              <ol className="sp-rules">
-                <li><span><b>Sign in</b> with Google to post and vote: one real person, one account.</span></li>
-                <li><span><b>Post</b> up to <b id="sp-ruPost">20</b> stupid problems a month, until <b>12:00 noon</b> on the last day. Keep it clean and respectful.</span></li>
-                <li><span><b>Vote</b> for up to <b id="sp-ruVote">5</b> problems you didn’t post. <span id="sp-ruShare"><b>Share</b> the contest with a friend for one more.</span></span></li>
-                <li><span><b>At midnight</b> on the last day the top problem wins. We <b>email the winner</b> to send the prize.</span></li>
-                <li><span><b>Build a fix</b> for any problem and send it in. The best are staged here, with your name.</span></li>
-              </ol>
-              <a className="sp-terms-link" href="/studio/terms">Contest terms &amp; conditions</a>
-              <div className="sp-account" id="sp-account" aria-live="polite"></div>
-            </div>
-
-            <form className="sp-entry" id="sp-entryForm">
-              <label className="sp-mono" htmlFor="sp-entryText">What’s the stupid problem?</label>
-              <textarea id="sp-entryText" maxLength={160} rows={3} required placeholder="e.g. Everyone stops right at the top of the escalator to check their phone."></textarea>
-              <div className="sp-entry__row">
-                <input id="sp-entryWhere" maxLength={40} placeholder="Where? (city, place)" />
-                <button className="sp-btn sp-btn--small" type="submit">Post</button>
+        {/* CONTEST — the monthly Stupid Problem Prize, set as a register: the month's masthead and countdown, the four
+            rules, then the prize and the form (left) beside the latest winner, your ballot and the leaderboard (right).
+            Phones: one column (prize, winner, leaderboard, form). Data and votes: /api/sirpi (MongoDB); sign-in: the
+            site-wide Google sign-in; filled in by lib/sirpi/contest.ts. Full rules: /studio/terms. */}
+        <section className="sp-reg sp-paper" id="sp-contest" aria-labelledby="sp-regTitle">
+          <div className="sp-reg__wrap">
+            <header className="sp-reg__mast">
+              <p className="sp-reg__dateline sp-mono">
+                <span>Sirpi Open</span>
+                <span id="sp-contestMonth">This month</span>
+                <span>A new contest every month</span>
+              </p>
+              <div className="sp-reg__head">
+                <div>
+                  <h2 id="sp-regTitle">The Stupid Problem <em>Prize.</em></h2>
+                  <p className="sp-reg__lede">Every month we ask for the silliest problem the crowd keeps creating: the honking that fixes nothing, the queue nobody needed. You post it, everyone votes, and we build a fix for the winner, free.</p>
+                </div>
+                <ContestClock />
               </div>
-              <p className="sp-entry__note sp-mono" id="sp-entryNote">Sign in with Google to post · up to 20 problems a month</p>
-              <p className="sp-entry__agree">By posting you agree to the <a href="/studio/terms">contest terms</a>.</p>
-            </form>
+            </header>
+
+            {/* what a participant needs to know; numbers follow the admin settings (lib/sirpi/contest.ts) */}
+            <ol className="sp-reg__steps" aria-label="How it works">
+              <li><span className="sp-reg__n">01</span><h3>Post</h3><p>Sign in with Google and post up to <b id="sp-ruPost">20</b> problems a month, until 12:00 noon on the last day. Keep it clean and respectful.</p></li>
+              <li><span className="sp-reg__n">02</span><h3>Vote</h3><p>Vote for up to <b id="sp-ruVote">5</b> problems you didn’t post. <span id="sp-ruShare">Share the contest with a friend for one more.</span></p></li>
+              <li><span className="sp-reg__n">03</span><h3>Win</h3><p>At midnight on the last day the problem with the most votes wins, and we email the winner about the prize.</p></li>
+              <li><span className="sp-reg__n">04</span><h3>Build</h3><p>Build a fix for any problem and send it in. The best ones are staged here, with your name.</p></li>
+            </ol>
+            <p className="sp-reg__terms"><a href="/studio/terms">Contest terms &amp; conditions</a></p>
+
+            <div className="sp-reg__grid">
+              <div className="sp-reg__col sp-reg__col--side">
+                <PrizeCard />
+
+                <div className="sp-reg__write">
+                  <h3 className="sp-reg__h sp-mono">Write it down</h3>
+                  <div className="sp-account" id="sp-account" aria-live="polite"></div>
+                  <form className="sp-entry" id="sp-entryForm">
+                    <div className="sp-entry__head">
+                      <label className="sp-mono" htmlFor="sp-entryText">What’s the stupid problem?</label>
+                      <span className="sp-entry__count sp-mono" id="sp-entryCount">0 / {PROBLEM_MAX}</span>
+                    </div>
+                    <textarea id="sp-entryText" maxLength={PROBLEM_MAX} rows={4} required aria-describedby="sp-entryCount sp-entryNote" placeholder="e.g. Everyone stops right at the top of the escalator to check their phone."></textarea>
+                    <div className="sp-entry__row">
+                      <label className="sp-entry__where">
+                        <span className="sp-mono">Where</span>
+                        <input id="sp-entryWhere" maxLength={40} placeholder="City or place (optional)" />
+                      </label>
+                      <button className="sp-entry__post" type="submit">Post it</button>
+                    </div>
+                    <p className="sp-entry__note sp-mono" id="sp-entryNote">Sign in with Google to post · up to 20 problems a month</p>
+                    <p className="sp-entry__agree">By posting you agree to the <a href="/studio/terms">contest terms</a>.</p>
+                  </form>
+                </div>
+              </div>
+
+              <div className="sp-reg__col sp-reg__col--main">
+                {/* the latest winner (announced at midnight on the last day) */}
+                <a className="sp-winner" id="sp-lastWinner" hidden href="/studio/problems">
+                  <span className="sp-winner__stamp sp-mono" id="sp-lastWinnerTag">Winner</span>
+                  <span className="sp-winner__text" id="sp-lastWinnerText"></span>
+                  <span className="sp-winner__by sp-mono" id="sp-lastWinnerBy"></span>
+                </a>
+
+                <div className="sp-reg__boardbox">
+                  <div className="sp-reg__boardhead">
+                    <h3 className="sp-mono">The register · top 5</h3>
+                    <span className="sp-mono" id="sp-boardNote"></span>
+                  </div>
+                  {/* the signed-in person's votes this month, and the extra vote for sharing */}
+                  <div className="sp-votesbar" id="sp-votesBar" hidden></div>
+                  <ol className="sp-board" id="sp-board"></ol>
+                  <a className="sp-reg__all" id="sp-allBtn" href="/studio/problems"><span>See all problems and vote <span id="sp-allCount"></span></span><span aria-hidden="true">→</span></a>
+                </div>
+              </div>
             </div>
 
-            <div className="sp-contest__col sp-contest__col--right">
-            {/* the prize money holds up the bonfire; the countdown burns in it */}
-            <Bonfire />
-
-            <div className="sp-contest__board">
-              {/* the latest winner (announced at midnight on the last day) */}
-              <a className="sp-winner" id="sp-lastWinner" hidden href="/studio/problems">
-                <span className="sp-winner__tag sp-mono" id="sp-lastWinnerTag">Winner</span>
-                <span className="sp-winner__text" id="sp-lastWinnerText"></span>
-                <span className="sp-winner__by sp-mono" id="sp-lastWinnerBy"></span>
-              </a>
-              {/* the signed-in person's votes this month, and the extra vote for sharing */}
-              <div className="sp-votesbar" id="sp-votesBar" hidden></div>
-              <p className="sp-board__label sp-mono"><span>Leaderboard · top 5</span><span id="sp-boardNote"></span></p>
-              <ol className="sp-board" id="sp-board"></ol>
-              <a className="sp-btn sp-btn--all" id="sp-allBtn" href="/studio/problems">See all problems &amp; vote <span id="sp-allCount"></span></a>
+            {/* solutions people built for posted problems, staged by the team (filled by lib/sirpi/contest.ts) */}
+            <div className="sp-built" id="sp-built" hidden>
+              <div className="sp-built__head">
+                <p className="sp-eyebrow sp-mono">Built by the crowd</p>
+                <h3>Fixes people carved <em>for these problems.</em></h3>
+                <p className="sp-built__lede">Pick any problem, build a fix and send it in from the problem’s page. The best ones are staged here.</p>
+              </div>
+              <ul className="sp-built__list" id="sp-builtList"></ul>
             </div>
-            </div>
-          </div>
-
-          {/* solutions people built for posted problems, staged by the team (filled by lib/sirpi/contest.ts) */}
-          <div className="sp-built" id="sp-built" hidden>
-            <div className="sp-built__head">
-              <p className="sp-eyebrow sp-mono">Built by the crowd</p>
-              <h3>Fixes people carved <em>for these problems.</em></h3>
-              <p className="sp-built__lede">Pick any problem, build a fix and send it in from the problem’s page. The best ones are staged here.</p>
-            </div>
-            <ul className="sp-built__list" id="sp-builtList"></ul>
           </div>
 
           <dialog className="sp-dialog sp-login" id="sp-login" aria-labelledby="sp-loginTitle">

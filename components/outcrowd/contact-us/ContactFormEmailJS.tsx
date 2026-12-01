@@ -8,7 +8,11 @@ import emailjs from '@emailjs/browser';
  *
  * The EmailJS template decides where the mail goes: set its "To Email" to info@beyondlogik.com
  * (or to {{to_email}}, which is sent below) and its "Reply To" to {{reply_to}}.
+ *
+ * The form is also a WebMCP tool (toolname in ./Main.tsx): an in-browser AI agent may fill it in, the visitor still
+ * presses Submit, and the agent is told how it went (SubmitEvent.respondWith).
  */
+type AgentSubmitEvent = SubmitEvent & { agentInvoked?: boolean; respondWith?: (result: Promise<unknown>) => void };
 const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? '';
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? '';
 const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? '';
@@ -33,9 +37,15 @@ export default function ContactFormEmailJS() {
       status.style.color = ok ? '#1f9d55' : '#e3342f';
     };
 
-    const onSubmit = async (e: SubmitEvent) => {
+    const onSubmit = (e: AgentSubmitEvent) => {
       e.preventDefault();
-      if (sending) return;
+      const result = send();
+      if (e.agentInvoked && typeof e.respondWith === 'function') e.respondWith(result.then((message) => ({ message })));
+    };
+
+    /** sends the form; resolves to what the visitor was shown */
+    const send = async (): Promise<string> => {
+      if (sending) return 'The message is already being sent.';
       setStatus('', true);
 
       let hasError = false;
@@ -50,12 +60,13 @@ export default function ContactFormEmailJS() {
         }
         if (empty || badEmail) hasError = true;
       });
-      if (hasError) return;
+      if (hasError) return 'Not sent: a name and a valid email address are needed.';
 
       if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
         console.error('[contact] EmailJS env vars are missing (NEXT_PUBLIC_EMAILJS_*)');
-        setStatus('The form is not configured yet. Please email us at ' + RECEIVER + '.', false);
-        return;
+        const text = 'The form is not configured yet. Please email us at ' + RECEIVER + '.';
+        setStatus(text, false);
+        return text;
       }
 
       const name = val(form, 'nameInput');
@@ -93,10 +104,14 @@ export default function ContactFormEmailJS() {
           { publicKey: PUBLIC_KEY },
         );
         form.reset();
-        setStatus("Thanks! Your message has been sent. We'll get back to you soon.", true);
+        const text = "Thanks! Your message has been sent. We'll get back to you soon.";
+        setStatus(text, true);
+        return text;
       } catch (err) {
         console.warn('[contact] EmailJS send failed:', err);
-        setStatus('Sorry, something went wrong. Please try again or email us at ' + RECEIVER + '.', false);
+        const text = 'Sorry, something went wrong. Please try again or email us at ' + RECEIVER + '.';
+        setStatus(text, false);
+        return text;
       } finally {
         sending = false;
         if (submitBtn) {

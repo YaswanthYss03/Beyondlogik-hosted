@@ -18,6 +18,8 @@ import Footer from '@/components/outcrowd/shared/Footer';
 import Cookies from '@/components/outcrowd/shared/Cookies';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
 import StoryScrollMobile from '@/components/outcrowd/about-us/StoryScrollMobile';
+import { PageLd } from '@/components/JsonLd';
+import { ORG_ID } from '@/lib/seo';
 
 export const metadata = pageMetadata({ ...data.meta, path: '/about-us' }, {title: "About Beyondlogik — our story, team and offices"});
 
@@ -25,6 +27,7 @@ export default function Page() {
   return (
     <>
       <HeadStyles styles={data.headStyles} />
+      <PageLd meta={metadata} path="/about-us" type="AboutPage" extra={{ mainEntity: { '@id': ORG_ID } }} />
       <div className="page-wrapper">
         <SiteNav />
         <div id="cards-4" className="main">

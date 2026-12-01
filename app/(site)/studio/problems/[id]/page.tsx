@@ -14,6 +14,7 @@ import { getSession } from '@/lib/server/session';
 import { problemDetail } from '@/lib/server/sirpi';
 import '../../studio.css';
 import '../problems.css';
+import { PROBLEM_LONG } from '@/lib/sirpi/limits';
 
 export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ id: string }> };
@@ -55,14 +56,14 @@ export default async function Page({ params }: Props) {
     <>
       <SirpiNav />
       <div className="bl-sirpi sp-pp">
-        <main className="sp-pp__main sp-pd">
+        <main className="sp-pp__main sp-pd sp-paper">
           <a className="sp-pp__back sp-mono" href={`/studio/problems${monthQs}`}>← All problems, {d.monthLabel}</a>
           <article className={`sp-pd__card${d.won ? ' sp-is-winner' : ''}`}>
             <div className="sp-pd__meta sp-mono">
-              {d.won ? <span className="sp-pp__badge">Winner · {d.monthLabel}</span> : <span className="sp-pd__rank">{ordinal(d.rank)} of {d.total}</span>}
+              {d.won ? <span className="sp-pp__badge">Winner · {d.monthLabel}</span> : <span className="sp-pd__rank">{ordinal(d.rank)} of {d.total}{d.open ? ' this month' : ` in ${d.monthLabel}`}</span>}
               <span>{when}</span>
             </div>
-            <h1 className="sp-pd__text">“{it.text}”</h1>
+            <h1 className={`sp-pd__text${it.text.length > PROBLEM_LONG ? ' sp-pd__text--long' : ''}`}>“{it.text}”</h1>
             <div className="sp-pd__by">
               {it.author.picture ? <img src={it.author.picture} alt="" referrerPolicy="no-referrer" /> : <span className="sp-pd__initial">{it.author.name.slice(0, 1)}</span>}
               <div><b>{it.author.name}{it.mine ? ' (you)' : ''}</b><span className="sp-mono">{it.place ? `${it.place} · ` : ''}posted {ago(it.createdAt)}</span></div>
@@ -95,7 +96,7 @@ export default async function Page({ params }: Props) {
               <section>
                 <h2 className="sp-mono">Top of {d.monthLabel}</h2>
                 <ol className="sp-pd__list">
-                  {d.around.map((p) => <li key={p.id}><a href={`/studio/problems/${p.id}`}>{p.text}</a><span className="sp-mono">▲ {p.votes} · {p.author.name}</span></li>)}
+                  {d.around.map((p) => <li key={p.id}><a href={`/studio/problems/${p.id}`}>{p.text}</a><span className="sp-mono">{p.votes} {p.votes === 1 ? 'vote' : 'votes'} · {p.author.name}</span></li>)}
                 </ol>
                 <a className="sp-pp__back sp-mono" href={`/studio/problems${monthQs}`}>See all {d.total} →</a>
               </section>
@@ -104,7 +105,7 @@ export default async function Page({ params }: Props) {
               <section>
                 <h2 className="sp-mono">More from {it.author.name}</h2>
                 <ol className="sp-pd__list">
-                  {d.byAuthor.map((p) => <li key={p.id}><a href={`/studio/problems/${p.id}`}>{p.text}</a><span className="sp-mono">▲ {p.votes} · {p.monthLabel}</span></li>)}
+                  {d.byAuthor.map((p) => <li key={p.id}><a href={`/studio/problems/${p.id}`}>{p.text}</a><span className="sp-mono">{p.votes} {p.votes === 1 ? 'vote' : 'votes'} · {p.monthLabel}</span></li>)}
                 </ol>
               </section>
             )}

@@ -24,6 +24,7 @@ import { ObjectId } from 'mongodb';
 import { getDb, hasDb } from './db';
 import { HttpError } from './http';
 import type { Session } from './session';
+import { PROBLEM_MAX } from '@/lib/sirpi/limits';
 
 interface ProblemDoc { _id: ObjectId; month: string; text: string; norm: string; place: string; uid: string; authorName: string; authorPicture: string | null; votes: number; status: 'visible' | 'hidden'; createdAt: Date }
 interface VoteDoc { _id: string; problemId: string; uid: string; month: string; createdAt: Date }
@@ -45,7 +46,7 @@ export interface SirpiSettings {
 export interface WinnerLog { problemId: string; uid: string; prize: PublicPrize; at: Date; auto?: boolean }
 /** from this month on, the winner is chosen automatically at midnight on the last day (earlier months were marked by hand) */
 const AUTO_WINNERS_FROM = () => (isMonth(process.env.SIRPI_AUTO_WINNERS_FROM) ? process.env.SIRPI_AUTO_WINNERS_FROM : '2026-12');
-/** what the Sirpi page shows in the bonfire */
+/** the prize the Sirpi page shows (components/sirpi/PrizeCard.tsx) */
 export type PublicPrize = null | { type: 'cash'; label: string } | { type: 'goody'; name: string; image: string };
 const rupees = (n: number) => '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 0 });
 export function publicPrize(s: SirpiSettings): PublicPrize {
@@ -294,8 +295,9 @@ export async function winnersList() {
 }
 
 export async function postProblem(s: Session, input: { text?: unknown; place?: unknown }) {
-  const text = cleanText(input.text, 160), place = cleanText(input.place, 40);
+  const text = cleanText(input.text, PROBLEM_MAX + 1), place = cleanText(input.place, 40);
   if (text.length < 8) throw new HttpError(400, 'tell us a little more (at least 8 characters)');
+  if (text.length > PROBLEM_MAX) throw new HttpError(400, `please keep it to ${PROBLEM_MAX} characters`);
   const month = monthNow();
   if (phaseOf(month) !== 'posting') {
     throw new HttpError(403, `posting for ${monthLabel(month)} closed at 12:00 noon today. Voting is open until midnight, when the winner is announced, and posting opens again on 1 ${monthLabel(addMonths(month, 1))}`);

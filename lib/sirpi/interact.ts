@@ -5,7 +5,7 @@
  *  pen      – when the signature section comes into view, the pen signs "Sirpi" (Catmull-Rom centre lines, eased like a hand),
  *             then lies down beside its cap. Click it to pick it up: it follows the pointer and draws ink anywhere on the page
  *             (strokes are kept in page coordinates, so they scroll with the page). "Clear ink" / "Set the pen down" / Esc.
- *  (the contest lives in contest.ts + bonfire.ts)
+ *  (the contest lives in contest.ts + prize.ts)
  */
 import type { Ctx } from './film';
 

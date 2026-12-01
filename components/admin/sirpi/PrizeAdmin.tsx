@@ -1,7 +1,7 @@
 'use client';
 /**
  * Admin · Sirpi prize and rules. Right under the prize form, a live preview of the contest band on the Sirpi page
- * (/studio/prize-preview in a frame: the same markup, fire and prize code), updated as you type or upload, before saving.
+ * (/studio/prize-preview in a frame: the same countdown, prize card and prize code), updated as you type or upload, before saving.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/firebase-client';
@@ -86,7 +86,7 @@ export default function PrizeAdmin() {
   return (
     <div className="adm-page">
       <div className="adm-page-head">
-        <div><h1>Prize &amp; rules</h1><p className="adm-sub">What this month’s winner gets, shown in the bonfire on the Sirpi page.</p></div>
+        <div><h1>Prize &amp; rules</h1><p className="adm-sub">What this month’s winner gets, shown in the contest on the Sirpi page.</p></div>
         <div className="adm-row"><a className="adm-btn ghost" href="/studio#sp-contest" target="_blank" rel="noopener">View on site</a></div>
       </div>
 

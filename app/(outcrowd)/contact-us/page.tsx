@@ -9,6 +9,8 @@ import ContactFormEmailJS from '@/components/outcrowd/contact-us/ContactFormEmai
 import Footer from '@/components/outcrowd/shared/Footer';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
 import Cookies from '@/components/outcrowd/shared/Cookies';
+import { PageLd } from '@/components/JsonLd';
+import { ORG_ID } from '@/lib/seo';
 
 export const metadata = pageMetadata({ ...data.meta, path: '/contact-us' });
 
@@ -16,6 +18,7 @@ export default function Page() {
   return (
     <>
       <HeadStyles styles={data.headStyles} />
+      <PageLd meta={metadata} path="/contact-us" type="ContactPage" extra={{ mainEntity: { '@id': ORG_ID } }} />
       <div section-color="white" className="page-wrapper">
         <SiteNav />
         <Main />

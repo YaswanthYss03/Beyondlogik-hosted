@@ -4,9 +4,9 @@
 import { CASE_VIDEOS, ownVideo } from './videos';
 
 // video: the slug of Beyondlogik's own film in public/video/web (tools/optimize-videos.mjs); products without one reuse the original Cases videos in turn.
-type Product = { name: string; lead: [string, string, string]; text: string; tags: string[]; img: string; alt: string; video?: string };
+export type Product = { name: string; lead: [string, string, string]; text: string; tags: string[]; img: string; alt: string; video?: string };
 
-const PRODUCTS: Product[] = [
+export const PRODUCTS: Product[] = [
   { name: 'Beyondlogik EIS', lead: ['One app for ', 'every team', ''],
     text: 'The Enterprise Intelligence System puts the whole workplace in one secure app: an AI agent that answers questions in seconds, AI attendance, live bus tracking and cafeteria pre-ordering.',
     tags: ['AI', 'Enterprise', 'Workplace platform'], img: '/brand/products/orbit-3-ai-chat.webp', alt: 'An employee asking the AI agent how many leave days are left', video: 'eis' },

@@ -54,18 +54,23 @@ export default function ProblemsBoard({ month, open, winnerId, initial, sort: so
   return (
     <>
       <Account s={s} />
+      {/* month, sort and search: one ruled bar that stays under the nav while the list scrolls */}
       <div className="sp-pp__tools">
-        <label className="sp-pp__month">
+        <label className="sp-pp__field">
           <span className="sp-mono">Month</span>
           <select value={month} onChange={(e) => { location.href = `/studio/problems${e.target.value === months[0]?.month ? '' : `?month=${e.target.value}`}`; }}>
             {months.map((m) => <option key={m.month} value={m.month}>{m.label}{m.month === months[0]?.month ? ' (now)' : ''}</option>)}
           </select>
         </label>
-        <div className="sp-tabs" role="tablist" aria-label="Sort">
-          <button type="button" role="tab" aria-selected={sort === 'top'} onClick={() => setSort('top')}>Most votes</button>
-          <button type="button" role="tab" aria-selected={sort === 'new'} onClick={() => setSort('new')}>Newest</button>
+        <div className="sp-pp__sort" role="group" aria-label="Sort problems">
+          <span className="sp-mono" aria-hidden="true">Sort</span>
+          <button type="button" aria-pressed={sort === 'top'} onClick={() => setSort('top')}>Most votes</button>
+          <button type="button" aria-pressed={sort === 'new'} onClick={() => setSort('new')}>Newest</button>
         </div>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search problems or places" aria-label="Search problems" />
+        <label className="sp-pp__field sp-pp__search">
+          <span className="sp-mono">Search</span>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Problems or places" />
+        </label>
       </div>
 
       {!items.length ? (
@@ -74,7 +79,7 @@ export default function ProblemsBoard({ month, open, winnerId, initial, sort: so
         <ol className="sp-board sp-pp__list" aria-busy={loading}>
           {items.map((it, i) => (
             <li key={it.id} className={`${it.mine ? 'sp-is-mine' : ''}${winnerId === it.id ? ' sp-is-winner' : ''}`}>
-              <span className="sp-board__rank">{ranked ? i + 1 : '·'}</span>
+              <span className="sp-board__rank" aria-hidden="true">{ranked ? String(i + 1).padStart(2, '0') : '—'}</span>
               <div className="sp-board__text">
                 {winnerId === it.id && <span className="sp-pp__badge sp-mono">Winner</span>}
                 <a href={`/studio/problems/${it.id}`} className="sp-board__link">{it.text}</a>
@@ -83,12 +88,12 @@ export default function ProblemsBoard({ month, open, winnerId, initial, sort: so
                   <span className="sp-board__by">{it.author.picture && <img src={it.author.picture} alt="" referrerPolicy="no-referrer" loading="lazy" />}by {it.author.name}{it.mine ? ' (you)' : ''}</span>
                 </span>
               </div>
-              <VoteButton votes={it.votes} voted={it.voted} mine={it.mine} open={open} onClick={() => onVote(it)} />
+              <VoteButton votes={it.votes} voted={it.voted} mine={it.mine} open={open} text={it.text} onClick={() => onVote(it)} />
             </li>
           ))}
         </ol>
       )}
-      {more && <button type="button" className="sp-all__more sp-pp__more" onClick={() => fetchPage(false)} disabled={loading}>{loading ? 'Loading…' : 'Load more'}</button>}
+      {more && <button type="button" className="sp-pp__more" onClick={() => fetchPage(false)} disabled={loading}>{loading ? 'Loading…' : 'Load more'}</button>}
       {s.ui}
     </>
   );

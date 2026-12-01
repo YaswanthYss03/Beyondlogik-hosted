@@ -11,6 +11,9 @@ import Cta from '@/components/outcrowd/shared/Cta';
 import Footer from '@/components/outcrowd/shared/Footer';
 import Cookies from '@/components/outcrowd/shared/Cookies';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
+import { PageLd } from '@/components/JsonLd';
+import { abs, servicesLd } from '@/lib/seo';
+import { SERVICES } from '@/lib/services';
 
 export const metadata = pageMetadata({ ...data.meta, path: '/services' }, {title: "Services — design, development, collaboration | Beyondlogik"});
 
@@ -18,6 +21,7 @@ export default function Page() {
   return (
     <>
       <HeadStyles styles={data.headStyles} />
+      <PageLd meta={metadata} path="/services" extra={{ mainEntity: { '@id': abs('/services') + '#services' } }} more={[servicesLd(SERVICES)]} />
       <div section-color="black" className="page-wrapper dark">
         <SiteNav />
         <div className="main">

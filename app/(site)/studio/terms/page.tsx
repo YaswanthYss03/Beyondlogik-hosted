@@ -7,6 +7,7 @@ import SirpiNav from '@/components/sirpi/SirpiNav';
 import { contact, sirpiFooter } from '@/lib/content';
 import { hasDb } from '@/lib/server/db';
 import { sirpiSettings } from '@/lib/server/sirpi';
+import { PROBLEM_MAX } from '@/lib/sirpi/limits';
 import '../studio.css';
 import '../problems/problems.css';
 import './terms.css';
@@ -35,10 +36,10 @@ export default async function Page() {
     <>
       <SirpiNav />
       <div className="bl-sirpi sp-pp sp-terms">
-        <main className="sp-pp__main">
+        <main className="sp-pp__main sp-paper">
           <a className="sp-pp__back sp-mono" href="/studio#sp-contest">← The Stupid Problem Prize</a>
           <header className="sp-terms__head">
-            <p className="sp-eyebrow sp-mono">Sirpi Open · Stupid Problem Prize</p>
+            <p className="sp-reg__dateline sp-mono"><span>Sirpi Open</span><span>The Stupid Problem Prize</span><span>Updated {UPDATED}</span></p>
             <h1>Contest terms <em>&amp; conditions.</em></h1>
             <p className="sp-pp__lede">Last updated {UPDATED}. By signing in to post, vote or send a solution, you agree to these terms. Please read them; they are short.</p>
           </header>
@@ -92,7 +93,7 @@ export default async function Page() {
               <section id="posting">
                 <h2>4. Posting problems</h2>
                 <ul>
-                  <li>You can post up to {n(posts, 'problem', 'problems')} each month, in up to 160 characters each, with an optional place (city or area).</li>
+                  <li>You can post up to {n(posts, 'problem', 'problems')} each month, in up to {PROBLEM_MAX} characters each, with an optional place (city or area).</li>
                   <li>Post genuine problems: everyday situations that many people cause or face together, described in your own words.</li>
                   <li>The same problem can be posted only once a month. If it is already there, vote for it instead.</li>
                   <li>Your first name, the first letter of your last name, and your avatar or Google photo are shown next to what you post. Your email address is never shown.</li>

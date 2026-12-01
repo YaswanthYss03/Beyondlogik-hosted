@@ -1,7 +1,10 @@
 /**
  * Sirpi contest (the monthly Stupid Problem Prize). Data: the site's own API (/api/sirpi, MongoDB; lib/server/sirpi.ts).
  *  · the calendar (contest time zone): posting closes at 12:00 noon on the last day, voting goes on until midnight, when
- *    the winner is announced. The bonfire counts down to whichever comes next; the form closes at noon by itself.
+ *    the winner is announced. The countdown (components/sirpi/ContestClock.tsx) runs to whichever comes next and names
+ *    the moment in the visitor's own time zone; the form closes at noon by itself.
+ *  · the section is laid out as a register (app/(site)/studio/page.tsx, .sp-reg in studio.css): votes are ballot boxes
+ *    that take a tick, the prize card (components/sirpi/PrizeCard.tsx, lib/sirpi/prize.ts) circles the prize in ink
  *  · limits per person a month (admin settings): problems, votes (each on a different problem, never their own; a vote
  *    taken back can go elsewhere), and an extra vote once a friend opens their share link (lib/sirpi/share.ts)
  *  · leaderboard (top 5), the latest winner, staged solutions ("Built by the crowd"); every problem: /studio/problems
@@ -15,6 +18,7 @@ import { openAvatarMaker } from '@/lib/avatar-maker';
 import { cld } from '@/lib/markdown';
 import { showPrize, type Prize } from './prize';
 import { captureRef, shareContest } from './share';
+import { PROBLEM_MAX } from './limits';
 
 const API = '/api/sirpi';
 type Quota = { postsUsed: number; postLimit: number; votesUsed: number; voteLimit: number; voteAllowance: number; shareBonus: number; shareEarned: boolean };
@@ -31,6 +35,8 @@ type Any = any;
 
 const GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-3.9-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 const dayIST = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+/** a moment in the visitor's own time zone, e.g. "Wed, 31 Dec, 12:00 pm GMT+5:30" (the contest runs on India time) */
+const localMoment = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
 
 export function initContest(ctx: Ctx) {
   const { root, on, every } = ctx;
@@ -92,7 +98,8 @@ export function initContest(ctx: Ctx) {
   function applyPhase() {
     if (!cfg) return;
     const voting = cfg.phase !== 'posting';
-    clockLabel.textContent = voting ? 'winner announced in' : 'posting closes in';
+    clockLabel.textContent = voting ? 'Winner announced in' : 'Posting closes in';
+    $('#sp-clockWhen').textContent = `${localMoment(voting ? cfg.closesAt : cfg.postingClosesAt)}, your time`;
     form.classList.toggle('sp-is-closed', voting);
     text.disabled = where.disabled = voting;
     text.placeholder = voting ? `Posting for ${cfg.monthLabel} has closed. Vote for your favourites before midnight.` : 'e.g. Everyone stops right at the top of the escalator to check their phone.';
@@ -116,7 +123,7 @@ export function initContest(ctx: Ctx) {
     $('#sp-ruVote').textContent = String(cfg.voteLimit);
     const share = $('#sp-ruShare');
     share.hidden = !cfg.shareBonus;
-    share.innerHTML = `<b>Share</b> the contest with a friend for ${cfg.shareBonus === 1 ? 'one more' : `${cfg.shareBonus} more`}.`;
+    share.textContent = `Share the contest with a friend for ${cfg.shareBonus === 1 ? 'one more' : `${cfg.shareBonus} more`}.`;
   }
 
   /* ── account ── */
@@ -145,11 +152,12 @@ export function initContest(ctx: Ctx) {
     if (!me || !q || !cfg) { votesBar.hidden = true; return; }
     votesBar.hidden = false;
     const left = Math.max(0, q.voteAllowance - q.votesUsed);
-    const dots = Array.from({ length: q.voteAllowance }, (_, i) => `<i class="${i < q.votesUsed ? 'is-used' : ''}${i >= q.voteLimit ? ' is-bonus' : ''}"></i>`).join('');
+    // one box per vote: ticked once used; the share vote has a dashed box
+    const boxes = Array.from({ length: q.voteAllowance }, (_, i) => `<i class="${i < q.votesUsed ? 'is-used' : ''}${i >= q.voteLimit ? ' is-bonus' : ''}"></i>`).join('');
     const share = !q.shareBonus || !me.refCode ? ''
-      : q.shareEarned ? `<span class="sp-votesbar__earned">✓ Extra vote earned for sharing</span>`
+      : q.shareEarned ? `<span class="sp-votesbar__earned">Extra vote earned for sharing</span>`
       : `<button type="button" class="sp-votesbar__share" data-share>Share with a friend · +${q.shareBonus} vote${q.shareBonus === 1 ? '' : 's'}</button>`;
-    votesBar.innerHTML = `<span class="sp-votesbar__dots" aria-hidden="true">${dots}</span><span class="sp-votesbar__text"><b>${left}</b> of ${q.voteAllowance} votes left this month</span>${share}`;
+    votesBar.innerHTML = `<span class="sp-votesbar__label sp-mono">Your ballot</span><span class="sp-votesbar__dots" aria-hidden="true">${boxes}</span><span class="sp-votesbar__text"><b>${left}</b> of ${q.voteAllowance} votes left this month</span>${share}`;
   }
   on(votesBar, 'click', async (e: Event) => {
     if (!(e.target as HTMLElement).closest('[data-share]') || !me?.refCode) return;
@@ -187,7 +195,7 @@ export function initContest(ctx: Ctx) {
     li.dataset.id = String(it.id);
     if (it.mine) li.classList.add('sp-is-mine');
     const by = `${it.author.picture ? `<img src="${esc(it.author.picture)}" alt="" referrerpolicy="no-referrer" />` : ''}by ${esc(it.author.name)}${it.mine ? ' (you)' : ''}`;
-    li.innerHTML = `<span class="sp-board__rank">${rank}</span>
+    li.innerHTML = `<span class="sp-board__rank" aria-hidden="true">${String(rank).padStart(2, '0')}</span>
       <div class="sp-board__text"><a href="/studio/problems/${encodeURIComponent(it.id)}" class="sp-board__link">${esc(it.text)}</a><span class="sp-board__where">${it.place ? esc(it.place) + ' · ' : ''}<span class="sp-board__by">${by}</span></span></div>`;
     const v = document.createElement('button');
     v.type = 'button';
@@ -200,9 +208,12 @@ export function initContest(ctx: Ctx) {
     v.classList.toggle('sp-is-voted', it.voted);
     v.disabled = it.mine || offline;
     v.setAttribute('aria-pressed', String(it.voted));
-    v.setAttribute('aria-label', it.mine ? 'Your problem' : `${it.voted ? 'Remove your vote for' : 'Vote for'}: ${it.text}`);
-    v.title = it.mine ? 'You can’t vote for your own problem' : it.voted ? 'Take your vote back' : '';
-    v.innerHTML = `▲ ${it.votes}<small>${it.voted ? 'voted' : 'vote'}</small>`;
+    const n = `${it.votes} ${it.votes === 1 ? 'vote' : 'votes'}`;
+    const short = it.text.length > 80 ? it.text.slice(0, 78) + '…' : it.text;
+    v.setAttribute('aria-label', it.mine ? `Your problem, ${n}` : `${it.voted ? 'Take back your vote for' : 'Vote for'}: ${short} (${n})`);
+    v.title = it.mine ? 'You can’t vote for your own problem' : it.voted ? 'Take your vote back' : 'Vote for this problem';
+    // a ballot box: ticked in ink once you have voted
+    v.innerHTML = `<span class="sp-vote__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4.6 12.9c1.8 1.3 3.3 2.9 4.6 4.9C11.7 12.4 15.4 7.9 20.2 4.4"/></svg></span><span class="sp-vote__n">${it.votes}</span><small>${it.mine ? 'yours' : it.voted ? 'voted' : it.votes === 1 ? 'vote' : 'votes'}</small>`;
   }
   const repaint = (id: string) => {
     const it = items.get(id);
@@ -249,7 +260,7 @@ export function initContest(ctx: Ctx) {
       stats = r.stats; paintStats();
       board.textContent = '';
       if (!r.items.length) {
-        board.innerHTML = '<li class="sp-board__empty">No problems yet this month. Post the first one — and light the fire.</li>';
+        board.innerHTML = '<li class="sp-board__empty">No problems yet this month. Write the first one down.</li>';
       } else {
         r.items.forEach((it, i) => board.appendChild(row(it, i + 1)));
       }
@@ -269,7 +280,7 @@ export function initContest(ctx: Ctx) {
     box.hidden = !w;
     if (!w) return;
     box.href = `/studio/problems/${encodeURIComponent(w.id)}`;
-    $('#sp-lastWinnerTag').textContent = `${w.monthLabel} winner`;
+    $('#sp-lastWinnerTag').textContent = `Winner · ${w.monthLabel}`;
     $('#sp-lastWinnerText').textContent = `“${w.text}”`;
     const prize = !w.prize ? '' : w.prize.type === 'cash' ? ` · won ${w.prize.label}` : ` · won ${w.prize.name}`;
     $('#sp-lastWinnerBy').textContent = `${w.author} · ${w.votes} ${w.votes === 1 ? 'vote' : 'votes'}${prize}`;
@@ -344,6 +355,13 @@ export function initContest(ctx: Ctx) {
   }
 
   /* ── post a problem ── */
+  const counter = $('#sp-entryCount');
+  const count = () => {
+    const n = text.value.length;
+    counter.textContent = `${n} / ${PROBLEM_MAX}`;
+    counter.classList.toggle('sp-is-near', n >= PROBLEM_MAX - 50);
+  };
+  on(text, 'input', count);
   on(form, 'submit', (ev: Event) => {
     ev.preventDefault();
     if (cfg && cfg.phase !== 'posting') { toast('Posting has closed for this month. You can still vote until midnight.', true); return; }
@@ -354,8 +372,8 @@ export function initContest(ctx: Ctx) {
       try {
         await offerAvatar(); // first post: they can make an avatar to go with it
         await api('/problems', { text: t, place: where.value.trim() });
-        text.value = ''; where.value = '';
-        toast('Posted! It’s in the fire — now get people to vote.');
+        text.value = ''; where.value = ''; count();
+        toast('Posted! It’s on the register. Now get people to vote.');
         await Promise.all([loadTop(), refreshMe()]);
       } catch (e) { handleError(e); }
       finally { postBtn.disabled = cfg?.phase !== 'posting'; }
@@ -388,9 +406,13 @@ export function initContest(ctx: Ctx) {
       if (!ctx.dead()) goOffline();
     }
   }
+  const prizeBox = $('#sp-prizeBox');
+  const inkIo = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { prizeBox.classList.add('sp-is-in'); inkIo.disconnect(); } }, { threshold: 0.4 });
+  inkIo.observe(prizeBox);
+
   captureRef(); // opened through a friend's share link
   boot();
   account.innerHTML = '<span>Connecting to the contest…</span>';
 
-  return () => { clearTimeout(toastT); if (loginDlg.open) loginDlg.close(); };
+  return () => { clearTimeout(toastT); inkIo.disconnect(); if (loginDlg.open) loginDlg.close(); };
 }

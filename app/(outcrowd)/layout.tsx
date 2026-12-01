@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { wModJs } from '@/components/outcrowd/wmod';
 import { SiteJsonLd } from '@/components/JsonLd';
 import Analytics from '@/components/Analytics';
+import WebMcp from '@/components/WebMcp';
 import { SITE_URL, SITE_NAME, verification } from '@/lib/seo';
 import './beyondlogik.css';
 import './insights.css';
@@ -36,6 +37,7 @@ export default function OutcrowdLayout({ children }: { children: React.ReactNode
         {children}
         <SiteJsonLd />
         <Analytics />
+        <WebMcp />
       </body>
     </html>
   );

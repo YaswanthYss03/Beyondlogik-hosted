@@ -102,12 +102,18 @@ export function useSirpi() {
   return { me, ready, requireLogin, signIn: () => requireLogin('vote', () => {}), signOut, editAvatar, vote, share, toast, ui };
 }
 
-export function VoteButton({ votes, voted, mine, open, onClick, big }: { votes: number; voted: boolean; mine: boolean; open: boolean; onClick: () => void; big?: boolean }) {
+/** a ballot box that takes an ink tick once you have voted, with the count beside it (as on /studio, lib/sirpi/contest.ts) */
+export function VoteButton({ votes, voted, mine, open, onClick, big, text }: { votes: number; voted: boolean; mine: boolean; open: boolean; onClick: () => void; big?: boolean; text?: string }) {
   const disabled = mine || !open;
+  const n = `${votes} ${votes === 1 ? 'vote' : 'votes'}`;
+  const what = text ? `: ${text.length > 80 ? text.slice(0, 78) + '…' : text}` : '';
+  const label = mine ? `Your problem, ${n}` : !open ? `${n}, voting has closed` : `${voted ? 'Take back your vote' : 'Vote'}${what} (${n})`;
   return (
-    <button type="button" className={`sp-vote${voted ? ' sp-is-voted' : ''}${big ? ' sp-vote--big' : ''}`} disabled={disabled} aria-pressed={voted}
-      title={mine ? 'You can’t vote for your own problem' : !open ? 'Voting for this month has closed' : ''} onClick={onClick}>
-      ▲ {votes}<small>{!open ? (votes === 1 ? 'vote' : 'votes') : voted ? 'voted' : 'vote'}</small>
+    <button type="button" className={`sp-vote${voted ? ' sp-is-voted' : ''}${big ? ' sp-vote--big' : ''}`} disabled={disabled} aria-pressed={voted} aria-label={label}
+      title={mine ? 'You can’t vote for your own problem' : !open ? 'Voting for this month has closed' : voted ? 'Take your vote back' : 'Vote for this problem'} onClick={onClick}>
+      <span className="sp-vote__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength={1} d="M4.6 12.9c1.8 1.3 3.3 2.9 4.6 4.9C11.7 12.4 15.4 7.9 20.2 4.4" /></svg></span>
+      <span className="sp-vote__n">{votes}</span>
+      <small>{mine ? 'yours' : voted ? 'voted' : votes === 1 ? 'vote' : 'votes'}</small>
     </button>
   );
 }
@@ -136,12 +142,13 @@ export function VotesBar({ q, canShare, onShare }: { q: Quota; canShare: boolean
   const left = Math.max(0, q.voteAllowance - q.votesUsed);
   return (
     <div className="sp-votesbar sp-votesbar--inline">
+      <span className="sp-votesbar__label sp-mono">Your ballot</span>
       <span className="sp-votesbar__dots" aria-hidden="true">
         {Array.from({ length: q.voteAllowance }, (_, i) => <i key={i} className={`${i < q.votesUsed ? 'is-used' : ''}${i >= q.voteLimit ? ' is-bonus' : ''}`} />)}
       </span>
       <span className="sp-votesbar__text"><b>{left}</b> of {q.voteAllowance} votes left this month</span>
       {q.shareBonus > 0 && canShare && (q.shareEarned
-        ? <span className="sp-votesbar__earned">✓ Extra vote earned for sharing</span>
+        ? <span className="sp-votesbar__earned">Extra vote earned for sharing</span>
         : <button type="button" className="sp-votesbar__share" onClick={onShare}>Share with a friend · +{q.shareBonus} vote{q.shareBonus === 1 ? '' : 's'}</button>)}
     </div>
   );

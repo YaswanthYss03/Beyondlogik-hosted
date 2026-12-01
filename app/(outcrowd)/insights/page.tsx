@@ -12,6 +12,8 @@ import Cookies from '@/components/outcrowd/shared/Cookies';
 import InsightsList from '@/components/outcrowd/insights/InsightsList';
 import { featuredInsight, insightFacets, listInsights } from '@/lib/server/insights';
 import { LENGTHS, SORTS, type InsightFilters } from '@/lib/insights-shared';
+import { PageLd } from '@/components/JsonLd';
+import { abs, ORG_ID } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 export const metadata = pageMetadata({
@@ -40,6 +42,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   return (
     <>
       <HeadStyles styles={data.headStyles} />
+      <PageLd meta={metadata} path="/insights" type="CollectionPage" extra={{ about: { '@id': abs('/insights') + '#blog' }, mainEntity: { '@type': 'Blog', '@id': abs('/insights') + '#blog', name: 'Beyondlogik Insights', url: abs('/insights'), publisher: { '@id': ORG_ID }, inLanguage: 'en-IN' } }} />
       <div className="page-wrapper">
         <GlobalStyles />
         <SiteNav />

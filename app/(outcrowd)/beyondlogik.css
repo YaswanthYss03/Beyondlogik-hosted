@@ -257,3 +257,8 @@ body .case-list-item[id] { scroll-margin-top: 6rem; }
 /* contact form: how the details are used */
 body .bl-form-privacy { margin: 1rem 0 0; color: #737373; font-size: .9rem; line-height: 1.4; }
 body .bl-form-privacy a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+
+/* Home → Insights: the featured article's cover is a real photo, so the brand leaves frame it from behind instead of
+   lying on top of it (components/outcrowd/home/AwardsNews.tsx) */
+body .featured-img-wrap .feature-img { position: relative; z-index: 1; box-shadow: 0 18px 48px rgba(8, 8, 8, 0.18); }
+body .featured-img-wrap .vect-comp, body .featured-img-wrap .vect-comp2 { z-index: 0; pointer-events: none; }

@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react';
 import { Account, VoteButton, useSirpi } from './useSirpi';
 
-export default function ProblemActions({ id, text, votes: v0, voted: d0, mine: m0, open }: { id: string; text: string; votes: number; voted: boolean; mine: boolean; open: boolean }) {
+export default function ProblemActions({ id, text: full, votes: v0, voted: d0, mine: m0, open }: { id: string; text: string; votes: number; voted: boolean; mine: boolean; open: boolean }) {
+  // share messages quote a long problem in part (X allows 280 characters); the link opens the whole of it
+  const text = full.length > 200 ? full.slice(0, 197).trimEnd() + '…' : full;
   const s = useSirpi();
   const [state, setState] = useState({ votes: v0, voted: d0, mine: m0 });
   const [url, setUrl] = useState('');

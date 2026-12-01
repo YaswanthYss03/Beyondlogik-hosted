@@ -19,6 +19,9 @@ import BookACall from '@/components/outcrowd/home/BookACall';
 import Footer from '@/components/outcrowd/shared/Footer';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
 import Cookies from '@/components/outcrowd/shared/Cookies';
+import { PageLd } from '@/components/JsonLd';
+import { faqLd } from '@/lib/seo';
+import { FAQ } from '@/lib/faq';
 
 export const metadata = pageMetadata({ ...data.meta, path: '/' }, {description: "Beyondlogik is an IT and AI company in Coimbatore, India, building intelligent software for enterprises, campuses and growing teams, from the first idea to everyday use."});
 
@@ -29,6 +32,7 @@ export default function Page() {
   return (
     <>
       <HeadStyles styles={data.headStyles} />
+      <PageLd meta={metadata} path="/" more={[faqLd(FAQ, '/')]} />
       <Preloader />
       <div className="page-wrapper dark">
         <Light />

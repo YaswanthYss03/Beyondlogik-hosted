@@ -1,36 +1,47 @@
-/* /studio/terms: the contest's terms, on the contest's dark page (problems.css) */
-.bl-sirpi.sp-terms .sp-pp__main { max-width: 1120px; }
-.bl-sirpi .sp-terms__head { margin: 26px 0 40px; }
-.bl-sirpi .sp-terms__head h1 { font-size: clamp(42px, 5.6vw, 84px); line-height: .96; letter-spacing: -.05em; color: #fff; }
-.bl-sirpi .sp-terms__head h1 em { color: var(--accent); font-weight: 400; letter-spacing: -.02em; }
-.bl-sirpi .sp-terms__head .sp-pp__lede { max-width: 62ch; }
-.bl-sirpi .sp-terms__grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: start; }
+/* /studio/terms: the contest's terms in the register look (problems.css lays out the page; studio.css .sp-paper the look).
+   The section headings carry their own numbers ("1. The contest"); the contents list matches them. */
+.bl-sirpi.sp-terms .sp-pp__main { max-width: 1180px; }
+.bl-sirpi .sp-terms__head { margin: 14px 0 clamp(36px, 4vw, 56px); border-top: 3px solid var(--ink); }
+.bl-sirpi .sp-terms__head h1 { margin-top: clamp(32px, 4.4vw, 60px); font: 500 clamp(44px, 6vw, 96px)/0.92 var(--md); letter-spacing: -0.055em; }
+.bl-sirpi .sp-terms__head h1 em { color: var(--accent); letter-spacing: -0.02em; }
+.bl-sirpi .sp-terms__head .sp-pp__lede { margin-top: 22px; max-width: 62ch; color: var(--mute); font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; }
+
+.bl-sirpi .sp-terms__grid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+
+/* contents */
 .bl-sirpi .sp-terms__toc { position: sticky; top: 100px; }
-.bl-sirpi .sp-terms__toc > p { color: var(--muted); font-size: 11px; margin-bottom: 12px; }
-.bl-sirpi .sp-terms__toc ol { list-style: none; display: grid; gap: 2px; counter-reset: t; }
-.bl-sirpi .sp-terms__toc li { counter-increment: t; }
-.bl-sirpi .sp-terms__toc a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--mute); font-size: 14px; line-height: 1.35; }
-.bl-sirpi .sp-terms__toc a::before { content: counter(t) ". "; color: var(--muted); }
-.bl-sirpi .sp-terms__toc a:hover { background: rgba(255, 255, 255, .05); color: #fff; }
-.bl-sirpi .sp-terms__body { max-width: 720px; }
-.bl-sirpi .sp-terms__body section { padding: 28px 0; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
-.bl-sirpi .sp-terms__body section:first-child { border-top: 0; padding-top: 0; }
-.bl-sirpi .sp-terms__body h2 { color: #fff; font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -.02em; margin-bottom: 12px; }
-.bl-sirpi .sp-terms__body p, .bl-sirpi .sp-terms__body li { color: var(--mute); font-size: 16px; line-height: 1.65; }
+.bl-sirpi .sp-terms__toc > p { padding-bottom: 10px; border-bottom: 2px solid var(--ink); color: var(--ink); }
+.bl-sirpi .sp-terms__toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+.bl-sirpi .sp-terms__toc li { counter-increment: t; border-bottom: 1px solid var(--line); }
+.bl-sirpi .sp-terms__toc a { display: grid; grid-template-columns: 28px 1fr; align-items: baseline; min-height: 40px; padding: 9px 0; color: var(--mute); font-size: 14px; line-height: 1.35; transition: color 0.2s; }
+.bl-sirpi .sp-terms__toc a::before { content: counter(t) "."; font: 500 13px var(--md); color: var(--ink-red); font-variant-numeric: tabular-nums; }
+.bl-sirpi .sp-terms__toc a:hover { color: var(--ink); }
+
+/* the terms */
+.bl-sirpi .sp-terms__body { max-width: 740px; }
+.bl-sirpi .sp-terms__body section { padding: 30px 0; border-top: 1px solid var(--line); scroll-margin-top: 110px; }
+.bl-sirpi .sp-terms__body h2 { margin-bottom: 14px; color: var(--ink); font: 500 clamp(22px, 2.1vw, 30px)/1.15 var(--md); letter-spacing: -0.025em; }
+.bl-sirpi .sp-terms__body p, .bl-sirpi .sp-terms__body li { color: var(--mute); font-size: 16px; line-height: 1.7; }
 .bl-sirpi .sp-terms__body p + p { margin-top: 12px; }
-.bl-sirpi .sp-terms__body ul { list-style: none; display: grid; gap: 10px; margin-top: 10px; }
-.bl-sirpi .sp-terms__body ul li { position: relative; padding-left: 22px; }
-.bl-sirpi .sp-terms__body ul li::before { content: ''; position: absolute; left: 4px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-.bl-sirpi .sp-terms__body b { color: #fff; }
-.bl-sirpi .sp-terms__body a { color: #fff; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
-.bl-sirpi .sp-terms__summary { margin-bottom: 18px; padding: 24px 26px !important; border: 1px solid rgba(255, 196, 107, .35) !important; border-radius: 20px; background: linear-gradient(120deg, rgba(255, 196, 107, .1), transparent 70%); }
-.bl-sirpi .sp-terms__summary h2 { font-size: 20px; }
+.bl-sirpi .sp-terms__body ul { list-style: none; display: grid; gap: 10px; margin: 10px 0 0; padding: 0; }
+.bl-sirpi .sp-terms__body ul li { position: relative; padding-left: 24px; }
+.bl-sirpi .sp-terms__body ul li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px; border: 1.5px solid var(--ink); border-radius: 1px; }
+.bl-sirpi .sp-terms__body b { color: var(--ink); font-family: var(--md); font-weight: 500; }
+.bl-sirpi .sp-terms__body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+
+/* in short: the whole of it on one tile, before the details */
+.bl-sirpi .sp-terms__summary { margin-bottom: 18px; padding: clamp(22px, 2.6vw, 32px) !important; border-top: 0 !important; border-radius: 6px; background: var(--tile); }
+.bl-sirpi .sp-terms__summary h2 { padding-bottom: 10px; border-bottom: 2px solid var(--ink); font: 500 12px var(--cn); letter-spacing: 0.04em; text-transform: uppercase; }
 .bl-sirpi .sp-terms__summary li { color: var(--ink) !important; }
-.bl-sirpi .sp-terms__back { margin-top: 50px; }
-.bl-sirpi .sp-terms__back .sp-btn { margin-top: 0; }
+.bl-sirpi .sp-terms__summary ul li::before { border-color: var(--accent); background: var(--accent); }
+.bl-sirpi .sp-terms__summary + section { border-top: 0; }
+
+.bl-sirpi .sp-terms__back { margin-top: clamp(44px, 5vw, 64px); padding-top: 28px; border-top: 3px solid var(--ink); }
+.bl-sirpi .sp-terms__back .sp-btn { margin-top: 0; padding: 15px 26px; font-size: 16px; }
+
 @media (max-width: 900px) {
   .bl-sirpi .sp-terms__grid { grid-template-columns: 1fr; }
-  .bl-sirpi .sp-terms__toc { position: static; padding: 18px; border: 1px solid var(--line); border-radius: 16px; }
-  .bl-sirpi .sp-terms__toc ol { grid-template-columns: 1fr 1fr; }
+  .bl-sirpi .sp-terms__toc { position: static; }
+  .bl-sirpi .sp-terms__toc ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
 }
 @media (max-width: 480px) { .bl-sirpi .sp-terms__toc ol { grid-template-columns: 1fr; } }

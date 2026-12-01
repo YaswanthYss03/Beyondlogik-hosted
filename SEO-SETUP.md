@@ -15,6 +15,24 @@
 - **Microsoft Clarity**, only for visitors who choose "Allow" in the privacy note (they can change it at
   `/cookie-policy#choice`); never on the admin. The privacy and cookie policies describe it.
 
+## For AI agents (assistants, AI search, in-browser agents)
+All read-only, no personal data; built from the same data as the pages.
+- **`/llms.txt`**: a summary of Beyondlogik with links to the key pages (Insights included automatically).
+- **Markdown versions** of every main page: `/index.md`, `/products.md`, `/insights/<slug>.md` … or any page asked for
+  with `Accept: text/markdown`. Pages advertise it with a `Link` header and `<link rel="alternate">`. The Markdown
+  points search engines to the HTML page as the one to index. Built in `lib/server/agent.ts`: when a page's text
+  changes, update its Markdown there too (products, FAQ and services come from shared data and follow automatically).
+- **MCP server** at `/mcp` with six read-only tools (search and read Insights, products, contact details, Sirpi
+  problems, any page). Its server card: `/mcp/server-card` and `/.well-known/mcp/server-card.json`; listed in
+  `/.well-known/ai-catalog.json`. Tools are defined in `lib/agent-tools.ts`.
+- **WebMCP**: the same tools are offered to AI agents inside the visitor's browser (`components/WebMcp.tsx`), and the
+  contact form is a tool an agent can fill in; the visitor still presses Submit.
+- **`robots.txt` Content-Signal**: `search=yes, ai-input=yes, ai-train=no` (search engines and AI answers may use the
+  site; AI model training may not). Change the values in `app/robots.txt/route.ts` if that policy changes.
+- **Structured data per page**: FAQ on the home page, the products (SoftwareApplication) on /products, the services
+  on /services, AboutPage, ContactPage, the Insights blog. Google's Rich Results Test may say the products are not
+  eligible for a rich result (they have no public price or ratings): expected, and harmless.
+
 ## After the site is live on Render (in this order)
 
 ### 1. Google Search Console (most important)

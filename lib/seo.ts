@@ -5,6 +5,7 @@
  */
 import type { Metadata } from 'next';
 import { contact, social, sirpiContact } from '@/lib/content';
+import { hasMarkdown, mdPath } from './agent-paths';
 
 /** the public address. Production must set SITE_URL=https://www.beyondlogik.com (render.yaml); this is the default too */
 export const SITE_URL = (process.env.SITE_URL || 'https://www.beyondlogik.com').replace(/\/$/, '');
@@ -25,7 +26,8 @@ export function pageMeta({ title, description, path, image = DEFAULT_OG, type = 
   const images = [{ url: image, width: 1200, height: 630, alt: title }];
   return {
     title, description,
-    alternates: { canonical: path },
+    // the page's Markdown version for AI agents (lib/agent-paths.ts, served by app/md)
+    alternates: { canonical: path, ...(!noindex && hasMarkdown(path) ? { types: { 'text/markdown': mdPath(path) } } : {}) },
     openGraph: { title, description, url: path, siteName: SITE_NAME, locale: 'en_IN', type, images },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
@@ -33,8 +35,9 @@ export function pageMeta({ title, description, path, image = DEFAULT_OG, type = 
 }
 
 // ── structured data ──
-const ORG_ID = `${SITE_URL}/#organization`;
-const SITE_ID = `${SITE_URL}/#website`;
+export const ORG_ID = `${SITE_URL}/#organization`;
+export const SITE_ID = `${SITE_URL}/#website`;
+export const SIRPI_ID = `${SITE_URL}/studio#sirpi`;
 
 /** Beyondlogik: name (and how people may type it), logo, offices, contact and official profiles */
 export function organizationLd() {
@@ -63,6 +66,7 @@ export function organizationLd() {
     sameAs: [social.instagram, social.linkedin].filter(Boolean),
     subOrganization: {
       '@type': 'Organization',
+      '@id': SIRPI_ID,
       name: 'Sirpi',
       alternateName: 'Sirpi Studio',
       url: abs('/studio'),
@@ -111,6 +115,96 @@ export function articleLd(a: { title: string; description: string; path: string;
     ...(a.topic ? { articleSection: a.topic } : {}),
     ...(a.tags?.length ? { keywords: a.tags.join(', ') } : {}),
     inLanguage: 'en-IN',
+  };
+}
+
+// ── page types: what each page is, and what it is about ──
+type PageType = 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'FAQPage';
+/** the page itself, linked to the website and the organisation; `extra` adds mainEntity, about, breadcrumb … */
+export function webPageLd(p: { type?: PageType | PageType[]; name: string; description: string; path: string; extra?: Record<string, unknown> }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': p.type || 'WebPage',
+    '@id': abs(p.path) + '#webpage',
+    url: abs(p.path),
+    name: p.name,
+    description: p.description,
+    isPartOf: { '@id': SITE_ID },
+    about: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    inLanguage: 'en-IN',
+    ...p.extra,
+  };
+}
+
+/** questions and answers shown on the page (mark them up on one page only: the home page) */
+export function faqLd(faq: readonly { q: string; a: string }[], path: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': abs(path) + '#faq',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+}
+
+/** the products, as software applications made by Beyondlogik (no prices or ratings: sold on request) */
+export function productsLd(products: readonly { name: string; text: string; tags: readonly string[]; img: string }[]) {
+  const slug = (n: string) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': abs('/products') + '#products',
+    name: 'Beyondlogik products',
+    numberOfItems: products.length,
+    itemListElement: products.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'SoftwareApplication',
+        '@id': abs('/products#' + slug(p.name)),
+        name: p.name,
+        description: p.text,
+        url: abs('/products#' + slug(p.name)),
+        image: abs(p.img),
+        applicationCategory: 'BusinessApplication',
+        keywords: p.tags.join(', '),
+        creator: { '@id': ORG_ID },
+        publisher: { '@id': ORG_ID },
+      },
+    })),
+  };
+}
+
+/** the services, each with what it covers */
+export function servicesLd(services: readonly { name: string; path: string; serviceType: string; description: string; groups: readonly { name: string; items: readonly string[] }[] }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': abs('/services') + '#services',
+    name: 'Beyondlogik services',
+    numberOfItems: services.length,
+    itemListElement: services.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Service',
+        name: s.name,
+        serviceType: s.serviceType,
+        description: s.description,
+        url: abs(s.path),
+        provider: { '@id': ORG_ID },
+        areaServed: [{ '@type': 'Country', name: 'India' }, 'Worldwide'],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: s.name,
+          itemListElement: s.groups.map((g) => ({
+            '@type': 'OfferCatalog',
+            name: g.name,
+            itemListElement: g.items.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x } })),
+          })),
+        },
+      },
+    })),
   };
 }
 

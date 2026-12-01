@@ -10,6 +10,9 @@ import Footer from '@/components/outcrowd/shared/Footer';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
 import Cookies from '@/components/outcrowd/shared/Cookies';
 import ProductVideos from '@/components/outcrowd/products/ProductVideos';
+import { PageLd } from '@/components/JsonLd';
+import { abs, productsLd } from '@/lib/seo';
+import { PRODUCTS } from '@/components/outcrowd/products/Main';
 
 export const metadata = pageMetadata({ ...data.meta, path: '/products' }, {title: "Products — Beyondlogik EIS, Craveo, Calcubill and more"});
 
@@ -17,6 +20,7 @@ export default function Page() {
   return (
     <>
       <HeadStyles styles={data.headStyles} />
+      <PageLd meta={metadata} path="/products" type="CollectionPage" extra={{ mainEntity: { '@id': abs('/products') + '#products' } }} more={[productsLd(PRODUCTS)]} />
       <div section-color="black" className="page-wrapper dark">
         <SiteNav />
         <Main />
