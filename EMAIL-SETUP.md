@@ -34,7 +34,10 @@ On Render, SMTP works on paid plans only (the blueprint uses Starter).
 ## 3. The scheduler (every 5 minutes)
 Something must call `POST https://www.beyondlogik.com/api/cron/mail` with the header `Authorization: Bearer <CRON_SECRET>`.
 - **cron-job.org** (free): new job → that URL → every 5 minutes → Advanced: method POST, add the header.
-- **or Hostinger cron** (hPanel → Advanced → Cron Jobs), every 5 minutes:
+- **or Hostinger cron** (hPanel → Advanced → Cron Jobs): **Node.js**, script `scripts/cron.js`, every 5 minutes
+  (`*/5 * * * *`: set Minute to every 5, and Hour, Day, Month, Weekday to every). **View Output** shows one line per run,
+  `OK` or `FAILED` with the reason; `OK {"paused":"emails are switched off"}` is normal before step 5.
+- Without the script, a **Custom** job does the same, but shows the secret in the job list and no result:
   `curl -s -X POST -H "Authorization: Bearer YOUR_CRON_SECRET" https://www.beyondlogik.com/api/cron/mail > /dev/null`
 
 It also decides the month's winner at midnight, even if nobody is visiting.
