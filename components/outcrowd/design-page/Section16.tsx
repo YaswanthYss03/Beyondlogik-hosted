@@ -16,7 +16,7 @@ export default function Section16() {
         <div className="w-layout-grid grid-4">
           <div className="block_icons">
             <div className="div-block-365">
-              <img loading="lazy" src="/outcrowd/svg/66c6dbfb_1.svg" alt="" className="icon_user" />
+              <img loading="lazy" src="/outcrowd/svg/66c6dbfb_1.svg" alt="" className="icon_user" width="100" height="100" data-sized="" />
             </div>
             <h1 className="h6 h6_black">
               <strong className="bold-text-30">Business-centered approach</strong>
@@ -25,7 +25,7 @@ export default function Section16() {
           </div>
           <div className="block_icons">
             <div className="div-block-365">
-              <img loading="lazy" src="/outcrowd/svg/66c6dbff_2.2.svg" alt="" className="icon_user" />
+              <img loading="lazy" src="/outcrowd/svg/66c6dbff_2.2.svg" alt="" className="icon_user" width="100" height="100" data-sized="" />
             </div>
             <h1 className="h6 h6_black">
               <strong className="bold-text-34">Strong marketing tools</strong>
@@ -34,7 +34,7 @@ export default function Section16() {
           </div>
           <div className="block_icons">
             <div className="div-block-365">
-              <img loading="lazy" src="/outcrowd/svg/66c6db97_3.svg" alt="" className="icon_user" />
+              <img loading="lazy" src="/outcrowd/svg/66c6db97_3.svg" alt="" className="icon_user" width="100" height="100" data-sized="" />
             </div>
             <h1 className="h6 h6_black">
               <strong className="bold-text-34">Close communication</strong>
@@ -43,7 +43,7 @@ export default function Section16() {
           </div>
           <div className="block_icons">
             <div className="div-block-365">
-              <img loading="lazy" src="/outcrowd/svg/66c6db97_4.4.svg" alt="" className="icon_user" />
+              <img loading="lazy" src="/outcrowd/svg/66c6db97_4.4.svg" alt="" className="icon_user" width="100" height="100" data-sized="" />
             </div>
             <h1 className="h6 h6_black">
               <strong className="bold-text-34">Meeting the deadlines</strong>
@@ -55,7 +55,7 @@ export default function Section16() {
           </div>
           <div className="block_icons">
             <div className="div-block-365">
-              <img loading="lazy" src="/outcrowd/svg/66c6dbfb_5.5.svg" alt="" className="icon_user" />
+              <img loading="lazy" src="/outcrowd/svg/66c6dbfb_5.5.svg" alt="" className="icon_user" width="100" height="100" data-sized="" />
             </div>
             <h1 className="h6 h6_black">
               <strong className="bold-text-34">Future-proof results</strong>
@@ -64,7 +64,7 @@ export default function Section16() {
           </div>
           <div className="block_icons">
             <div className="div-block-365">
-              <img loading="lazy" src="/outcrowd/svg/66c6dbfb_6.svg" alt="" className="icon_user" />
+              <img loading="lazy" src="/outcrowd/svg/66c6dbfb_6.svg" alt="" className="icon_user" width="100" height="100" data-sized="" />
             </div>
             <h1 className="h6 h6_black">
               <strong className="bold-text-35">Exceeding Expectations</strong>

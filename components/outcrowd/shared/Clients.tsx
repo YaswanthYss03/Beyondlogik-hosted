@@ -15,21 +15,21 @@ export default function Clients() {
           <div className="big-brands-wrap">
             <div className="big-brands-top-grid">
               <div data-w-id="a30d1d8d-db64-936b-3bf3-5b9b38506c08" className="big-brand-card">
-                <img src="/brand/clients/bosch.svg" loading="lazy" alt="Bosch" className="brand-image bl-client bl-bosch" />
+                <img src="/brand/clients/bosch.svg" loading="lazy" alt="Bosch" className="brand-image bl-client bl-bosch" width="433" height="97" data-sized="" />
               </div>
               <div data-w-id="4b4410d1-924d-4869-f42f-066305f914b6" className="big-brand-card">
-                <img src="/brand/clients/indian-public-school.webp" loading="lazy" alt="Indian Public School" className="brand-image bl-client" />
+                <img src="/brand/clients/indian-public-school.webp" loading="lazy" alt="Indian Public School" className="brand-image bl-client" width="560" height="101" data-sized="" />
               </div>
             </div>
             <div className="big-brands-down-grid">
               <div data-w-id="42daf8dd-b4b1-c82c-e55f-603cc3d37df8" className="big-brand-card">
-                <img src="/brand/clients/shree-pawan-logistics.webp" loading="lazy" alt="Shree Pawan Enterprise & Logistics" className="brand-image bl-client" />
+                <img src="/brand/clients/shree-pawan-logistics.webp" loading="lazy" alt="Shree Pawan Enterprise & Logistics" className="brand-image bl-client" width="560" height="215" data-sized="" />
               </div>
               <div data-w-id="0611c4c4-fa52-5d8e-a72d-8a258677a48b" className="big-brand-card">
-                <img src="/brand/clients/shri-mahalaxmi-cotton.webp" loading="lazy" alt="Shri Mahalaxmi Cotton Pressing Factory" className="brand-image bl-client" />
+                <img src="/brand/clients/shri-mahalaxmi-cotton.webp" loading="lazy" alt="Shri Mahalaxmi Cotton Pressing Factory" className="brand-image bl-client" width="560" height="351" data-sized="" />
               </div>
               <div data-w-id="c3d05df1-f0c6-4119-6d3e-f09f26da287f" className="big-brand-card">
-                <img src="/brand/clients/ves-model-convent.webp" loading="lazy" alt="V.E.S. Model Convent" className="brand-image bl-client" />
+                <img src="/brand/clients/ves-model-convent.webp" loading="lazy" alt="V.E.S. Model Convent" className="brand-image bl-client" width="560" height="477" data-sized="" />
               </div>
             </div>
           </div>

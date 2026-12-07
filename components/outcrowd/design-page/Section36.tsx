@@ -14,16 +14,16 @@ export default function Section36() {
             </div>
             <div className="devices">
               <div className="div-block-273">
-                <img sizes="100vw" srcSet="/outcrowd/images/66c6dbd6_tablet.webp 500w, /outcrowd/images/66c6dbd6_tablet.webp 800w, /outcrowd/images/66c6dbd6_tablet.webp 1080w, /outcrowd/images/66c6dbd6_tablet.webp 1756w" alt="" src="/outcrowd/images/66c6dbd6_tablet.webp" loading="lazy" className="image-21 set" />
+                <img sizes="100vw" srcSet="/outcrowd/images/66c6dbd6_tablet.webp 500w, /outcrowd/images/66c6dbd6_tablet.webp 800w, /outcrowd/images/66c6dbd6_tablet.webp 1080w, /outcrowd/images/66c6dbd6_tablet.webp 1756w" alt="" src="/outcrowd/images/66c6dbd6_tablet.webp" loading="lazy" className="image-21 set" width="500" height="363" data-sized="" />
                 <div className="div-block-370">
-                  <img sizes="100vw" srcSet="/outcrowd/images/66c6dbff_one-pic.webp 500w, /outcrowd/images/66c6dbff_one-pic.webp 800w, /outcrowd/images/66c6dbff_one-pic.webp 1080w, /outcrowd/images/66c6dbff_one-pic.webp 1600w, /outcrowd/images/66c6dbff_one-pic.webp 2000w, /outcrowd/images/66c6dbff_one-pic.webp 2097w" alt="" src="/outcrowd/images/66c6dbff_one-pic.webp" loading="lazy" className="image-72" />
+                  <img sizes="100vw" srcSet="/outcrowd/images/66c6dbff_one-pic.webp 500w, /outcrowd/images/66c6dbff_one-pic.webp 800w, /outcrowd/images/66c6dbff_one-pic.webp 1080w, /outcrowd/images/66c6dbff_one-pic.webp 1600w, /outcrowd/images/66c6dbff_one-pic.webp 2000w, /outcrowd/images/66c6dbff_one-pic.webp 2097w" alt="" src="/outcrowd/images/66c6dbff_one-pic.webp" loading="lazy" className="image-72" width="2000" height="1297" data-sized="" />
                 </div>
               </div>
               <div className="div-block-274">
-                <img loading="lazy" src="/outcrowd/images/66c6dbd7_phone.webp" alt="" className="image-22" />
+                <img loading="lazy" src="/outcrowd/images/66c6dbd7_phone.webp" alt="" className="image-22" width="511" height="1061" data-sized="" />
               </div>
               <div className="div-block-275">
-                <img loading="lazy" src="/outcrowd/images/66c6dbbf_ckock.webp" alt="" className="image-23" />
+                <img loading="lazy" src="/outcrowd/images/66c6dbbf_ckock.webp" alt="" className="image-23" width="363" height="388" data-sized="" />
               </div>
             </div>
           </div>

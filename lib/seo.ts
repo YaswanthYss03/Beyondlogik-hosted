@@ -11,6 +11,16 @@ import { hasMarkdown, mdPath } from './agent-paths';
 export const SITE_URL = (process.env.SITE_URL || 'https://www.beyondlogik.com').replace(/\/$/, '');
 export const SITE_NAME = 'Beyondlogik';
 export const DEFAULT_OG = '/brand/og-beyondlogik.png';
+/** the tab and search-result icon: the B mark, square, in formats Google accepts (it ignores WebP) */
+export const ICONS: Metadata['icons'] = {
+  icon: [
+    { url: '/favicon.ico', sizes: '48x48' },
+    { url: '/brand/icon-96.png', type: 'image/png', sizes: '96x96' },
+    { url: '/brand/icon-192.png', type: 'image/png', sizes: '192x192' },
+  ],
+  apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
+};
+const LOGO = { '@type': 'ImageObject', url: '/brand/icon-192.png', width: 192, height: 192 };
 export const abs = (path: string) => (/^https?:\/\//.test(path) ? path : SITE_URL + (path.startsWith('/') ? path : '/' + path));
 
 /** search engine ownership checks (Google Search Console, Bing Webmaster Tools), set in the hosting environment */
@@ -48,7 +58,7 @@ export function organizationLd() {
     name: SITE_NAME,
     alternateName: ['BeyondLogik', 'Beyond Logik'],
     url: SITE_URL + '/',
-    logo: { '@type': 'ImageObject', url: abs('/img/logo-mark-168.webp'), width: 168, height: 168 },
+    logo: { ...LOGO, url: abs(LOGO.url) },
     image: abs(DEFAULT_OG),
     description: 'Beyondlogik is an IT and AI company in Coimbatore and Madurai, India, building intelligent software for enterprises, campuses and growing teams, including the Beyondlogik Enterprise Intelligence System (EIS).',
     foundingDate: '2024',
@@ -84,7 +94,7 @@ export function websiteLd() {
     '@id': SITE_ID,
     url: SITE_URL + '/',
     name: SITE_NAME,
-    alternateName: ['BeyondLogik', 'Beyond Logik'],
+    alternateName: ['BeyondLogik', 'Beyond Logik', 'beyondlogik.com'],
     publisher: { '@id': ORG_ID },
     inLanguage: 'en-IN',
     potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/insights?q={search_term_string}` }, 'query-input': 'required name=search_term_string' },
@@ -111,7 +121,7 @@ export function articleLd(a: { title: string; description: string; path: string;
     datePublished: a.datePublished,
     dateModified: a.dateModified || a.datePublished,
     author: a.author && a.author !== SITE_NAME && !/team/i.test(a.author) ? { '@type': 'Person', name: a.author } : { '@id': ORG_ID, '@type': 'Organization', name: SITE_NAME },
-    publisher: { '@id': ORG_ID, '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: abs('/img/logo-mark-168.webp') } },
+    publisher: { '@id': ORG_ID, '@type': 'Organization', name: SITE_NAME, logo: { ...LOGO, url: abs(LOGO.url) } },
     ...(a.topic ? { articleSection: a.topic } : {}),
     ...(a.tags?.length ? { keywords: a.tags.join(', ') } : {}),
     inLanguage: 'en-IN',

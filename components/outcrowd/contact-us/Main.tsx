@@ -54,11 +54,11 @@ export default function Main() {
                 </div>
               </div>
               <div className="contact-book-a-call">
-                <div className="book_a_call w-embed" dangerouslySetInnerHTML={{ __html: "<!-- Calendly link widget begin -->\n<a id=\"callButton\" class=\"book_a_call\" href=\"\" onclick=\"window.location.href='/contact-us';return false;\"></a>\n<!-- Calendly link widget end -->" }} />
+                <div className="book_a_call w-embed" dangerouslySetInnerHTML={{ __html: "<!-- Calendly link widget begin -->\n<a id=\"demoButton\" class=\"book_a_call\" href=\"#contactForm\" aria-label=\"Book a demo: fill in the form\" onclick=\"var n=document.getElementById('nameInput');if(n){event.stopPropagation();document.getElementById('budgetInput').value='Product demo';n.scrollIntoView({block:'center'});n.focus({preventScroll:true});return false;}\"></a>\n<!-- Calendly link widget end -->" }} />
                 <div className="hide w-embed w-script" />
                 <div className="btn-book-text-wrap">
                   <div className="btn-book-text">Book a demo</div>
-                  <img src="/outcrowd/svg/667a7576_arrow-white.svg" loading="lazy" alt="" className="arrow" />
+                  <img src="/outcrowd/svg/667a7576_arrow-white.svg" loading="lazy" alt="" className="arrow" width="25" height="24" data-sized="" />
                 </div>
               </div>
             </div>
@@ -73,7 +73,7 @@ export default function Main() {
                   <a href="https://www.google.com/maps/search/?api=1&query=Coimbatore%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener noreferrer" className="link-location">Coimbatore, Tamil Nadu</a>
                   <a href="https://www.google.com/maps/search/?api=1&query=Coimbatore%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener noreferrer" className="link-location _2">India</a>
                   <a href="tel:+919159441887" className="phone w-inline-block">
-                    <img src="/outcrowd/svg/669fadb0_Arrow-contact.svg" loading="lazy" alt="" className="icon" />
+                    <img src="/outcrowd/svg/669fadb0_Arrow-contact.svg" loading="lazy" alt="" className="icon" width="40" height="40" data-sized="" />
                     <div>+91 9159441887</div>
                   </a>
                 </div>
@@ -82,13 +82,13 @@ export default function Main() {
                   <a href="https://www.google.com/maps/search/?api=1&query=Madurai%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener noreferrer" className="link-location">Madurai, Tamil Nadu</a>
                   <a href="https://www.google.com/maps/search/?api=1&query=Madurai%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener noreferrer" className="link-location _2">India</a>
                   <a href="tel:+918608084220" className="phone w-inline-block">
-                    <img src="/outcrowd/svg/669fadb0_Arrow-contact.svg" loading="lazy" alt="" className="icon" />
+                    <img src="/outcrowd/svg/669fadb0_Arrow-contact.svg" loading="lazy" alt="" className="icon" width="40" height="40" data-sized="" />
                     <div>+91 8608084220</div>
                   </a>
                 </div>
               </div>
               <div id="w-node-_83593965-7f13-7909-af84-04408818f402-a89b3f6f" className="location-lright">
-                <img src="/outcrowd/images/669f9976_contact-img.webp" loading="lazy" sizes="(max-width: 1398px) 100vw, 1398px" srcSet="/outcrowd/images/_responsive/669f9976_contact-img-p-500.webp 500w, /outcrowd/images/_responsive/669f9976_contact-img-p-800.webp 800w, /outcrowd/images/_responsive/669f9976_contact-img-p-1080.webp 1080w, /outcrowd/images/669f9976_contact-img.webp 1398w" alt="" className="location-iimg" />
+                <img src="/outcrowd/images/669f9976_contact-img.webp" loading="lazy" sizes="(max-width: 1398px) 100vw, 1398px" srcSet="/outcrowd/images/_responsive/669f9976_contact-img-p-500.webp 500w, /outcrowd/images/_responsive/669f9976_contact-img-p-800.webp 800w, /outcrowd/images/_responsive/669f9976_contact-img-p-1080.webp 1080w, /outcrowd/images/669f9976_contact-img.webp 1398w" alt="" className="location-iimg" width="1398" height="1544" data-sized="" />
               </div>
             </div>
           </div>

@@ -54,10 +54,10 @@ export default function MobileAnimationScroll() {
           </div>
           <div className="right_mobile_design">
             <div className="div-block-191">
-              <img loading="lazy" src="/outcrowd/images/66c6db6c_Apple_iPhone_12_Pro_Silver.webp" alt="" className="image-62" />
+              <img loading="lazy" src="/outcrowd/images/66c6db6c_Apple_iPhone_12_Pro_Silver.webp" alt="" className="image-62" width="315" height="654" data-sized="" />
             </div>
             <div className="div-block-192">
-              <img loading="lazy" src="/outcrowd/images/66c6db73_Apple_iPhone_12_Pro_Silver_2.webp" alt="" />
+              <img loading="lazy" src="/outcrowd/images/66c6db73_Apple_iPhone_12_Pro_Silver_2.webp" alt="" width="315" height="654" data-sized="" />
             </div>
           </div>
         </div>
@@ -65,7 +65,7 @@ export default function MobileAnimationScroll() {
       <div className="mobile_section_image">
         <div className="first_mobile_content">
           <div className="div-block-253">
-            <img loading="lazy" src="/outcrowd/images/66c6db73_Apple_iPhone_12_Pro_Silver_2.webp" alt="" />
+            <img loading="lazy" src="/outcrowd/images/66c6db73_Apple_iPhone_12_Pro_Silver_2.webp" alt="" width="315" height="654" data-sized="" />
           </div>
           <div className="title_mob_design">
             <h1 className="heading-53">
@@ -78,7 +78,7 @@ export default function MobileAnimationScroll() {
         </div>
         <div className="first_mobile_content second_mob_design_responsive">
           <div className="div-block-253">
-            <img loading="lazy" src="/outcrowd/images/66c6db6c_Apple_iPhone_12_Pro_Silver.webp" alt="" />
+            <img loading="lazy" src="/outcrowd/images/66c6db6c_Apple_iPhone_12_Pro_Silver.webp" alt="" width="315" height="654" data-sized="" />
           </div>
           <div className="title_mob_design">
             <h1 className="heading-53">
@@ -91,7 +91,7 @@ export default function MobileAnimationScroll() {
         </div>
         <div className="first_mobile_content second_mob_design_responsive">
           <div className="div-block-253">
-            <img loading="lazy" src="/outcrowd/images/66c6db73_Apple_iPhone_12_Pro_Silver_2.webp" alt="" />
+            <img loading="lazy" src="/outcrowd/images/66c6db73_Apple_iPhone_12_Pro_Silver_2.webp" alt="" width="315" height="654" data-sized="" />
           </div>
           <div className="title_mob_design">
             <h1 className="heading-53">
@@ -104,7 +104,7 @@ export default function MobileAnimationScroll() {
         </div>
         <div className="first_mobile_content second_mob_design_responsive">
           <div className="div-block-253">
-            <img loading="lazy" src="/outcrowd/images/66c6db6c_Apple_iPhone_12_Pro_Silver.webp" alt="" />
+            <img loading="lazy" src="/outcrowd/images/66c6db6c_Apple_iPhone_12_Pro_Silver.webp" alt="" width="315" height="654" data-sized="" />
           </div>
           <div className="title_mob_design">
             <h1 className="heading-53">
@@ -117,7 +117,7 @@ export default function MobileAnimationScroll() {
         </div>
         <div className="first_mobile_content second_mob_design_responsive">
           <div className="div-block-253">
-            <img loading="lazy" src="/outcrowd/images/66c6db73_Apple_iPhone_12_Pro_Silver_2.webp" alt="" />
+            <img loading="lazy" src="/outcrowd/images/66c6db73_Apple_iPhone_12_Pro_Silver_2.webp" alt="" width="315" height="654" data-sized="" />
           </div>
           <div className="title_mob_design">
             <h1 className="heading-53">

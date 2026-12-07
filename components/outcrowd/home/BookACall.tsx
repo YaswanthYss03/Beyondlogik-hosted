@@ -6,11 +6,11 @@ export default function BookACall() {
   return (
     <>
     <div className="contact-book-a-call home">
-      <div className="book_a_call w-embed" dangerouslySetInnerHTML={{ __html: "<!-- Calendly link widget begin -->\n<a id=\"callButton\" class=\"book_a_call\" href=\"\" onclick=\"window.location.href='/contact-us';return false;\"></a>\n<!-- Calendly link widget end -->" }} />
+      <div className="book_a_call w-embed" dangerouslySetInnerHTML={{ __html: "<!-- Calendly link widget begin -->\n<a id=\"callButton\" class=\"book_a_call\" href=\"/contact-us\" aria-label=\"Book a demo\"></a>\n<!-- Calendly link widget end -->" }} />
       <div className="hide w-embed w-script" />
       <div className="btn-book-text-wrap">
         <div className="btn-book-text">Book a demo</div>
-        <img src="/outcrowd/svg/667a7576_arrow-white.svg" loading="lazy" alt="" className="arrow" />
+        <img src="/outcrowd/svg/667a7576_arrow-white.svg" loading="lazy" alt="" className="arrow" width="25" height="24" data-sized="" />
       </div>
     </div>
     </>

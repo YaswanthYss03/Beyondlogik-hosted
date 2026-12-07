@@ -19,9 +19,6 @@ export const data: OcPageData = {
     },
     "scripts": [
       {
-        "src": "/outcrowd/js/inline/preloader-session-2f18c302.js"
-      },
-      {
         "src": "/outcrowd/js/inline/nav-button-explode-c70420bc.js"
       },
       {

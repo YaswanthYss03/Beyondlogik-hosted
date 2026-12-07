@@ -7,6 +7,8 @@ const nextConfig = {
   devIndicators: false, // no "N" badge over the replica's bottom-left corner in dev (errors are still shown)
   images: { unoptimized: true },
   poweredByHeader: false,
+  // app/global-not-found.tsx: our own 404 for unknown addresses (the site has several root layouts)
+  experimental: { globalNotFound: true },
   // Old addresses → current pages (Cases became Products; the Blog became Insights; About became About us).
   async redirects() {
     return [
@@ -25,7 +27,17 @@ const nextConfig = {
     ];
   },
   async headers() {
+    // Files in public/ are sent with max-age=0 by default, so repeat visits fetched everything again. Fonts never change;
+    // the rest keeps its file name when replaced, so a month, not "forever". Not in development, where files are edited.
+    const keep = (source, seconds) => ({ source, headers: [{ key: 'Cache-Control', value: `public, max-age=${seconds}, stale-while-revalidate=86400` }] });
+    const MONTH = 2592000;
+    const caching = process.env.NODE_ENV !== 'production' ? [] : [
+      ...['/outcrowd', '/img', '/brand', '/video', '/svg', '/placeholder', '/sirpi/frames'].map((dir) => keep(`${dir}/:path*`, MONTH)),
+      keep('/outcrowd/fonts/:path*', 31536000),
+      keep('/fonts/:path*', 31536000),
+    ];
     return [
+      ...caching,
       { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },
       // the admin's live prize preview: framed by /admin only
       { source: '/sirpi/prize-preview', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },

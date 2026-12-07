@@ -26,8 +26,8 @@ export default function ViewMore({ total, page }: { total: number; page: number 
           <div className="link-arrow-txt second">View more</div>
         </div>
         <div className="link-arrow-wrap">
-          <img src="/outcrowd/svg/667a7576_arrow-btn.svg" loading="lazy" alt="" className="btn-img-1" />
-          <img src="/outcrowd/svg/667a7576_arrow-btn.svg" loading="lazy" style={{ transform: 'translate3d(-100%, 0, 0)' }} alt="" className="btn-img-2" />
+          <img src="/outcrowd/svg/667a7576_arrow-btn.svg" loading="lazy" alt="" className="btn-img-1" width="25" height="24" data-sized="" />
+          <img src="/outcrowd/svg/667a7576_arrow-btn.svg" loading="lazy" style={{ transform: 'translate3d(-100%, 0, 0)' }} alt="" className="btn-img-2" width="25" height="24" data-sized="" />
         </div>
       </a>
     </div>

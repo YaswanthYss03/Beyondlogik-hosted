@@ -23,13 +23,13 @@ export default function Cta() {
                   <div className="nav_link-cta violet">
                     <div className="btn-text">Book a demo</div>
                     <div className="explode violet" />
-                    <div className="book_a_call w-embed" dangerouslySetInnerHTML={{ __html: "<!-- Calendly link widget begin -->\n<a id=\"callButton\" class=\"book_a_call\" href=\"\" onclick=\"window.location.href='/contact-us';return false;\"></a>\n<!-- Calendly link widget end -->" }} />
+                    <div className="book_a_call w-embed" dangerouslySetInnerHTML={{ __html: "<!-- Calendly link widget begin -->\n<a id=\"callButton\" class=\"book_a_call\" href=\"/contact-us\" aria-label=\"Book a demo\"></a>\n<!-- Calendly link widget end -->" }} />
                     <div className="hide w-embed w-script" />
                   </div>
                 </div>
               </div>
               <div className="cta-right">
-                <img src="/outcrowd/svg/66bf047f_dashboard-cta.svg" loading="lazy" alt="" className="cta-img" />
+                <img src="/outcrowd/svg/66bf047f_dashboard-cta.svg" loading="lazy" alt="" className="cta-img" width="564" height="613" data-sized="" />
               </div>
             </div>
             <div className="stats-card-gradient _2" />

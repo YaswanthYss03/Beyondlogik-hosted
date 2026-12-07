@@ -32,7 +32,7 @@ export default function Services() {
             <div data-w-id="9327c432-eee2-0657-eb01-f570952c3b22" className="service-card set-1">
               <h4 className="service-card-title">Brand Strategy</h4>
               <div className="service-card-desc">We establish comprehensive product-market fit hypotheses, validate them, and visualise in the most creative ways.</div>
-              <div data-loading="eager" data-is-ix2-target="1" className="brand-lottie" data-w-id="7d4c0e09-aa44-2a65-a07c-82eca5c2f035" data-animation-type="lottie" data-src="/outcrowd/lottie/66c5f3ef_BrandStrategy_ver2_6.json" data-loop="0" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="6.233333333333333" data-duration="0" />
+              <div data-loading="lazy" data-is-ix2-target="1" className="brand-lottie" data-w-id="7d4c0e09-aa44-2a65-a07c-82eca5c2f035" data-animation-type="lottie" data-src="/outcrowd/lottie/66c5f3ef_BrandStrategy_ver2_6.json" data-loop="0" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="6.233333333333333" data-duration="0" />
             </div>
             <div className="stats-card-gradient services set-1" />
           </div>
@@ -45,34 +45,34 @@ export default function Services() {
               <div className="service-card-anim-block">
                 <div className="first-line-brand">
                   <div className="brand-item first">
-                    <img src="/outcrowd/svg/66b07d4f_brand-line-2-1.svg" loading="lazy" alt="" className="brand-item-img" />
-                    <img src="/outcrowd/svg/66b07e4f_brand-line-1-color.svg" loading="lazy" alt="" className="brand-item-img abs set-1" />
+                    <img src="/outcrowd/svg/66b07d4f_brand-line-2-1.svg" loading="lazy" alt="" className="brand-item-img" width="128" height="128" data-sized="" />
+                    <img src="/outcrowd/svg/66b07e4f_brand-line-1-color.svg" loading="lazy" alt="" className="brand-item-img abs set-1" width="128" height="128" data-sized="" />
                   </div>
                   <div className="brand-item">
-                    <img src="/outcrowd/images/66c366f7_Group_427320477.webp" loading="lazy" alt="" className="brand-item-img" />
+                    <img src="/outcrowd/images/66c366f7_Group_427320477.webp" loading="lazy" alt="" className="brand-item-img" width="256" height="256" data-sized="" />
                   </div>
                   <div className="brand-item">
-                    <img src="/outcrowd/svg/66b07d4f_brand-line-2-3.svg" loading="lazy" alt="" className="brand-item-img" />
-                    <img src="/outcrowd/images/66c366f7_Group_427320478.webp" loading="lazy" alt="" className="brand-item-img abs set-2" />
+                    <img src="/outcrowd/svg/66b07d4f_brand-line-2-3.svg" loading="lazy" alt="" className="brand-item-img" width="128" height="128" data-sized="" />
+                    <img src="/outcrowd/images/66c366f7_Group_427320478.webp" loading="lazy" alt="" className="brand-item-img abs set-2" width="256" height="256" data-sized="" />
                   </div>
                   <div className="brand-item">
-                    <img src="/outcrowd/images/66b07dc4_Group_427320476.webp" loading="lazy" alt="" className="brand-item-img" />
+                    <img src="/outcrowd/images/66b07dc4_Group_427320476.webp" loading="lazy" alt="" className="brand-item-img" width="256" height="256" data-sized="" />
                   </div>
                 </div>
                 <div className="first-line-brand">
                   <div className="brand-item">
-                    <img src="/outcrowd/svg/66b07d1c_brand-line-1-3.svg" loading="lazy" alt="" className="brand-item-img" />
+                    <img src="/outcrowd/svg/66b07d1c_brand-line-1-3.svg" loading="lazy" alt="" className="brand-item-img" width="128" height="128" data-sized="" />
                   </div>
                   <div className="brand-item">
-                    <img src="/outcrowd/svg/66b07d1c_brand-line-1-2.svg" loading="lazy" alt="" className="brand-item-img" />
-                    <img src="/outcrowd/svg/66b07e4f_brand-line-1-color3.svg" loading="lazy" alt="" className="brand-item-img abs set-2" />
+                    <img src="/outcrowd/svg/66b07d1c_brand-line-1-2.svg" loading="lazy" alt="" className="brand-item-img" width="128" height="128" data-sized="" />
+                    <img src="/outcrowd/svg/66b07e4f_brand-line-1-color3.svg" loading="lazy" alt="" className="brand-item-img abs set-2" width="128" height="128" data-sized="" />
                   </div>
                   <div className="brand-item">
-                    <img src="/outcrowd/svg/66b07d1c_brand-line-1-1.svg" loading="lazy" alt="" className="brand-item-img" />
+                    <img src="/outcrowd/svg/66b07d1c_brand-line-1-1.svg" loading="lazy" alt="" className="brand-item-img" width="128" height="128" data-sized="" />
                   </div>
                   <div className="brand-item">
-                    <img src="/outcrowd/svg/66b07d1c_brand-line-1-4.svg" loading="lazy" alt="" className="brand-item-img" />
-                    <img src="/outcrowd/svg/66b07e4f_brand-line-1-color4.svg" loading="lazy" alt="" className="brand-item-img abs set-1" />
+                    <img src="/outcrowd/svg/66b07d1c_brand-line-1-4.svg" loading="lazy" alt="" className="brand-item-img" width="128" height="128" data-sized="" />
+                    <img src="/outcrowd/svg/66b07e4f_brand-line-1-color4.svg" loading="lazy" alt="" className="brand-item-img abs set-1" width="128" height="128" data-sized="" />
                   </div>
                 </div>
               </div>
@@ -83,7 +83,7 @@ export default function Services() {
             <div data-w-id="84e57622-0b7e-ccf4-d7c3-afac8d8200e3" className="service-card set-2">
               <h4 className="service-card-title">Platforms</h4>
               <div className="service-card-desc big">We think about the big picture and focus primarily on your app's business success. We research deeply, validate thoroughly, and launch confidently.</div>
-              <div data-loading="eager" data-is-ix2-target="1" className="platform-lottie" data-w-id="84e57622-0b7e-ccf4-d7c3-afac8d8200ec" data-animation-type="lottie" data-src="/outcrowd/lottie/667a7576_Platform.json" data-loop="1" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="2.566666666666667" data-duration="0" />
+              <div data-loading="lazy" data-is-ix2-target="1" className="platform-lottie" data-w-id="84e57622-0b7e-ccf4-d7c3-afac8d8200ec" data-animation-type="lottie" data-src="/outcrowd/lottie/667a7576_Platform.json" data-loop="1" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="2.566666666666667" data-duration="0" />
             </div>
             <div className="stats-card-gradient services set-2" />
           </div>
@@ -91,7 +91,7 @@ export default function Services() {
             <div data-w-id="336f199c-c4b5-e579-bb2b-45693c0d9886" className="service-card set-5">
               <h4 className="service-card-title">Website</h4>
               <div className="service-card-desc _5">{"We don’t just design websites. We build reliable sales & marketing tools that drive predictably good metrics."}</div>
-              <div data-loading="eager" data-is-ix2-target="1" className="web-lottie" data-w-id="336f199c-c4b5-e579-bb2b-45693c0d988f" data-animation-type="lottie" data-src="/outcrowd/lottie/667a7576_Webst.json" data-loop="1" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="4.466666666666667" data-duration="0" />
+              <div data-loading="lazy" data-is-ix2-target="1" className="web-lottie" data-w-id="336f199c-c4b5-e579-bb2b-45693c0d988f" data-animation-type="lottie" data-src="/outcrowd/lottie/667a7576_Webst.json" data-loop="1" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="4.466666666666667" data-duration="0" />
             </div>
             <div className="stats-card-gradient services set-2" />
           </div>
@@ -100,7 +100,7 @@ export default function Services() {
               <h4 className="service-card-title">Mobile Apps</h4>
               <div className="service-card-desc _3">We're masters of UX gamification and user engagement. In a world where any app competes with Instagram we make usable products that attract and retain.</div>
               <div className="video-apptaxi">
-                <div className="app-serv w-embed" dangerouslySetInnerHTML={{ __html: "<div style=\"width: 100%; height: 70%;\" class=\"w-background-video2 w-background-video-atom2\">\n  <video id=\"video-2\" playsinline=\"\" loop=\"\" muted=\"\" autoplay=\"\" data-wf-ignore=\"true\" data-object-fit=\"contain\">\n    <source src=\"/outcrowd/video/taxi-app-main-v2_XdXjXRKv.mp4\" data-wf-ignore=\"true\">\n  </video>\n</div>\n<style>\n .w-background-video-atom2 {\n    position: relative;\n    width: 100%;\n    height: 100%;\n    overflow: hidden;\n    \n  }\n  .w-background-video-atom2 video {\n    width: 100%;\n    height: 100%;\n    object-fit: contain;\n\t\t\n  }\n</style>" }} />
+                <div className="app-serv w-embed" dangerouslySetInnerHTML={{ __html: "<div style=\"width: 100%; height: 70%;\" class=\"w-background-video2 w-background-video-atom2\">\n  <video id=\"video-2\" playsinline=\"\" loop=\"\" muted=\"\" data-wf-ignore=\"true\" data-object-fit=\"contain\" preload=\"none\" poster=\"/video/web/taxi-app-poster.webp\" data-lazy=\"/video/web/taxi-app.mp4\"></video>\n</div>\n<style>\n .w-background-video-atom2 {\n    position: relative;\n    width: 100%;\n    height: 100%;\n    overflow: hidden;\n    \n  }\n  .w-background-video-atom2 video {\n    width: 100%;\n    height: 100%;\n    object-fit: contain;\n\t\t\n  }\n</style>" }} />
               </div>
             </div>
             <div className="stats-card-gradient services set-3" />
@@ -110,7 +110,7 @@ export default function Services() {
             <div data-w-id="eff56ce8-5a94-9411-61c5-ecb0aaa91946" className="service-card set-6">
               <h4 className="service-card-title">Development</h4>
               <div className="service-card-desc _3">{"We can take care of your product’s implementation, assuring the most efficient usage of time & resources in every decision & each line of code while maintaining seamless operation."}</div>
-              <div data-loading="eager" className="brand-lottie _2" data-w-id="89a7e349-ed03-f8c8-a8dc-62289a79d0f1" data-animation-type="lottie" data-src="/outcrowd/lottie/66ab8b10_Developmnt22.json" data-loop="0" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-duration="0" />
+              <div data-loading="lazy" className="brand-lottie _2" data-w-id="89a7e349-ed03-f8c8-a8dc-62289a79d0f1" data-animation-type="lottie" data-src="/outcrowd/lottie/66ab8b10_Developmnt22.json" data-loop="0" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-duration="0" />
             </div>
           </div>
         </div>

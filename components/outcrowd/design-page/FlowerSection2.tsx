@@ -9,22 +9,22 @@ export default function FlowerSection2() {
       <div className="div-block-186 block_flower_1440">
         <div data-w-id="f56e37f0-0970-93cd-42fe-8235f49918c8" className="div-block-187 flower_animation_1440">
           <div data-w-id="f56e37f0-0970-93cd-42fe-8235f49918c9" className="oval_1">
-            <img loading="lazy" src="/outcrowd/svg/66c6dbed_oval_6.svg" alt="" />
+            <img loading="lazy" src="/outcrowd/svg/66c6dbed_oval_6.svg" alt="" width="97" height="97" data-sized="" />
           </div>
           <div data-w-id="f56e37f0-0970-93cd-42fe-8235f49918cb" className="oval2">
-            <img loading="lazy" src="/outcrowd/svg/66c6dbbf_oval_3.svg" alt="" />
+            <img loading="lazy" src="/outcrowd/svg/66c6dbbf_oval_3.svg" alt="" width="97" height="97" data-sized="" />
           </div>
           <div data-w-id="f56e37f0-0970-93cd-42fe-8235f49918cd" className="oval3">
-            <img loading="lazy" src="/outcrowd/svg/66c6dbbf_oval_1.svg" alt="" className="image-63" />
+            <img loading="lazy" src="/outcrowd/svg/66c6dbbf_oval_1.svg" alt="" className="image-63" width="97" height="97" data-sized="" />
           </div>
           <div data-w-id="f56e37f0-0970-93cd-42fe-8235f49918cf" className="oval4">
-            <img loading="lazy" src="/outcrowd/svg/66c6db82_oval_2.svg" alt="" />
+            <img loading="lazy" src="/outcrowd/svg/66c6db82_oval_2.svg" alt="" width="97" height="97" data-sized="" />
           </div>
           <div data-w-id="f56e37f0-0970-93cd-42fe-8235f49918d1" className="oval5">
-            <img loading="lazy" src="/outcrowd/svg/66c6dbed_oval_5.svg" alt="" />
+            <img loading="lazy" src="/outcrowd/svg/66c6dbed_oval_5.svg" alt="" width="97" height="97" data-sized="" />
           </div>
           <div data-w-id="f56e37f0-0970-93cd-42fe-8235f49918d3" className="oval6">
-            <img loading="lazy" src="/outcrowd/svg/66c6dbed_oval_4.svg" alt="" />
+            <img loading="lazy" src="/outcrowd/svg/66c6dbed_oval_4.svg" alt="" width="97" height="97" data-sized="" />
           </div>
         </div>
         <div id="process_design" data-w-id="f56e37f0-0970-93cd-42fe-8235f49918d5" className="div-block-188 content_flower_1440">

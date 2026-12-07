@@ -208,8 +208,8 @@
 .bl-sirpi .sp-pen-cursor svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(6px 10px 10px rgba(0, 0, 0, 0.25)); }
 .bl-sirpi.sp-pen-on .sp-pen-cursor { opacity: 1; }
 .bl-sirpi .sp-penbar { position: fixed; left: 50%; bottom: 24px; z-index: 58; display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 10px 30px rgba(8, 8, 8, 0.14);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); translate: -50% 180%; transition: translate 0.6s var(--ease); }
-.bl-sirpi.sp-pen-on .sp-penbar { translate: -50% 0; }
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); translate: -50% 180%; visibility: hidden; transition: translate 0.6s var(--ease), visibility 0s 0.6s; } /* hidden: its buttons can't be tabbed to while the pen is down */
+.bl-sirpi.sp-pen-on .sp-penbar { translate: -50% 0; visibility: visible; transition: translate 0.6s var(--ease); }
 .bl-sirpi .sp-penbar button { font: 500 14px var(--bk); padding: 12px 20px; border-radius: 999px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
 .bl-sirpi .sp-penbar button:hover { background: rgba(8, 8, 8, 0.06); }
 .bl-sirpi .sp-penbar .sp-is-primary { background: var(--accent); color: #fff; }

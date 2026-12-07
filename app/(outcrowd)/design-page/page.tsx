@@ -13,7 +13,6 @@ import FlowerSection from '@/components/outcrowd/design-page/FlowerSection';
 import FlowerSection2 from '@/components/outcrowd/design-page/FlowerSection2';
 import MobileAnimationScroll from '@/components/outcrowd/design-page/MobileAnimationScroll';
 import WorksAndCases from '@/components/outcrowd/design-page/WorksAndCases';
-import CasesDesign from '@/components/outcrowd/design-page/CasesDesign';
 import Section16 from '@/components/outcrowd/design-page/Section16';
 import MobileScrollFx from '@/components/outcrowd/design-page/MobileScrollFx';
 import Faq from '@/components/outcrowd/shared/Faq';
@@ -41,7 +40,6 @@ export default function Page() {
         <FlowerSection2 />
         <MobileAnimationScroll />
         <WorksAndCases />
-        <CasesDesign />
         <Section16 />
         <Faq />
         <Cta />

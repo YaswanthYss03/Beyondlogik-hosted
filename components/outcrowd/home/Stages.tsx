@@ -72,13 +72,13 @@ export default function Stages() {
                 <div className="rotate-ellipse-2">
                   <div className="rotate-card-2 card-1" />
                   <div className="rotate-card-2 card-2">
-                    <img src="/img/home_ser1.jpg" loading="lazy" alt="" className="case-rotate-img set-1" />
+                    <img src="/img/home_ser1.webp" srcSet="/img/home_ser1-720.webp 720w, /img/home_ser1.webp 1440w" sizes="1200px" width="1440" height="833" data-sized="" loading="lazy" alt="" className="case-rotate-img set-1" />
                   </div>
                   <div className="rotate-card-2 card-3">
-                    <img src="/img/home_ser2.jpg" loading="lazy" alt="" className="case-rotate-img set-2" />
+                    <img src="/img/home_ser2.webp" srcSet="/img/home_ser2-720.webp 720w, /img/home_ser2.webp 1440w" sizes="1200px" width="1440" height="833" data-sized="" loading="lazy" alt="" className="case-rotate-img set-2" />
                   </div>
                   <div className="rotate-card-2 card-4">
-                    <img src="/img/home_ser3.jpg" loading="lazy" alt="" className="case-rotate-img set-3" />
+                    <img src="/img/home_ser3.webp" srcSet="/img/home_ser3-720.webp 720w, /img/home_ser3.webp 1440w" sizes="1200px" width="1440" height="833" data-sized="" loading="lazy" alt="" className="case-rotate-img set-3" />
                   </div>
                   <div className="rotate-card-2 card-5" />
                 </div>
@@ -87,7 +87,7 @@ export default function Stages() {
             <div className="case-mob-wrap">
               <div className="case-mob-home">
                 <div className="case-mob-home-img-block">
-                  <img src="/img/home_ser1.jpg" loading="lazy" alt="" className="mob-case-home-img" />
+                  <img src="/img/home_ser1.webp" srcSet="/img/home_ser1-720.webp 720w, /img/home_ser1.webp 1440w" sizes="(max-width: 767px) calc(100vw - 40px), 720px" width="1440" height="833" data-sized="" loading="lazy" alt="" className="mob-case-home-img" />
                 </div>
                 <div className="card-case-bot-item">
                   <div className="card-case-bot-item-heading">Spark</div>
@@ -106,7 +106,7 @@ export default function Stages() {
               </div>
               <div className="case-mob-home">
                 <div className="case-mob-home-img-block">
-                  <img src="/img/home_ser2.jpg" loading="lazy" alt="" className="mob-case-home-img" />
+                  <img src="/img/home_ser2.webp" srcSet="/img/home_ser2-720.webp 720w, /img/home_ser2.webp 1440w" sizes="(max-width: 767px) calc(100vw - 40px), 720px" width="1440" height="833" data-sized="" loading="lazy" alt="" className="mob-case-home-img" />
                 </div>
                 <div className="card-case-bot-item">
                   <div className="card-case-bot-item-heading">Shape</div>
@@ -125,7 +125,7 @@ export default function Stages() {
               </div>
               <div className="case-mob-home">
                 <div className="case-mob-home-img-block">
-                  <img src="/img/home_ser3.jpg" loading="lazy" alt="" className="mob-case-home-img" />
+                  <img src="/img/home_ser3.webp" srcSet="/img/home_ser3-720.webp 720w, /img/home_ser3.webp 1440w" sizes="(max-width: 767px) calc(100vw - 40px), 720px" width="1440" height="833" data-sized="" loading="lazy" alt="" className="mob-case-home-img" />
                 </div>
                 <div className="card-case-bot-item">
                   <div className="card-case-bot-item-heading">Scale</div>

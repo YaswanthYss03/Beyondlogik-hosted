@@ -1,0 +1,96 @@
+/* 404 page (components/NotFound.tsx and not-found/). Everything is under .bl-404 and sized in px, so it looks the same
+   on its own and inside either site layout, whatever their global styles are. */
+@font-face { font-family: 'BL404'; src: url('/outcrowd/fonts/66c47f01_ITCAvantGardeStd-Bk.woff') format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'BL404'; src: url('/outcrowd/fonts/667a7576_ITCAvantGardeStd-Md.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+
+html body:has(.bl-404) { margin: 0; padding: 0; background: #fff; }
+.bl-404 { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; padding: 16px 20px 32px; overflow-x: clip; background: #fff; color: #080808; font-family: 'BL404', Arial, sans-serif; line-height: 1.4; text-align: center; -webkit-font-smoothing: antialiased; }
+.bl-404 *, .bl-404 *::before, .bl-404 *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.bl-404 a { color: inherit; text-decoration: none; }
+.bl-404 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.bl-404 :is(a, button):focus-visible { outline: 2px solid #080808; outline-offset: 3px; }
+
+.bl-404 .bl-404__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1080px; margin: 0 auto; padding: 5px 5px 5px 22px; border-radius: 12px; background: #fafafa; }
+.bl-404 .bl-404__brand { display: inline-flex; padding: 8px 0; border-radius: 4px; }
+.bl-404 .bl-404__brand img { display: block; width: auto; height: 24px; }
+
+.bl-404 .bl-404__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 8px; font-size: 15px; font-weight: 500; line-height: 1.2; transition: background-color .2s, color .2s; }
+.bl-404 a.bl-404__btn--accent { background: #fe4a23; color: #fff; }
+.bl-404 a.bl-404__btn--ink { min-height: 50px; padding: 0 30px; background: #080808; color: #fff; }
+.bl-404 button.bl-404__btn--quiet { background: #fff; box-shadow: inset 0 0 0 1px #dcdcdc; }
+
+.bl-404 .bl-404__main { max-width: 1080px; margin: 0 auto; }
+.bl-404 .bl-404__stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); align-items: center; gap: 56px; padding: clamp(28px, 5vh, 64px) 0; }
+
+/* the big 404 */
+.bl-404 .bl-404__code { display: block; width: min(100%, 400px); height: auto; margin: 0 auto; overflow: visible; fill: none; stroke: #fe4a23; stroke-width: 19; cursor: pointer; user-select: none; }
+.bl-404 .bl-404__digit { pointer-events: bounding-box; animation: bl-404-float 4.5s ease-in-out infinite; }
+.bl-404 .bl-404__digit:nth-child(2) { animation-delay: -1.5s; }
+.bl-404 .bl-404__digit:nth-child(3) { animation-delay: -3s; }
+.bl-404 .bl-404__digit.is-hopping { animation: bl-404-hop .6s cubic-bezier(.3, 1.5, .5, 1); }
+.bl-404.is-solved .bl-404__digit { animation: bl-404-hop .7s cubic-bezier(.3, 1.5, .5, 1) 3; }
+.bl-404.is-solved .bl-404__digit:nth-child(2) { animation-delay: .12s; }
+.bl-404.is-solved .bl-404__digit:nth-child(3) { animation-delay: .24s; }
+.bl-404 .bl-404__pupil { transition: transform .16s ease-out; }
+.bl-404 .bl-404__pupil circle { fill: #080808; stroke: none; }
+.bl-404 .bl-404__pupil .bl-404__glint { fill: #fff; }
+.bl-404 .bl-404__blink { transform-origin: 200px 80px; animation: bl-404-blink 5s infinite; }
+@keyframes bl-404-float { 50% { transform: translateY(-7px); } }
+@keyframes bl-404-hop { 35% { transform: translateY(-26px); } }
+@keyframes bl-404-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+
+.bl-404 .bl-404__title { margin-top: 28px; color: #080808; font-family: inherit; font-size: clamp(30px, 3.6vw, 44px); font-weight: 400; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+.bl-404 .bl-404__text { max-width: 420px; margin: 14px auto 26px; color: #616261; font-size: 18px; line-height: 1.45; text-wrap: balance; }
+
+/* the puzzle */
+.bl-404 .bl-game { width: 100%; max-width: 500px; margin: 0 auto; padding: 20px 14px; border-radius: 20px; background: #f7f7f7; }
+.bl-404 .bl-game--loading { min-height: 420px; }
+.bl-404 .bl-game__head h2 { color: #080808; font-family: inherit; font-size: 20px; font-weight: 500; line-height: 1.25; }
+.bl-404 .bl-game__head p { margin-top: 4px; color: #616261; font-size: 14px; font-variant-numeric: tabular-nums; }
+.bl-404 .bl-game__board { display: grid; gap: 5px; margin-top: 16px; }
+.bl-404 button.bl-game__tile { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #e6e6e6; transition: background-color .25s, box-shadow .2s; }
+.bl-404 button.bl-game__tile.is-lit { background: #fff0ec; box-shadow: inset 0 0 0 1px #ffc9bb; }
+.bl-404 .bl-game__tile svg { display: block; width: 100%; height: 100%; fill: none; stroke: #bdbdbd; stroke-width: 7; transition: transform .24s cubic-bezier(.3, 1.4, .5, 1), stroke .25s; }
+.bl-404 .bl-game__tile.is-lit svg { stroke: #fe4a23; }
+.bl-404 .bl-game.is-solved button.bl-game__tile { cursor: default; }
+
+.bl-404 .bl-game__node { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #616261; font-size: 11px; line-height: 1; }
+.bl-404 .bl-game__dot { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #dcdcdc; transition: background-color .25s; }
+.bl-404 .bl-game__dot.is-lit { background: #fe4a23; }
+.bl-404 .bl-game__dot svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 1.6; }
+.bl-404 .bl-game__burst { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.bl-404 .bl-game__burst i { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 2px; background: #fe4a23; animation: bl-404-burst .9s ease-out forwards; }
+.bl-404 .bl-game__burst i:nth-child(3n) { background: #8a5cff; }
+.bl-404 .bl-game__burst i:nth-child(3n + 1) { background: #0432ff; }
+@keyframes bl-404-burst { from { transform: rotate(var(--turn)) translateX(0); opacity: 1; } to { transform: rotate(var(--turn)) translateX(var(--far)) rotate(140deg); opacity: 0; } }
+
+.bl-404 .bl-game__status { min-height: 21px; margin-top: 14px; color: #3e3e3e; font-size: 15px; }
+.bl-404 .bl-game.is-solved .bl-game__status { color: #080808; font-weight: 500; }
+.bl-404 .bl-game__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+
+/* where else to go */
+.bl-404 .bl-404__places { border-top: 1px solid #e6e6e6; text-align: left; }
+.bl-404 .bl-404__places ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding-top: 12px; list-style: none; }
+.bl-404 .bl-404__places a { display: block; height: 100%; padding: 12px; border-radius: 10px; transition: background-color .2s; }
+.bl-404 .bl-404__name { display: block; font-size: 18px; font-weight: 500; line-height: 1.2; transition: color .2s; }
+.bl-404 .bl-404__about { display: block; margin-top: 4px; color: #616261; font-size: 14px; line-height: 1.35; }
+
+/* hover looks only where there is a real pointer: on touch screens they would stick after a tap */
+@media (hover: hover) {
+  .bl-404 a.bl-404__btn--accent:hover { background: #080808; }
+  .bl-404 a.bl-404__btn--ink:hover { background: #fe4a23; }
+  .bl-404 button.bl-404__btn--quiet:hover { box-shadow: inset 0 0 0 1px #080808; }
+  .bl-404 button.bl-game__tile:hover { box-shadow: inset 0 0 0 2px #080808; }
+  .bl-404 .bl-game.is-solved button.bl-game__tile:hover { box-shadow: inset 0 0 0 1px #ffc9bb; }
+  .bl-404 .bl-404__places a:hover { background: #f7f7f7; }
+  .bl-404 .bl-404__places a:hover .bl-404__name { color: #fe4a23; }
+}
+@media (max-width: 920px) {
+  .bl-404 .bl-404__stage { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .bl-404 .bl-404__code { width: min(78%, 340px); }
+  .bl-404 .bl-404__places ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-404 *, .bl-404.is-solved .bl-404__digit { animation: none !important; transition: none !important; }
+  .bl-404 .bl-game__burst { display: none; }
+}

@@ -262,3 +262,18 @@ body .bl-form-privacy a { color: inherit; text-decoration: underline; text-under
    lying on top of it (components/outcrowd/home/AwardsNews.tsx) */
 body .featured-img-wrap .feature-img { position: relative; z-index: 1; box-shadow: 0 18px 48px rgba(8, 8, 8, 0.18); }
 body .featured-img-wrap .vect-comp, body .featured-img-wrap .vect-comp2 { z-index: 0; pointer-events: none; }
+
+/* ── speed ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* the home page's opening animation (components/outcrowd/home/Preloader.tsx) */
+.bl-intro { position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center; background: #fff; animation: bl-intro-lift .45s cubic-bezier(.7, 0, .25, 1) .75s forwards; }
+.bl-intro img { width: 6.9rem; height: auto; animation: bl-intro-wobble .8s cubic-bezier(.6, 0, .4, 1) both; }
+@keyframes bl-intro-wobble { 17% { transform: rotate(-6deg) scale(.9); } 40% { transform: rotate(4deg) scale(1.08); } 60% { transform: rotate(-1deg) scale(.97); } 77% { transform: scale(1.02); } }
+@keyframes bl-intro-lift { to { transform: translateY(-100%); visibility: hidden; } }
+html.bl-seen .bl-intro { display: none; }
+@media (prefers-reduced-motion: reduce) { .bl-intro { display: none; } }
+/* images that carry data-sized got width and height so their space is kept while they load; the attributes only give
+   the shape here, and the design's own CSS still decides the size (zero specificity: any class rule wins) */
+:where(img[data-sized]) { width: auto; height: auto; }
+/* our own video poster behind the showreel (the design's default was a frame of outcrowd's reel), and a WebP panel */
+body .show-real-video { background-image: url(/video/showreel-beyondlogik-reel-poster.webp); }
+body .featured-img-wrap { background-image: url(/outcrowd/images/66d85d92_image.webp); }

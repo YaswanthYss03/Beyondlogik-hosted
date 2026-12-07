@@ -111,13 +111,13 @@ export default function Footer() {
             <div className="social-link-list is-footer">
               <a href="https://www.instagram.com/beyond.logik/" target="_blank" rel="noopener noreferrer" aria-label="Beyondlogik on Instagram" className="social-footer-wrap w-inline-block">
                 <div className="social-footer">
-                  <img src="/outcrowd/svg/66a6043f_ph_instagram-logo-fill.svg" loading="lazy" alt="Instagram" className="icon-footer set-2" />
+                  <img src="/outcrowd/svg/66a6043f_ph_instagram-logo-fill.svg" loading="lazy" alt="Instagram" className="icon-footer set-2" width="24" height="24" data-sized="" />
                   <div className="explode _400" />
                 </div>
               </a>
               <a href="https://www.linkedin.com/company/beyondlogik/" target="_blank" rel="noopener noreferrer" aria-label="Beyondlogik on LinkedIn" className="social-footer-wrap w-inline-block">
                 <div className="social-footer">
-                  <img src="/outcrowd/svg/66a6043f_Vector-1.svg" loading="lazy" alt="LinkedIn" className="icon-footer set-3" />
+                  <img src="/outcrowd/svg/66a6043f_Vector-1.svg" loading="lazy" alt="LinkedIn" className="icon-footer set-3" width="22" height="22" data-sized="" />
                   <div className="explode _400" />
                 </div>
               </a>

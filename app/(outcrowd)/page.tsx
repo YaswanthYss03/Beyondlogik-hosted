@@ -23,8 +23,9 @@ import SirpiPromo from '@/components/sirpi/SirpiPromo';
 import { PageLd } from '@/components/JsonLd';
 import { faqLd } from '@/lib/seo';
 import { FAQ } from '@/lib/faq';
+import LazyVideos from '@/components/outcrowd/LazyVideos';
 
-export const metadata = pageMetadata({ ...data.meta, path: '/' }, {description: "Beyondlogik is an IT and AI company in Coimbatore, India, building intelligent software for enterprises, campuses and growing teams, from the first idea to everyday use."});
+export const metadata = pageMetadata({ ...data.meta, path: '/' }, {description: "Beyondlogik is an IT and AI company in Coimbatore, India, building intelligent software for enterprises, campuses and growing teams."});
 
 // the "Insights" section reads the newest insights from the database: refreshed at most once a minute
 export const revalidate = 60;
@@ -55,6 +56,7 @@ export default function Page() {
         <Cookies />
         <SirpiPromo />
       </div>
+      <LazyVideos />
       <OutcrowdRuntime {...data.runtime} />
     </>
   );

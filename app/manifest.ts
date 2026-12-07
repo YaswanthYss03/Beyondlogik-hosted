@@ -10,6 +10,9 @@ export default function manifest(): MetadataRoute.Manifest {
     display: 'browser',
     background_color: '#080808',
     theme_color: '#080808',
-    icons: [{ src: '/img/logo-mark-168.webp', sizes: '168x168', type: 'image/webp' }],
+    icons: [
+      { src: '/brand/icon-96.png', sizes: '96x96', type: 'image/png' },
+      { src: '/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
   };
 }

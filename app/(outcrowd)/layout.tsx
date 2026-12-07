@@ -3,7 +3,7 @@ import { wModJs } from '@/components/outcrowd/wmod';
 import { SiteJsonLd } from '@/components/JsonLd';
 import Analytics from '@/components/Analytics';
 import WebMcp from '@/components/WebMcp';
-import { SITE_URL, SITE_NAME, verification } from '@/lib/seo';
+import { SITE_URL, SITE_NAME, ICONS, verification } from '@/lib/seo';
 import './beyondlogik.css';
 import './insights.css';
 
@@ -18,20 +18,23 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   verification,
   formatDetection: { telephone: false },
-  icons: {
-    icon: { url: '/img/logo-mark-168.webp', type: 'image/webp' },
-    apple: '/img/logo-mark-168.webp',
-  },
+  icons: ICONS,
 };
+
+// the home page's opening animation plays once per tab (components/outcrowd/home/Preloader.tsx)
+const introJs = "try{if(location.pathname==='/'){if(sessionStorage.getItem('preloaderClicked')==='true')document.documentElement.classList.add('bl-seen');else sessionStorage.setItem('preloaderClicked','true')}}catch(e){}";
 
 export default function OutcrowdLayout({ children }: { children: React.ReactNode }) {
   return (
     <html data-wf-domain="www.beyondlogik.com" data-wf-site="667a7576e7e7ef3ba89b3f2a" lang="en" suppressHydrationWarning>
       <head>
+        {/* the headline font, fetched with the stylesheet: when it arrived late, headings re-wrapped and pushed the page down */}
+        <link rel="preload" href="/outcrowd/fonts/667a7576_ITCAvantGardeStd-Md.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <link href="/outcrowd/css/webflow.css" rel="stylesheet" type="text/css" />
         {/* Lora (blog article text): the original loads it from Google Fonts via WebFont.load; self-hosted here */}
         <link href="/outcrowd/css/lora.css" rel="stylesheet" type="text/css" />
         <script dangerouslySetInnerHTML={{ __html: wModJs }} />
+        <script dangerouslySetInnerHTML={{ __html: introJs }} />
       </head>
       {/* browser extensions (Grammarly and others) add attributes to <body> before React starts: not a mismatch to report.
           Only these tags' own attributes are ignored; differences inside the page are still reported. */}

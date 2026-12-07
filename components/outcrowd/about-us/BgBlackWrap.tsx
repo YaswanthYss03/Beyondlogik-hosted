@@ -131,28 +131,28 @@ export default function BgBlackWrap() {
                     <div className="year">2024</div>
                   </div>
                   <div data-aspect-ratio="1.25" className="canvas-wrapper img1">
-                    <img src="/img/about-2024.webp" loading="lazy" alt="Websites Beyondlogik built for clients in 2024: a clothing store, a tea brand, herbal cosmetics and a training campus" className="img-sticky-block _1" />
+                    <img src="/img/about-2024.webp" loading="lazy" alt="Websites Beyondlogik built for clients in 2024: a clothing store, a tea brand, herbal cosmetics and a training campus" className="img-sticky-block _1" width="2000" height="1600" data-sized="" />
                   </div>
                   <div className="text-sticky-block _2">
                     <div className="year-desc">We began our product journey with Craveo, a seamless pre-ordering app for college canteens. Other products followed, one real problem at a time.</div>
                     <div className="year">2025</div>
                   </div>
                   <div data-aspect-ratio="1.5" className="canvas-wrapper img1-2">
-                    <img src="/img/craveo.webp" loading="lazy" alt="Craveo: pre-order food at college and pick it up without waiting" className="img-sticky-block _2" />
+                    <img src="/img/craveo.webp" loading="lazy" alt="Craveo: pre-order food at college and pick it up without waiting" className="img-sticky-block _2" width="1536" height="1024" data-sized="" />
                   </div>
                   <div className="text-sticky-block _4">
                     <div className="year">2026</div>
                     <div className="year-desc">We started building the Enterprise Intelligence System for colleges and collaborated with institutions on on-campus internships, bringing students into real product work.</div>
                   </div>
                   <div data-aspect-ratio="1.5" className="canvas-wrapper img1-3">
-                    <img src="/img/beyondlogikeis.webp" loading="lazy" alt="The Beyondlogik EIS dashboard" className="img-sticky-block _3" />
+                    <img src="/img/beyondlogikeis.webp" loading="lazy" alt="The Beyondlogik EIS dashboard" className="img-sticky-block _3" width="1536" height="1024" data-sized="" />
                   </div>
                   <div className="text-sticky-block _3">
                     <div className="year">2027</div>
                     <div className="year-desc _2">Our next product is in the ideation stage right now. We are shaping it today, and it is planned to launch in 2027.</div>
                   </div>
                   <div data-aspect-ratio="1.5" className="canvas-wrapper img1-4">
-                    <img src="/img/highway-hub.webp" loading="lazy" alt="Highway Hub: pre-order food from restaurants on your route" className="img-sticky-block _4" />
+                    <img src="/img/highway-hub.webp" loading="lazy" alt="Highway Hub: pre-order food from restaurants on your route" className="img-sticky-block _4" width="1536" height="1024" data-sized="" />
                   </div>
                 </div>
                 <div className="shadow-history-right" />

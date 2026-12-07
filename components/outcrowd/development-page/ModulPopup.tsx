@@ -10,10 +10,10 @@ export default function ModulPopup() {
       <div className="code_popup">
         <div className="image_code">
           <div className="div-block-337">
-            <img loading="lazy" src="/outcrowd/svg/66c71546_modul_popup.svg" alt="" />
+            <img loading="lazy" src="/outcrowd/svg/66c71546_modul_popup.svg" alt="" width="592" height="527" data-sized="" />
           </div>
           <div data-w-id="9001f9be-5d6b-8871-572b-df7b811805cc" className="div-block-336">
-            <img loading="lazy" src="/outcrowd/svg/66c71546_close_modul.svg" alt="" />
+            <img loading="lazy" src="/outcrowd/svg/66c71546_close_modul.svg" alt="" width="21" height="21" data-sized="" />
           </div>
         </div>
       </div>

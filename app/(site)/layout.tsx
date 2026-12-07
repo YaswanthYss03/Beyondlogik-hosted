@@ -3,7 +3,7 @@ import { SiteJsonLd } from '@/components/JsonLd';
 import Analytics from '@/components/Analytics';
 import WebMcp from '@/components/WebMcp';
 import Cookies from '@/components/outcrowd/shared/Cookies';
-import { SITE_URL, SITE_NAME, verification } from '@/lib/seo';
+import { SITE_URL, SITE_NAME, ICONS, verification } from '@/lib/seo';
 import './webflow.css';
 import './inline.css';
 import './site.css';
@@ -15,10 +15,7 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   verification,
   formatDetection: { telephone: false },
-  icons: {
-    icon: { url: '/img/logo-mark-168.webp', type: 'image/webp' },
-    apple: '/img/logo-mark-168.webp',
-  },
+  icons: ICONS,
   title: 'Sirpi — the Beyondlogik studio',
   description: 'Sirpi is the Beyondlogik studio: our own LLM, small tools and the monthly Stupid Problem Prize.',
 };

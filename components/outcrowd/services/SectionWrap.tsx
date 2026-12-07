@@ -19,16 +19,16 @@ export default function SectionWrap() {
               <div className="main-info-img-2-col1">
                 <div data-loading="eager" data-w-id="a8b5ed7f-a19b-172d-212f-f6801490ffef" data-is-ix2-target="1" className="branding_4" data-animation-type="lottie" data-src="/outcrowd/lottie/66b60448_vidget_3.json" data-loop="0" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="3.8333333333333335" data-duration="0" />
                 <div data-loading="eager" data-w-id="b0170ed8-73ee-46fa-55af-af0dd6b60bfa" data-is-ix2-target="1" className="branding_5" data-animation-type="lottie" data-src="/outcrowd/lottie/66b5ff9b_vidget_4.json" data-loop="0" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="7.4" data-duration="0" />
-                <img src="/outcrowd/svg/66b601b5_branding-3_3.svg" loading="lazy" alt="" className="branding_6" />
+                <img src="/outcrowd/svg/66b601b5_branding-3_3.svg" loading="lazy" alt="" className="branding_6" width="168" height="35" data-sized="" />
               </div>
               <div className="main-info-img-2-col2">
                 <div data-loading="eager" data-w-id="132d08b2-e7f3-0950-438f-168be07d69d0" data-is-ix2-target="1" className="branding_7-1" data-animation-type="lottie" data-src="/outcrowd/lottie/66b5ff9b_vidget_5.json" data-loop="0" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="5.333333333333333" data-duration="0" />
                 <div data-loading="eager" data-w-id="bb651abb-8425-2d6c-6791-24c3f6b1fdcc" data-is-ix2-target="1" className="branding_7-1 transporent" data-animation-type="lottie" data-src="/outcrowd/lottie/66b5ff9b_vidget_6.json" data-loop="0" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="8.066666666666666" data-duration="0" />
               </div>
               <div className="main-info-img-2-col3">
-                <img src="/outcrowd/svg/66b601b5_branding-3_1.svg" loading="lazy" alt="" className="branding_8" />
-                <img src="/outcrowd/svg/66b601dd_branding-3_2.svg" loading="lazy" alt="" className="branding_8" />
-                <img src="/outcrowd/svg/66b601b5_branding-3_4.svg" loading="lazy" alt="" className="branding_8" />
+                <img src="/outcrowd/svg/66b601b5_branding-3_1.svg" loading="lazy" alt="" className="branding_8" width="176" height="237" data-sized="" />
+                <img src="/outcrowd/svg/66b601dd_branding-3_2.svg" loading="lazy" alt="" className="branding_8" width="160" height="93" data-sized="" />
+                <img src="/outcrowd/svg/66b601b5_branding-3_4.svg" loading="lazy" alt="" className="branding_8" width="160" height="93" data-sized="" />
               </div>
               <div className="main-info-img-set2-gradient" />
               <div className="hide w-embed" dangerouslySetInnerHTML={{ __html: "<style>\n  .main-info-img-set2-gradient{\n    background: linear-gradient(270deg, #080808 23.7%, rgba(8, 8, 8, 0.00) 100%);\n  }\n</style>" }} />
@@ -126,9 +126,9 @@ export default function SectionWrap() {
           </div>
           <div className="service-section-main-info set-3">
             <div className="main-info-img set-3">
-              <img src="/outcrowd/svg/66b6073f_dev-top.svg" loading="lazy" alt="" className="branding_9" />
+              <img src="/outcrowd/svg/66b6073f_dev-top.svg" loading="lazy" alt="" className="branding_9" width="458" height="33" data-sized="" />
               <div data-loading="eager" data-w-id="06399efc-a5f9-c094-0f51-db1264daf558" data-is-ix2-target="1" className="branding_10" data-animation-type="lottie" data-src="/outcrowd/lottie/66b4c977_vidget_8.json" data-loop="1" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="8.766666666666667" data-duration="0" />
-              <img src="/outcrowd/svg/66b60cf5_branding_10.svg" loading="lazy" alt="" className="branding_11" />
+              <img src="/outcrowd/svg/66b60cf5_branding_10.svg" loading="lazy" alt="" className="branding_11" width="277" height="287" data-sized="" />
               <div className="main-info-img-set2-gradient _2" />
             </div>
             <div className="main-info-txt-wrap">

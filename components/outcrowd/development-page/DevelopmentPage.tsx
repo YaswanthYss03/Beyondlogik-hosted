@@ -42,10 +42,10 @@ export default function DevelopmentPage() {
         <div className="overview_hero_develop">
           <div className="images_animation_develop">
             <div className="div-block-155">
-              <img sizes="100vw" srcSet="/outcrowd/images/66c6db75_hero_1.webp 500w, /outcrowd/images/66c6db75_hero_1.webp 800w, /outcrowd/images/66c6db75_hero_1.webp 1920w" alt="" src="/outcrowd/images/66c6db75_hero_1.webp" loading="lazy" />
+              <img sizes="100vw" srcSet="/outcrowd/images/66c6db75_hero_1.webp 500w, /outcrowd/images/66c6db75_hero_1.webp 800w, /outcrowd/images/66c6db75_hero_1.webp 1920w" alt="" src="/outcrowd/images/66c6db75_hero_1.webp" loading="lazy" width="1920" height="1590" data-sized="" />
             </div>
             <div className="div-block-156 text_dev_her0_2">
-              <img sizes="100vw" srcSet="/outcrowd/images/66c6db72_hero_2.webp 500w, /outcrowd/images/66c6db72_hero_2.webp 800w, /outcrowd/images/66c6db72_hero_2.webp 1080w, /outcrowd/images/66c6db72_hero_2.webp 1920w" alt="" src="/outcrowd/images/66c6db72_hero_2.webp" loading="lazy" />
+              <img sizes="100vw" srcSet="/outcrowd/images/66c6db72_hero_2.webp 500w, /outcrowd/images/66c6db72_hero_2.webp 800w, /outcrowd/images/66c6db72_hero_2.webp 1080w, /outcrowd/images/66c6db72_hero_2.webp 1920w" alt="" src="/outcrowd/images/66c6db72_hero_2.webp" loading="lazy" width="1920" height="1905" data-sized="" />
             </div>
           </div>
           <div className="div-block-183 dev_hero_sec_2">
@@ -86,7 +86,7 @@ export default function DevelopmentPage() {
       <div id="technology_stack" section-color="black" className="technology_stack">
         <div className="stack_block">
           <div className="left_image_technology">
-            <img loading="lazy" src="/outcrowd/svg/66c6db85_image_code_lang.svg" alt="" />
+            <img loading="lazy" src="/outcrowd/svg/66c6db85_image_code_lang.svg" alt="" width="478" height="687" data-sized="" />
           </div>
           <div className="right_technology_stack">
             <div className="content_technology_stack">
@@ -125,7 +125,7 @@ export default function DevelopmentPage() {
             <div className="text-block-25">We assign equal importance to both frontend and backend. We have found this to be the best way to avoid any unnecessary surprises. This approach guarantees success across all platforms.</div>
           </div>
           <div className="div-block-166">
-            <img loading="lazy" src="/outcrowd/svg/66c6db85_code_down.svg" alt="" />
+            <img loading="lazy" src="/outcrowd/svg/66c6db85_code_down.svg" alt="" width="1024" height="738" data-sized="" />
           </div>
         </div>
       </div>
@@ -168,13 +168,13 @@ export default function DevelopmentPage() {
                   </div>
                 </div>
                 <div className="div-block-177">
-                  <img loading="lazy" src="/outcrowd/svg/66c6db85_code_white.svg" alt="" className="image-67" />
-                  <img loading="lazy" src="/outcrowd/svg/66c6db92_mobile_image_code_white.svg" alt="" className="image-66" />
+                  <img loading="lazy" src="/outcrowd/svg/66c6db85_code_white.svg" alt="" className="image-67" width="601" height="349" data-sized="" />
+                  <img loading="lazy" src="/outcrowd/svg/66c6db92_mobile_image_code_white.svg" alt="" className="image-66" width="400" height="349" data-sized="" />
                 </div>
               </div>
               <div id="w-node-e883c53b-0c95-36c8-c41c-4a8555763ecd-109c4a15" className="right_dev">
                 <div className="div-block-175">
-                  <img loading="lazy" src="/outcrowd/images/66c6db6c_Apple_iPhone_12_Pro_Silver.webp" alt="" className="image-54" />
+                  <img loading="lazy" src="/outcrowd/images/66c6db6c_Apple_iPhone_12_Pro_Silver.webp" alt="" className="image-54" width="315" height="654" data-sized="" />
                   <div data-w-id="e883c53b-0c95-36c8-c41c-4a8555763ed0" data-is-ix2-target="1" data-animation-type="lottie" data-src="/outcrowd/lottie/611e6061_data.json" data-loop="0" data-direction="1" data-autoplay="0" data-renderer="svg" data-default-duration="5.733333333333333" data-duration="0" data-loading="eager" />
                 </div>
               </div>
@@ -212,7 +212,7 @@ export default function DevelopmentPage() {
           </div>
         </div>
         <div className="div-block-353">
-          <img loading="lazy" src="/outcrowd/svg/66c6db92_mobile_image_code_white.svg" alt="" />
+          <img loading="lazy" src="/outcrowd/svg/66c6db92_mobile_image_code_white.svg" alt="" width="400" height="349" data-sized="" />
         </div>
       </div>
       <div section-color="black" className="black_dev_section">
@@ -221,7 +221,7 @@ export default function DevelopmentPage() {
             <h2 className="heading-33">Full Project Support</h2>
           </div>
           <div className="div-block-179">
-            <img sizes="100vw" srcSet="/outcrowd/images/66c6dbee_dev_finish.avif 800w, /outcrowd/images/66c6dbee_dev_finish.avif 1960w" alt="" src="/outcrowd/images/66c6dbee_dev_finish.avif" loading="lazy" className="image-160" />
+            <img sizes="100vw" srcSet="/outcrowd/images/66c6dbee_dev_finish.avif 800w, /outcrowd/images/66c6dbee_dev_finish.avif 1960w" alt="" src="/outcrowd/images/66c6dbee_dev_finish.avif" loading="lazy" className="image-160" width="1600" height="877" data-sized="" />
           </div>
           <div className="support_description">
             <div className="left_sup">

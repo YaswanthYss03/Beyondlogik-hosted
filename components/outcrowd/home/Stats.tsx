@@ -11,7 +11,7 @@ export default function Stats() {
         <div className="hero-cards">
           <div data-w-id="1e8de970-d96f-4fe6-0a77-9ba70590e112" className="stats-card-wrapper img-list-set-1">
             <div className="stats-card _4">
-              <img src="/outcrowd/images/66c83397_chat_popup.webp" loading="lazy" alt="" className="card-hero-img" />
+              <img src="/outcrowd/images/66c83397_chat_popup.webp" loading="lazy" alt="" className="card-hero-img" width="481" height="109" data-sized="" />
               <h2 className="card-hero-heading _3">14</h2>
               <div className="card-hero-desc max-w-17">Days from an idea to a working prototype, on average</div>
             </div>

@@ -49,7 +49,7 @@ export default function Section20() {
           </div>
         </div>
         <div className="div-block-206">
-          <img sizes="(max-width: 3360px) 100vw, 3360px" srcSet="/outcrowd/images/_responsive/66c75079_34512-p-500.webp 500w, /outcrowd/images/_responsive/66c75079_34512-p-800.webp 800w, /outcrowd/images/_responsive/66c75079_34512-p-1080.webp 1080w, /outcrowd/images/_responsive/66c75079_34512-p-1600.webp 1600w, /outcrowd/images/_responsive/66c75079_34512-p-2000.webp 2000w, /outcrowd/images/_responsive/66c75079_34512-p-2600.webp 2600w, /outcrowd/images/_responsive/66c75079_34512-p-3200.webp 3200w, /outcrowd/images/66c75079_34512.webp 3360w" alt="" src="/outcrowd/images/66c75079_34512.webp" loading="lazy" className="image-155" />
+          <img sizes="(max-width: 3360px) 100vw, 3360px" srcSet="/outcrowd/images/_responsive/66c75079_34512-p-500.webp 500w, /outcrowd/images/_responsive/66c75079_34512-p-800.webp 800w, /outcrowd/images/_responsive/66c75079_34512-p-1080.webp 1080w, /outcrowd/images/_responsive/66c75079_34512-p-1600.webp 1600w, /outcrowd/images/_responsive/66c75079_34512-p-2000.webp 2000w, /outcrowd/images/_responsive/66c75079_34512-p-2600.webp 2600w, /outcrowd/images/_responsive/66c75079_34512-p-3200.webp 3200w, /outcrowd/images/66c75079_34512.webp 3360w" alt="" src="/outcrowd/images/66c75079_34512.webp" loading="lazy" className="image-155" width="3360" height="2524" data-sized="" />
         </div>
         <div className="div-block-99" />
         <div className="div-block-207">

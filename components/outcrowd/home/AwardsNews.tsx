@@ -26,11 +26,11 @@ export default async function AwardsNews() {
                   <div role="listitem" className="w-dyn-item">
                     <a transition-link="" href={`/insights/${news[0].slug}`} className="blog-feature-link w-inline-block">
                       <div className="featured-img-wrap">
-                        <img src={cld(news[0].cover, 900)} loading="lazy" alt={news[0].coverAlt} className="feature-img" />
-                        <img src="/img/leaf-blue.png" loading="lazy" alt="" className="vect-comp set-1" />
-                        <img src="/img/leaf-orange.png" loading="lazy" alt="" className="vect-comp set-2" />
-                        <img src="/img/leaf-yellow.png" loading="lazy" alt="" className="vect-comp2 set-3" />
-                        <img src="/img/leaf-white.png" loading="lazy" alt="" className="vect-comp2 set-4" />
+                        <img src={cld(news[0].cover, 900)} loading="lazy" alt={news[0].coverAlt} className="feature-img" width="900" height="600" data-sized="" />
+                        <img src="/img/leaf-blue.png" loading="lazy" alt="" className="vect-comp set-1" width="90" height="133" data-sized="" />
+                        <img src="/img/leaf-orange.png" loading="lazy" alt="" className="vect-comp set-2" width="104" height="152" data-sized="" />
+                        <img src="/img/leaf-yellow.png" loading="lazy" alt="" className="vect-comp2 set-3" width="142" height="95" data-sized="" />
+                        <img src="/img/leaf-white.png" loading="lazy" alt="" className="vect-comp2 set-4" width="132" height="89" data-sized="" />
                       </div>
                       <div className="news-info">
                         <div className="haeding-blog">{news[0].title}</div>
@@ -70,8 +70,8 @@ export default async function AwardsNews() {
               <div className="btn-text-secondary second-txt">All insights</div>
             </div>
             <div className="btn-icon-wrap">
-              <img src="/outcrowd/svg/66b36eb2_arrow-white.svg" loading="lazy" alt="" className="icon-btn-secondary first-icon" />
-              <img src="/outcrowd/svg/66b36eb2_arrow-white.svg" loading="lazy" alt="" className="icon-btn-secondary second-icon" />
+              <img src="/outcrowd/svg/66b36eb2_arrow-white.svg" loading="lazy" alt="" className="icon-btn-secondary first-icon" width="25" height="24" data-sized="" />
+              <img src="/outcrowd/svg/66b36eb2_arrow-white.svg" loading="lazy" alt="" className="icon-btn-secondary second-icon" width="25" height="24" data-sized="" />
             </div>
           </a>
         </div>

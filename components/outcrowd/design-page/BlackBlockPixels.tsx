@@ -17,7 +17,7 @@ export default function BlackBlockPixels() {
           <div className="w-layout-grid grid-3">
             <div id="w-node-f56e37f0-0970-93cd-42fe-8235f499184a-02ca5d13" className="div-block-254">
               <div className="div-block-358">
-                <img loading="lazy" src="/outcrowd/svg/66c6dbfa_1_Future-secured_design.svg" alt="" />
+                <img loading="lazy" src="/outcrowd/svg/66c6dbfa_1_Future-secured_design.svg" alt="" width="100" height="100" data-sized="" />
               </div>
               <h1 className="h6">
                 <strong className="bold-text-28">Timeless design</strong>
@@ -26,7 +26,7 @@ export default function BlackBlockPixels() {
             </div>
             <div id="w-node-f56e37f0-0970-93cd-42fe-8235f4991852-02ca5d13" className="div-block-255">
               <div className="div-block-359">
-                <img loading="lazy" src="/outcrowd/svg/66c6db96_2_Business-oriented_solutions_.svg" alt="" />
+                <img loading="lazy" src="/outcrowd/svg/66c6db96_2_Business-oriented_solutions_.svg" alt="" width="100" height="100" data-sized="" />
               </div>
               <h1 className="h6">
                 <strong className="bold-text-40">Business-oriented solutions</strong>
@@ -35,7 +35,7 @@ export default function BlackBlockPixels() {
             </div>
             <div id="w-node-f56e37f0-0970-93cd-42fe-8235f499185a-02ca5d13" className="div-block-256">
               <div className="div-block-360">
-                <img loading="lazy" src="/outcrowd/svg/66c6db9d_3_black_ic.svg" alt="" />
+                <img loading="lazy" src="/outcrowd/svg/66c6db9d_3_black_ic.svg" alt="" width="100" height="100" data-sized="" />
               </div>
               <h1 className="h6">
                 <strong className="bold-text-39">Deep research</strong>
@@ -44,7 +44,7 @@ export default function BlackBlockPixels() {
             </div>
             <div id="w-node-f56e37f0-0970-93cd-42fe-8235f4991862-02ca5d13" className="div-block-257">
               <div className="div-block-361">
-                <img loading="lazy" src="/outcrowd/svg/66c6db96_4_Reliable_partner.svg" alt="" />
+                <img loading="lazy" src="/outcrowd/svg/66c6db96_4_Reliable_partner.svg" alt="" width="100" height="100" data-sized="" />
               </div>
               <h1 className="h6">
                 <strong className="bold-text-36">Reliable partner</strong>
@@ -53,7 +53,7 @@ export default function BlackBlockPixels() {
             </div>
             <div id="w-node-f56e37f0-0970-93cd-42fe-8235f499186a-02ca5d13" className="div-block-258">
               <div className="div-block-362">
-                <img loading="lazy" src="/outcrowd/svg/66c6dbd5_5_Breaking_design_patterns.svg" alt="" />
+                <img loading="lazy" src="/outcrowd/svg/66c6dbd5_5_Breaking_design_patterns.svg" alt="" width="100" height="100" data-sized="" />
               </div>
               <h1 className="h6">
                 <strong className="bold-text-37">Out-of-the-box design</strong>
@@ -62,7 +62,7 @@ export default function BlackBlockPixels() {
             </div>
             <div id="w-node-f56e37f0-0970-93cd-42fe-8235f4991872-02ca5d13" className="div-block-259">
               <div className="div-block-363">
-                <img loading="lazy" src="/outcrowd/svg/66c6dbd5_6_Value_increase.svg" alt="" />
+                <img loading="lazy" src="/outcrowd/svg/66c6dbd5_6_Value_increase.svg" alt="" width="100" height="100" data-sized="" />
               </div>
               <h1 className="h6">
                 <strong className="bold-text-38">Increasing value</strong>

@@ -1,6 +1,6 @@
 // /cookie-policy — the cookie and browser storage beyondlogik.com uses. Keep the table in step with the code:
 // bl_session (lib/server/session.ts), bl-note-dismissed (components/outcrowd/shared/Cookies.tsx),
-// preloaderClicked (public/outcrowd/js/inline/preloader-session-*.js), bl_avatar_skip:<id> (lib/sirpi/contest.ts).
+// preloaderClicked (app/(outcrowd)/layout.tsx), bl_avatar_skip:<id> (lib/sirpi/contest.ts).
 import LegalPage, { legalMetadata } from '@/components/outcrowd/legal/LegalPage';
 import { contact } from '@/lib/content';
 import AnalyticsChoice from '@/components/outcrowd/legal/AnalyticsChoice';
