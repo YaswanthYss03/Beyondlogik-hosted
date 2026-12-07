@@ -10,7 +10,7 @@ const mail = <a href={`mailto:${contact.email}?subject=Privacy`}>{contact.email}
 
 export default function Page() {
   return (
-    <LegalPage path="/privacy-policy" title="Privacy Policy" updated="1 December 2026"
+    <LegalPage path="/privacy-policy" title="Privacy Policy" updated="7 December 2026"
       lead={<p>This policy explains what personal data we collect when you use beyondlogik.com, why we collect it, who helps us process it, and the choices and rights you have. We collect as little as we can, we do not sell your data, we do not use advertising cookies, and we use analytics only if you allow it.</p>}
       sections={[
         { id: 'who', title: 'Who we are', body: <>
@@ -25,9 +25,13 @@ export default function Page() {
           <p>If you make an avatar, we keep your choices so it can be shown instead of your Google photo.</p>
           <h3>What you post</h3>
           <p>Comments and reactions on Insights; problems, votes and solutions in the Sirpi contest, with the time you posted them. These are needed to run the features you use.</p>
+          <h3>Sirpi emails</h3>
+          <p>If you take part in the Sirpi contest, we email you about your own part in it: votes on your problems, milestones, winning the prize, solutions built for your problem or by you, and extra votes you earn. We send reminders and news (a new month, the last day, what you missed) only if you say yes. Every email has an unsubscribe link, and you can change your choices at any time in <a href="/sirpi/email">Email settings</a>.</p>
+          <p>So that emails arrive at a sensible hour and not too often, we keep your email choices, your time zone, the date you were last active, and a record of the emails we sent you (kept for 400 days). We do not use tracking pixels to see whether you open them.</p>
           <h3>Visits</h3>
           <ul>
             <li>We count how many times each Insights article is read. The count is a number; it is not linked to you.</li>
+            <li>We count how often the Sirpi contest popup is shown and used, as plain daily totals not linked to you.</li>
             <li>To count visitors to the Sirpi page without cookies, we create a code from the day, your internet address and browser type, mixed with a secret, and keep only that code. It changes every day, cannot be turned back into your address, and is deleted after 400 days. When you are signed in, we note that the visit was yours, to understand how participants use the contest.</li>
             <li>When someone opens a share link for the Sirpi contest, we record that it was opened (by that same daily code, or by account if signed in), to give the sharer their extra vote.</li>
             <li>Like every website, our hosting provider keeps short-lived technical logs (internet address, browser, pages requested and time) to keep the site running and secure.</li>
@@ -41,7 +45,7 @@ export default function Page() {
           <li>Your <b>email address is never shown</b> to other visitors.</li>
         </ul> },
         { id: 'legal-basis', title: 'Why we may use your data', body: <>
-          <p>We process your personal data with your consent, which you give by sending the contact form, by signing in, by posting, or by allowing analytics. Some data we keep because we need it to provide the feature you chose (for example, your votes), to keep the site secure, or to meet legal obligations.</p>
+          <p>We process your personal data with your consent, which you give by sending the contact form, by signing in, by posting, by choosing reminder emails, or by allowing analytics. Some data we keep because we need it to provide the feature you chose (for example, your votes), to keep the site secure, or to meet legal obligations.</p>
           <p>You can withdraw your consent at any time by writing to us. Withdrawing does not affect what we did before, and it may mean you can no longer use features that need sign-in.</p>
         </> },
         { id: 'providers', title: 'Who helps us process it', body: <>
@@ -53,6 +57,8 @@ export default function Page() {
               <tr><td>MongoDB Atlas</td><td>Stores accounts, Insights comments and reactions, and Sirpi contest data.</td></tr>
               <tr><td>Google (Firebase Authentication)</td><td>Handles “Sign in with Google”.</td></tr>
               <tr><td>EmailJS</td><td>Delivers contact-form messages to our inbox.</td></tr>
+              <tr><td>Brevo</td><td>Sends Sirpi contest emails.</td></tr>
+              <tr><td>Hostinger</td><td>Hosts our email mailbox, where replies to Sirpi emails arrive.</td></tr>
               <tr><td>Cloudinary</td><td>Stores and serves images we publish, such as article covers and contest prizes.</td></tr>
               <tr><td>YouTube</td><td>Plays videos embedded in some articles, in privacy-enhanced mode.</td></tr>
               <tr><td>Microsoft (Clarity)</td><td>Website analytics, only for visitors who allow it.</td></tr>
@@ -65,6 +71,7 @@ export default function Page() {
           <li><b>Your account</b> (name, email, photo, avatar): until you ask us to delete it.</li>
           <li><b>What you post:</b> while it is shown on the site, and contest records (such as past winners) as part of the contest’s history.</li>
           <li><b>Daily visitor codes:</b> 400 days.</li>
+          <li><b>Record of Sirpi emails sent:</b> 400 days.</li>
         </ul> },
         { id: 'rights', title: 'Your rights', body: <>
           <p>Under India’s Digital Personal Data Protection Act, 2023, and other laws that apply to you, you can ask us to:</p>

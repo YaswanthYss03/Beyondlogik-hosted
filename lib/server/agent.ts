@@ -77,7 +77,7 @@ async function homeMd() {
     '## Questions worth asking',
     ...FAQ.flatMap((f) => [`### ${f.q}`, f.a, '']),
     `## Sirpi, our studio`,
-    `Sirpi (சிற்பி, "the one who carves") is the Beyondlogik studio, and runs the monthly Stupid Problem Prize: ${abs('/studio')}`,
+    `Sirpi (சிற்பி, "the one who carves") is the Beyondlogik studio, and runs the monthly Stupid Problem Prize: ${abs('/sirpi')}`,
     '',
     contactBlock(),
   ].join('\n');
@@ -167,7 +167,7 @@ async function insightMd(slug: string) {
     plainArticle(p.body), '', '---', `Original: ${abs('/insights/' + p.slug)} · More insights: ${abs('/insights')}`].filter((l, i, a) => !(l === '' && a[i - 1] === '')).join('\n');
 }
 
-async function studioMd() {
+async function sirpiMd() {
   const lines = ['# Sirpi, the Beyondlogik studio', '',
     '> Sirpi (சிற்பி, "the one who carves") is the Beyondlogik studio: Yali, our own LLM; Muse; Saalai, the highway companion; small tools; and the monthly Stupid Problem Prize.', ''];
   if (hasDb()) {
@@ -181,8 +181,8 @@ async function studioMd() {
       `- Posting closes: ${ist(postingClosesAt(month))}; the winner is announced at ${ist(closesAt(month))}`,
       `- Each person: up to ${s.postLimit} problems and ${s.voteLimit} votes a month${s.shareBonus ? `, plus ${s.shareBonus} extra vote for sharing the contest with a friend` : ''}. Sign in with Google to take part.`,
       `- So far: ${count(stats.problems, 'problem')}, ${count(stats.votes, 'vote')}`,
-      `- Rules and terms: ${abs('/studio/terms')}`, '');
-    if (top?.items.length) lines.push('### Leading now', ...top.items.map((p, i) => `${i + 1}. [${p.text}](${abs('/studio/problems/' + p.id)}) (${count(p.votes, 'vote')})`), `- All problems: ${abs('/studio/problems')}`, '');
+      `- Rules and terms: ${abs('/sirpi/terms')}`, '');
+    if (top?.items.length) lines.push('### Leading now', ...top.items.map((p, i) => `${i + 1}. [${p.text}](${abs('/sirpi/problems/' + p.id)}) (${count(p.votes, 'vote')})`), `- All problems: ${abs('/sirpi/problems')}`, '');
     if (winner) lines.push(`### Latest winner (${winner.monthLabel})`, `"${winner.text}" by ${winner.author}, ${count(winner.votes, 'vote')}${winner.prize ? `, won ${winner.prize.type === 'cash' ? winner.prize.label : winner.prize.name}` : ''}.`, '');
   }
   lines.push('## Sirpi online', `- Instagram: ${sirpiContact.social.instagram.split('?')[0]}`, `- YouTube: ${sirpiContact.social.youtube}`, `- Phone: ${sirpiContact.phone}`);
@@ -194,7 +194,7 @@ async function problemsMd(month?: string) {
   const m = month && isMonth(month) && month <= monthNow() ? month : monthNow();
   const r = await listProblems({ sort: 'top', q: '', limit: 50, offset: 0, month: m });
   return [`# Sirpi Stupid Problem Prize: problems of ${monthLabel(m)}`, '', `> ${count(r.stats.problems, 'problem')}, ${count(r.stats.votes, 'vote')}. Ranked by votes.`, '',
-    ...(r.items.length ? r.items.map((p, i) => `${i + 1}. [${p.text}](${abs('/studio/problems/' + p.id)}) · ${count(p.votes, 'vote')}${p.place ? ` · ${p.place}` : ''}`) : ['No problems yet this month.'])].join('\n');
+    ...(r.items.length ? r.items.map((p, i) => `${i + 1}. [${p.text}](${abs('/sirpi/problems/' + p.id)}) · ${count(p.votes, 'vote')}${p.place ? ` · ${p.place}` : ''}`) : ['No problems yet this month.'])].join('\n');
 }
 
 async function problemMd(id: string) {
@@ -203,7 +203,7 @@ async function problemMd(id: string) {
   if (!d) return null;
   return [`# "${d.item.text}"`, '', `> A problem in the Sirpi Stupid Problem Prize, ${d.monthLabel}.`, '',
     `- Rank: ${d.rank} of ${d.total}${d.won ? ' (winner)' : ''}`, `- Votes: ${d.item.votes}`, d.item.place ? `- Place: ${d.item.place}` : '',
-    `- Posted by ${d.item.author.name} on ${day(d.item.createdAt)}`, `- Voting: ${d.open ? 'open' : 'closed'}`, '', `Page: ${abs('/studio/problems/' + d.item.id)}`].filter(Boolean).join('\n');
+    `- Posted by ${d.item.author.name} on ${day(d.item.createdAt)}`, `- Voting: ${d.open ? 'open' : 'closed'}`, '', `Page: ${abs('/sirpi/problems/' + d.item.id)}`].filter(Boolean).join('\n');
 }
 
 /** the legal pages: their article, converted from the page's own HTML (one source of truth), kept for 10 minutes */
@@ -245,14 +245,14 @@ export async function pageMarkdown(path: string, origin: string, search = ''): P
     case '/about-us': return aboutMd();
     case '/contact-us': return contactMd();
     case '/insights': return insightsMd();
-    case '/studio': return studioMd();
-    case '/studio/problems': return problemsMd(new URLSearchParams(search).get('month') || undefined);
-    case '/terms': case '/privacy-policy': case '/cookie-policy': case '/accessibility': case '/studio/terms': case '/design-page': case '/development-page':
+    case '/sirpi': return sirpiMd();
+    case '/sirpi/problems': return problemsMd(new URLSearchParams(search).get('month') || undefined);
+    case '/terms': case '/privacy-policy': case '/cookie-policy': case '/accessibility': case '/sirpi/terms': case '/design-page': case '/development-page':
       return p === '/design-page' || p === '/development-page' ? servicesMd() : fromHtml(p, origin);
   }
   let m = p.match(/^\/insights\/([\w-]+)$/);
   if (m) return insightMd(m[1]);
-  m = p.match(/^\/studio\/problems\/([a-f0-9]{24})$/);
+  m = p.match(/^\/sirpi\/problems\/([a-f0-9]{24})$/);
   if (m) return problemMd(m[1]);
   return null;
 }
@@ -279,9 +279,9 @@ export async function llmsTxt() {
     ...insights.items.slice(0, 30).map((i) => `- [${i.title}](${md('/insights/' + i.slug)}): ${i.subtitle}`),
     '',
     '## Sirpi',
-    `- [Sirpi and the Stupid Problem Prize](${md('/studio')}): this month's contest, prize and leaders`,
-    `- [All problems this month](${md('/studio/problems')})`,
-    `- [Contest terms](${md('/studio/terms')})`,
+    `- [Sirpi and the Stupid Problem Prize](${md('/sirpi')}): this month's contest, prize and leaders`,
+    `- [All problems this month](${md('/sirpi/problems')})`,
+    `- [Contest terms](${md('/sirpi/terms')})`,
     '',
     '## Optional',
     `- [Terms & Conditions](${md('/terms')})`,
@@ -324,8 +324,8 @@ export async function callTool(name: string, args: Record<string, unknown>, orig
       const m = isMonth(month) && month <= monthNow() ? month : monthNow();
       const [r, s] = await Promise.all([listProblems({ sort: 'top', q: '', limit: int(args.limit, 1, 50, 10), offset: 0, month: m }), sirpiSettings()]);
       const prize = publicPrize(s);
-      const items = r.items.map((p, i) => ({ rank: i + 1, problem: p.text, votes: p.votes, place: p.place || undefined, url: abs('/studio/problems/' + p.id) }));
-      const head = `${monthLabel(m)}: ${count(r.stats.problems, 'problem')}, ${count(r.stats.votes, 'vote')}. ${m === monthNow() ? `Prize: ${!prize ? 'to be announced' : prize.type === 'cash' ? prize.label + ' cash' : prize.name}. Posting closes ${ist(postingClosesAt(m))}; winner at ${ist(closesAt(m))}. Take part: ${abs('/studio#sp-contest')}` : 'This month is closed.'}`;
+      const items = r.items.map((p, i) => ({ rank: i + 1, problem: p.text, votes: p.votes, place: p.place || undefined, url: abs('/sirpi/problems/' + p.id) }));
+      const head = `${monthLabel(m)}: ${count(r.stats.problems, 'problem')}, ${count(r.stats.votes, 'vote')}. ${m === monthNow() ? `Prize: ${!prize ? 'to be announced' : prize.type === 'cash' ? prize.label + ' cash' : prize.name}. Posting closes ${ist(postingClosesAt(m))}; winner at ${ist(closesAt(m))}. Take part: ${abs('/sirpi#sp-contest')}` : 'This month is closed.'}`;
       return { text: [head, ...items.map((p) => `${p.rank}. ${p.problem} (${count(p.votes, 'vote')}) ${p.url}`)].join('\n'), data: { month: m, problems: items } };
     }
     case 'get_page': {
@@ -333,7 +333,7 @@ export async function callTool(name: string, args: Record<string, unknown>, orig
       if (!path.startsWith('/')) return err('path must start with /');
       const [p, q] = path.split('?');
       const md = await pageMarkdown(p, origin, q || '');
-      return md ? { text: md } : err(`No page at ${path}. Try "/", "/products", "/services", "/about-us", "/contact-us", "/insights" or "/studio".`);
+      return md ? { text: md } : err(`No page at ${path}. Try "/", "/products", "/services", "/about-us", "/contact-us", "/insights" or "/sirpi".`);
     }
   }
   return err(`Unknown tool: ${name}`);

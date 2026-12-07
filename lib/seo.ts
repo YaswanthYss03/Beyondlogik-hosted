@@ -37,7 +37,7 @@ export function pageMeta({ title, description, path, image = DEFAULT_OG, type = 
 // ── structured data ──
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const SITE_ID = `${SITE_URL}/#website`;
-export const SIRPI_ID = `${SITE_URL}/studio#sirpi`;
+export const SIRPI_ID = `${SITE_URL}/sirpi#sirpi`;
 
 /** Beyondlogik: name (and how people may type it), logo, offices, contact and official profiles */
 export function organizationLd() {
@@ -69,7 +69,7 @@ export function organizationLd() {
       '@id': SIRPI_ID,
       name: 'Sirpi',
       alternateName: 'Sirpi Studio',
-      url: abs('/studio'),
+      url: abs('/sirpi'),
       description: 'Sirpi is the Beyondlogik studio, and runs the monthly Stupid Problem Prize.',
       sameAs: [sirpiContact.social.instagram.split('?')[0], sirpiContact.social.youtube],
     },

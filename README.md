@@ -12,7 +12,7 @@ npm run build && npm start
 > **The site uses outcrowd.io's page designs (exact markup and animations) with Beyondlogik's content.**
 > Nav: logo (home) · Products · Services · Blog · About us · Sirpi. Pages: `/` · `/products` (EIS + 11 products from pavakie.com, in the
 > Cases layout) · `/services` (Digital Design, Development, Industry–Academia Collaboration) with `/design-page` and `/development-page` ·
-> `/blog` + `/blog/<slug>` (the Insights articles in `content/insights/`) · `/about-us` · `/contact-us` · `/studio` (Sirpi).
+> `/blog` + `/blog/<slug>` (the Insights articles in `content/insights/`) · `/about-us` · `/contact-us` · `/sirpi` (Sirpi).
 > Sections live in `components/outcrowd/<page>|shared` and are edited by hand. Old URLs (`/cases`, `/about`, `/insights…`) redirect (`next.config.mjs`).
 
 ## Decisions made for this build
@@ -42,7 +42,7 @@ tools/motion/   the fifteen motion graphics (Focus + steps + hero widgets): sour
 
 ## Header, bottom dock and mascot
 * **Top header** (`components/SiteHeader.tsx`, every page; it is *not* pinned — it scrolls away with the page): the **Beyondlogik wordmark image** (`public/img/logo-wordmark*.webp`) + **About · Products · Insights · Sirpi** on the left,
-  **Contact** button on the right (Yali, the pet, takes off from beside it — see below). Links go to `/about`, `/products`, `/insights`, `/studio` (Sirpi is the studio; the URL stays `/studio`); Contact goes to
+  **Contact** button on the right (Yali, the pet, takes off from beside it — see below). Links go to `/about`, `/products`, `/insights`, `/sirpi` (Sirpi is the studio; the URL stays `/sirpi`); Contact goes to
   `/#book-a-demo` (works from any page). The bar has no background: it checks what is behind the logo and links (including the
   actual brightness of the showreel video) and switches between the dark-text and white-text logo/links. Under 768 px it becomes
   logo + burger menu and the mascot is not loaded.
@@ -72,8 +72,8 @@ Phones and `prefers-reduced-motion` get a plain vertical layout (also the no-JS 
   not rendered on phones. A test page with a button per clip and a runtime check of the model's clips is at **`/mascot-demo`**.
 * Sizes in the new bars use `--r` (the original's fluid rem, never below 13 px) so they stay usable on tablets.
 
-## Studio page (/studio) — Sirpi
-*Sirpi* (சிற்பி, "the one who carves") is the studio. Markup `app/studio/page.tsx`, styles `app/studio/studio.css`, behaviour
+## Studio page (/sirpi) — Sirpi
+*Sirpi* (சிற்பி, "the one who carves") is the studio. Markup `app/sirpi/page.tsx`, styles `app/sirpi/studio.css`, behaviour
 `lib/sirpi/film.ts` + `lib/sirpi/interact.ts` (booted by `components/sirpi/SirpiMotion.tsx`, cleaned up on client navigation).
 Everything is scoped under `.bl-sirpi` and every class has the `sp-` prefix, so it never collides with `webflow.css` / `site.css`.
 Typography follows the site: "Itcavantgardestd Md" (headings), "Itcav Bk" (text), "Itcavantgardestd Xltobl" (accent words),

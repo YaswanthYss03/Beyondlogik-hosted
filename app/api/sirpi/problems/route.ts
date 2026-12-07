@@ -1,6 +1,8 @@
 // Sirpi contest: GET a month's problems (?month=2026-11 (default: this month)&sort=top|new&q=&limit=&offset=),
 // POST { text, place } posts one to this month's contest (signed in).
+import { after } from 'next/server';
 import { checkWrite, json, rateLimit, readJson, requireUser, route } from '@/lib/server/http';
+import { touchActive } from '@/lib/server/users';
 import { getSession } from '@/lib/server/session';
 import { cleanText, isMonth, listProblems, monthNow, postProblem } from '@/lib/server/sirpi';
 
@@ -21,5 +23,7 @@ export const POST = route(async (req: Request) => {
   checkWrite(req);
   const s = await requireUser();
   rateLimit('sirpi-post:' + s.uid, 10, 5);
-  return json({ item: await postProblem(s, await readJson(req, 4096)) }, 201);
+  const item = await postProblem(s, await readJson(req, 4096));
+  after(() => touchActive(s.uid));
+  return json({ item }, 201);
 });

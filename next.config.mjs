@@ -16,6 +16,9 @@ const nextConfig = {
       { source: '/cases', destination: '/products', permanent: true },
       { source: '/branding-page', destination: '/services', permanent: true },
       { source: '/about', destination: '/about-us', permanent: true },
+      // Sirpi moved from /studio to /sirpi: old links, shares and emails keep working (?ref=, ?t= and #… carry over)
+      { source: '/studio.md', destination: '/sirpi.md', permanent: true },
+      { source: '/studio/:path*', destination: '/sirpi/:path*', permanent: true },
       { source: '/blog', destination: '/insights', permanent: true },
       { source: '/blog/topic/:topic', destination: '/insights?topic=:topic', permanent: true },
       { source: '/blog/:slug', destination: '/insights/:slug', permanent: true },
@@ -25,7 +28,7 @@ const nextConfig = {
     return [
       { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },
       // the admin's live prize preview: framed by /admin only
-      { source: '/studio/prize-preview', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },
+      { source: '/sirpi/prize-preview', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },
     ];
   },
 };

@@ -18,4 +18,4 @@ export function setAnalyticsChoice(v: Choice) {
   window.dispatchEvent(new CustomEvent<Choice>(EVENT, { detail: v }));
 }
 /** pages that never load analytics: the admin, and previews shown inside the admin */
-export const noAnalyticsPath = (p: string) => p.startsWith('/admin') || p.startsWith('/studio/prize-preview') || p.startsWith('/insights-preview');
+export const noAnalyticsPath = (p: string) => p.startsWith('/admin') || p.startsWith('/sirpi/prize-preview') || p.startsWith('/insights-preview') || p.startsWith('/sirpi/email'); // its address carries a personal token

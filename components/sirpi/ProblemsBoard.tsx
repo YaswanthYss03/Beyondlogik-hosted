@@ -1,5 +1,5 @@
 'use client';
-/** /studio/problems: every problem of a month, Most votes / Newest, search, more on demand, voting (this month only). */
+/** /sirpi/problems: every problem of a month, Most votes / Newest, search, more on demand, voting (this month only). */
 import { useEffect, useRef, useState } from 'react';
 import type { ProblemItem } from '@/lib/server/sirpi';
 import { Account, VoteButton, sirpiApi, useSirpi } from './useSirpi';
@@ -58,7 +58,7 @@ export default function ProblemsBoard({ month, open, winnerId, initial, sort: so
       <div className="sp-pp__tools">
         <label className="sp-pp__field">
           <span className="sp-mono">Month</span>
-          <select value={month} onChange={(e) => { location.href = `/studio/problems${e.target.value === months[0]?.month ? '' : `?month=${e.target.value}`}`; }}>
+          <select value={month} onChange={(e) => { location.href = `/sirpi/problems${e.target.value === months[0]?.month ? '' : `?month=${e.target.value}`}`; }}>
             {months.map((m) => <option key={m.month} value={m.month}>{m.label}{m.month === months[0]?.month ? ' (now)' : ''}</option>)}
           </select>
         </label>
@@ -82,7 +82,7 @@ export default function ProblemsBoard({ month, open, winnerId, initial, sort: so
               <span className="sp-board__rank" aria-hidden="true">{ranked ? String(i + 1).padStart(2, '0') : '—'}</span>
               <div className="sp-board__text">
                 {winnerId === it.id && <span className="sp-pp__badge sp-mono">Winner</span>}
-                <a href={`/studio/problems/${it.id}`} className="sp-board__link">{it.text}</a>
+                <a href={`/sirpi/problems/${it.id}`} className="sp-board__link">{it.text}</a>
                 <span className="sp-board__where">
                   {it.place ? `${it.place} · ` : ''}
                   <span className="sp-board__by">{it.author.picture && <img src={it.author.picture} alt="" referrerPolicy="no-referrer" loading="lazy" />}by {it.author.name}{it.mine ? ' (you)' : ''}</span>

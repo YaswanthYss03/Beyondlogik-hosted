@@ -17,7 +17,7 @@ export function GET() {
     'Disallow: /api/',
     'Disallow: /md/',
     'Disallow: /insights-preview',
-    'Disallow: /studio/prize-preview',
+    'Disallow: /sirpi/prize-preview',
     '',
     `Host: ${SITE_URL}`,
     `Sitemap: ${abs('/sitemap.xml')}`,

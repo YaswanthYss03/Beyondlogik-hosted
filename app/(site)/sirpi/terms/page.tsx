@@ -1,5 +1,5 @@
-// /studio/terms — terms and conditions of the Sirpi contest (the Stupid Problem Prize). The limits come from the admin
-// settings, so the page always matches the contest. The short version for participants is on /studio.
+// /sirpi/terms — terms and conditions of the Sirpi contest (the Stupid Problem Prize). The limits come from the admin
+// settings, so the page always matches the contest. The short version for participants is on /sirpi.
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import Footer from '@/components/Footer';
@@ -16,11 +16,11 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = pageMeta({
   title: 'Contest terms & conditions · Sirpi Stupid Problem Prize | Beyondlogik',
   description: 'The rules of the Sirpi Stupid Problem Prize by Beyondlogik: who can take part, posting and voting, how the winner is chosen and contacted, and the prize.',
-  path: '/studio/terms',
+  path: '/sirpi/terms',
   image: '/brand/og-sirpi.png',
 });
 
-const UPDATED = '1 December 2026';
+const UPDATED = '7 December 2026';
 const SECTIONS = [
   ['contest', 'The contest'], ['eligibility', 'Who can take part'], ['dates', 'Dates and times'], ['posting', 'Posting problems'],
   ['content', 'What you must not post'], ['voting', 'Voting'], ['sharing', 'The extra vote for sharing'], ['winner', 'Choosing the winner'],
@@ -37,7 +37,7 @@ export default async function Page() {
       <SirpiNav />
       <div className="bl-sirpi sp-pp sp-terms">
         <main className="sp-pp__main sp-paper">
-          <a className="sp-pp__back sp-mono" href="/studio#sp-contest">← The Stupid Problem Prize</a>
+          <a className="sp-pp__back sp-mono" href="/sirpi#sp-contest">← The Stupid Problem Prize</a>
           <header className="sp-terms__head">
             <p className="sp-reg__dateline sp-mono"><span>Sirpi Open</span><span>The Stupid Problem Prize</span><span>Updated {UPDATED}</span></p>
             <h1>Contest terms <em>&amp; conditions.</em></h1>
@@ -65,7 +65,7 @@ export default async function Page() {
 
               <section id="contest">
                 <h2>1. The contest</h2>
-                <p>The Sirpi Open, the Stupid Problem Prize (the “contest”), is run by Beyondlogik (“we”, “us”) on beyondlogik.com/studio. Each month, people post the silly, everyday problems that we all keep creating together, and vote for the ones that deserve a fix. The problem with the most votes wins the prize shown on the contest page for that month.</p>
+                <p>The Sirpi Open, the Stupid Problem Prize (the “contest”), is run by Beyondlogik (“we”, “us”) on beyondlogik.com/sirpi. Each month, people post the silly, everyday problems that we all keep creating together, and vote for the ones that deserve a fix. The problem with the most votes wins the prize shown on the contest page for that month.</p>
                 <p>Taking part is free. You do not need to buy anything to post, vote or win.</p>
               </section>
 
@@ -198,7 +198,7 @@ export default async function Page() {
                 <ul>
                   <li>We use Google sign-in. We keep your name, email address, Google photo and the avatar you make, so that you can take part and so that we can contact you about the contest.</li>
                   <li>In public we show only your first name, the first letter of your last name, and your avatar or Google photo. We never show your email address.</li>
-                  <li>We use your email address only for the contest: to contact winners and people who sent solutions. We do not sell it or share it for advertising.</li>
+                  <li>We use your email address only for the contest. We email you about your own part in it (votes on your problems, milestones, winning, solutions) and, only if you say yes, reminders and news. Every email has an unsubscribe link, and you can change your choices in <a href="/sirpi/email">Email settings</a>. We do not sell your address or share it for advertising.</li>
                   <li>To count visitors, we use an anonymous code that changes every day, without cookies. It cannot be used to follow you across days.</li>
                   <li>To have your account, posts or votes removed, write to us at the address below.</li>
                 </ul>
@@ -227,7 +227,7 @@ export default async function Page() {
               </section>
             </article>
           </div>
-          <p className="sp-terms__back"><a className="sp-btn" href="/studio#sp-contest">Back to the contest</a></p>
+          <p className="sp-terms__back"><a className="sp-btn" href="/sirpi#sp-contest">Back to the contest</a></p>
         </main>
         <div className="sp-site-footer"><Footer base="/" {...sirpiFooter} /></div>
       </div>

@@ -55,7 +55,7 @@ biggest step for people searching the name: it puts Beyondlogik, with map, phone
 
 ### 4. Make every profile point back to the site
 - Instagram (`beyond.logik`) and LinkedIn: website field `https://www.beyondlogik.com`, name written exactly
-  "Beyondlogik". Sirpi's Instagram and YouTube: `https://www.beyondlogik.com/studio`.
+  "Beyondlogik". Sirpi's Instagram and YouTube: `https://www.beyondlogik.com/sirpi`.
 - The team's LinkedIn profiles: list Beyondlogik as the employer (the company page, not plain text).
 - Other places worth a listing with a link back: Crunchbase, Clutch or GoodFirms, JustDial, Product Hunt (for a
   product launch), college and partner websites from your industry–academia work, any news coverage.

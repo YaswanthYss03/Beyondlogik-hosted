@@ -1,6 +1,7 @@
 /**
  * People who signed in (server only): the `users` collection, shared by Insights, the Sirpi contest and the admin.
- *   users { _id: Firebase uid, email, name, picture (Google photo), avatar?: { cfg, v }, createdAt, lastLoginAt }
+ *   users { _id: Firebase uid, email, name, picture (Google photo), avatar?: { cfg, v }, createdAt, lastLoginAt,
+ *           lastActiveAt (sign-in, signed-in visit, post, vote or solution), mail?: UserMail (Sirpi emails, lib/server/mail) }
  * A person's avatar (lib/avatar.ts) replaces their Google photo everywhere they appear: the session's picture becomes
  * /api/avatar/<uid>?v=<version>, and their existing problems and comments are pointed at it when they save it.
  */
@@ -8,10 +9,19 @@ import { getDb, hasDb } from './db';
 import { HttpError } from './http';
 import { avatarUrl, randomAvatar, sanitizeAvatar, type AvatarConfig } from '@/lib/avatar';
 
+export interface UserMail {
+  /** emails about their own problems (votes, milestones, winning, fixes): on unless turned off */ activity?: boolean;
+  /** reminders and news: only when they said yes (undefined = not asked yet) */ news?: boolean;
+  newsAt?: Date;
+  /** their time zone, so emails arrive between 8:00 and 21:00 where they are */ tz?: string;
+  bounces?: number;
+  /** the address bounced twice, or they marked an email as spam: nothing more is sent */ stopped?: 'bounce' | 'complaint';
+  welcomedAt?: Date;
+}
 export interface UserDoc {
   _id: string; email: string; name: string; picture: string | null;
   avatar?: { cfg: AvatarConfig; v: number };
-  createdAt: Date; lastLoginAt: Date;
+  createdAt: Date; lastLoginAt: Date; lastActiveAt?: Date; mail?: UserMail;
 }
 
 const users = async () => (await getDb()).collection<UserDoc>('users');
@@ -33,10 +43,17 @@ export async function upsertUser(u: { uid: string; email: string; name: string; 
   const now = new Date();
   const doc = await (await users()).findOneAndUpdate(
     { _id: u.uid },
-    { $set: { email: u.email, name: u.name, picture: u.picture, lastLoginAt: now }, $setOnInsert: { createdAt: now } },
+    { $set: { email: u.email, name: u.name, picture: u.picture, lastLoginAt: now, lastActiveAt: now }, $setOnInsert: { createdAt: now } },
     { upsert: true, returnDocument: 'after', projection: { avatar: 1, picture: 1 } },
   );
   return doc ? pictureOf(doc) : u.picture;
+}
+
+/** they did something (visit while signed in, post, vote, solution): for the "we miss you" emails. Never throws. */
+export async function touchActive(uid: string) {
+  if (!hasDb()) return;
+  try { await (await users()).updateOne({ _id: uid }, { $max: { lastActiveAt: new Date() } }); }
+  catch (e) { console.error('[users] activity not recorded', (e as Error).message); }
 }
 
 export async function avatarFor(uid: string) {

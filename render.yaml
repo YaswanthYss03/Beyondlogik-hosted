@@ -51,6 +51,23 @@ services:
       - key: NEXT_PUBLIC_CLARITY_ID
         value: zm4hvlwoil
       # search engine ownership checks (SEO-SETUP.md): the content="…" code from each site's "HTML tag" method
+      # Sirpi emails (EMAIL-SETUP.md): Brevo SMTP, the scheduler's and the bounce webhook's secrets
+      - key: SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        value: Sirpi <sirpi@beyondlogik.com>
+      - key: MAIL_REPLY_TO
+        value: sirpi@beyondlogik.com
+      - key: CRON_SECRET
+        sync: false
+      - key: MAIL_WEBHOOK_SECRET
+        sync: false
       - key: GOOGLE_SITE_VERIFICATION
         sync: false
       - key: BING_SITE_VERIFICATION

@@ -21,6 +21,6 @@ export const TOOLS: AgentTool[] = [
     description: 'Problems posted to the Sirpi Stupid Problem Prize (a monthly contest where people post everyday problems and vote; Beyondlogik builds a fix for the winner), ranked by votes, with the contest\'s dates and prize.',
     inputSchema: { type: 'object', properties: { month: { type: 'string', pattern: '^\\d{4}-\\d{2}$', description: 'Month as YYYY-MM (default: this month)' }, limit: { type: 'integer', minimum: 1, maximum: 50, description: 'How many (default 10)' } }, additionalProperties: false } },
   { name: 'get_page', title: 'Read a page',
-    description: 'Any page of beyondlogik.com as Markdown, by its path, e.g. "/", "/products", "/services", "/about-us", "/studio", "/privacy-policy".',
+    description: 'Any page of beyondlogik.com as Markdown, by its path, e.g. "/", "/products", "/services", "/about-us", "/sirpi", "/privacy-policy".',
     inputSchema: { type: 'object', properties: { path: { type: 'string', description: 'The page path, starting with /' } }, required: ['path'], additionalProperties: false } },
 ];

@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { showPrize, type Prize } from '@/lib/sirpi/prize';
 
 /**
- * Runs /studio/prize-preview: the real countdown and prize card. The admin page that frames it sends the prize being
+ * Runs /sirpi/prize-preview: the real countdown and prize card. The admin page that frames it sends the prize being
  * edited ({ type: 'sirpi-prize', prize }); only messages from this site are accepted.
  */
 export default function PrizePreview({ initial, closesAt, postingClosesAt, monthLabel, stats }: { initial: Prize; closesAt: string; postingClosesAt: string; monthLabel: string; stats: { problems: number; votes: number } }) {
@@ -18,7 +18,7 @@ export default function PrizePreview({ initial, closesAt, postingClosesAt, month
     $('#sp-statProblemsW').textContent = stats.problems === 1 ? 'problem' : 'problems';
     $('#sp-statVotesW').textContent = stats.votes === 1 ? 'vote' : 'votes';
     const clock = Array.from(root.querySelectorAll('#sp-clock b')) as HTMLElement[];
-    const tick = () => { // as on /studio: to noon on the last day while posting is open, then to midnight (the winner)
+    const tick = () => { // as on /sirpi: to noon on the last day while posting is open, then to midnight (the winner)
       const posting = Date.now() < Date.parse(postingClosesAt);
       $('#sp-clockLabel').textContent = posting ? 'Posting closes in' : 'Winner announced in';
       $('#sp-clockWhen').textContent = `${local(posting ? postingClosesAt : closesAt)}, your time`;

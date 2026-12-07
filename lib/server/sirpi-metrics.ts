@@ -12,7 +12,7 @@ import { ObjectId } from 'mongodb';
 import { getDb, hasDb } from './db';
 import { HttpError } from './http';
 import { closesAt, monthLabel, monthNow, winnersList } from './sirpi';
-import { pictureOf, type UserDoc } from './users';
+import { pictureOf, touchActive, type UserDoc } from './users';
 import { pendingSolutions, solutionCounts } from './sirpi-solutions';
 
 const TZ = () => process.env.CONTEST_TZ || 'Asia/Kolkata';
@@ -64,6 +64,7 @@ export async function recordVisit(h: { ip: string; ua: string }, uid?: string | 
     visitIdx ??= c.createIndexes([{ key: { day: 1 }, name: 'day' }, { key: { at: 1 }, name: 'ttl', expireAfterSeconds: 400 * 86400 }]).catch(() => { visitIdx = null; });
     const { day, id } = v;
     await c.updateOne({ _id: `${day}:${id}` }, { $setOnInsert: { day, at: new Date() }, ...(uid ? { $set: { uid } } : {}) }, { upsert: true });
+    if (uid) await touchActive(uid);
   } catch (e) { console.error('[sirpi] visit not recorded', (e as Error).message); }
 }
 export const visitHeaders = (req: Request) => ({

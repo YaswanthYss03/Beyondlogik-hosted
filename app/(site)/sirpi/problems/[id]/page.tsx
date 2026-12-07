@@ -1,4 +1,4 @@
-// /studio/problems/<id> — one problem of the Stupid Problem Prize: where it stands, who posted it, voting and sharing,
+// /sirpi/problems/<id> — one problem of the Stupid Problem Prize: where it stands, who posted it, voting and sharing,
 // and more from its month and its author. Hidden or deleted problems are not found.
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     title: `“${t}” · Sirpi Stupid Problem Prize`,
     description: `${d.item.votes} ${d.item.votes === 1 ? 'vote' : 'votes'} in the ${d.monthLabel} Stupid Problem Prize. Vote for it, or post your own: we build a fix for the winner.`,
-    path: `/studio/problems/${d.item.id}`,
+    path: `/sirpi/problems/${d.item.id}`,
     image: '/brand/og-sirpi.png',
   });
 }
@@ -57,7 +57,7 @@ export default async function Page({ params }: Props) {
       <SirpiNav />
       <div className="bl-sirpi sp-pp">
         <main className="sp-pp__main sp-pd sp-paper">
-          <a className="sp-pp__back sp-mono" href={`/studio/problems${monthQs}`}>← All problems, {d.monthLabel}</a>
+          <a className="sp-pp__back sp-mono" href={`/sirpi/problems${monthQs}`}>← All problems, {d.monthLabel}</a>
           <article className={`sp-pd__card${d.won ? ' sp-is-winner' : ''}`}>
             <div className="sp-pd__meta sp-mono">
               {d.won ? <span className="sp-pp__badge">Winner · {d.monthLabel}</span> : <span className="sp-pd__rank">{ordinal(d.rank)} of {d.total}{d.open ? ' this month' : ` in ${d.monthLabel}`}</span>}
@@ -96,22 +96,22 @@ export default async function Page({ params }: Props) {
               <section>
                 <h2 className="sp-mono">Top of {d.monthLabel}</h2>
                 <ol className="sp-pd__list">
-                  {d.around.map((p) => <li key={p.id}><a href={`/studio/problems/${p.id}`}>{p.text}</a><span className="sp-mono">{p.votes} {p.votes === 1 ? 'vote' : 'votes'} · {p.author.name}</span></li>)}
+                  {d.around.map((p) => <li key={p.id}><a href={`/sirpi/problems/${p.id}`}>{p.text}</a><span className="sp-mono">{p.votes} {p.votes === 1 ? 'vote' : 'votes'} · {p.author.name}</span></li>)}
                 </ol>
-                <a className="sp-pp__back sp-mono" href={`/studio/problems${monthQs}`}>See all {d.total} →</a>
+                <a className="sp-pp__back sp-mono" href={`/sirpi/problems${monthQs}`}>See all {d.total} →</a>
               </section>
             )}
             {d.byAuthor.length > 0 && (
               <section>
                 <h2 className="sp-mono">More from {it.author.name}</h2>
                 <ol className="sp-pd__list">
-                  {d.byAuthor.map((p) => <li key={p.id}><a href={`/studio/problems/${p.id}`}>{p.text}</a><span className="sp-mono">{p.votes} {p.votes === 1 ? 'vote' : 'votes'} · {p.monthLabel}</span></li>)}
+                  {d.byAuthor.map((p) => <li key={p.id}><a href={`/sirpi/problems/${p.id}`}>{p.text}</a><span className="sp-mono">{p.votes} {p.votes === 1 ? 'vote' : 'votes'} · {p.monthLabel}</span></li>)}
                 </ol>
               </section>
             )}
           </div>
-          {d.phase === 'posting' && <p className="sp-pd__cta">Got a stupider one? <a className="sp-btn" href="/studio#sp-contest">Post your problem</a></p>}
-          <p className="sp-pd__terms"><a href="/studio/terms">Contest terms &amp; conditions</a></p>
+          {d.phase === 'posting' && <p className="sp-pd__cta">Got a stupider one? <a className="sp-btn" href="/sirpi#sp-contest">Post your problem</a></p>}
+          <p className="sp-pd__terms"><a href="/sirpi/terms">Contest terms &amp; conditions</a></p>
         </main>
         <div className="sp-site-footer"><Footer base="/" {...sirpiFooter} /></div>
       </div>

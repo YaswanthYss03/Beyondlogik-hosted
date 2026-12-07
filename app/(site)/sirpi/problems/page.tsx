@@ -1,5 +1,5 @@
-// /studio/problems — every problem of the Stupid Problem Prize, month by month (replaces the old "all problems" pop-up
-// on /studio). Rendered on the server for a fast first view and search engines; sorting, search, more and voting in
+// /sirpi/problems — every problem of the Stupid Problem Prize, month by month (replaces the old "all problems" pop-up
+// on /sirpi). Rendered on the server for a fast first view and search engines; sorting, search, more and voting in
 // components/sirpi/ProblemsBoard.tsx.
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
@@ -21,7 +21,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   return pageMeta({
     title: `All problems, ${monthLabel(month)} · Sirpi Stupid Problem Prize | Beyondlogik`,
     description: 'Every stupid problem posted to the Sirpi Stupid Problem Prize this month. Vote for the ones that make you sigh the loudest: we build a fix for the winner.',
-    path: `/studio/problems${month === monthNow() ? '' : `?month=${month}`}`,
+    path: `/sirpi/problems${month === monthNow() ? '' : `?month=${month}`}`,
     image: '/brand/og-sirpi.png',
   });
 }
@@ -47,7 +47,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       <SirpiNav />
       <div className="bl-sirpi sp-pp">
         <main className="sp-pp__main sp-paper">
-          <a className="sp-pp__back sp-mono" href="/studio#sp-contest">← The Stupid Problem Prize</a>
+          <a className="sp-pp__back sp-mono" href="/sirpi#sp-contest">← The Stupid Problem Prize</a>
           <header className="sp-pp__mast">
             <p className="sp-reg__dateline sp-mono">
               <span>Sirpi Open</span>
@@ -66,7 +66,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
                     <dd>{phase === 'posting' ? `${noon}, 12:00 noon IST` : phase === 'voting' ? 'Midnight tonight, IST' : 'Closed'}</dd>
                   </div>
                 </dl>
-                {phase === 'posting' && <a className="sp-btn sp-pp__post" href="/studio#sp-contest">Post a problem</a>}
+                {phase === 'posting' && <a className="sp-btn sp-pp__post" href="/sirpi#sp-contest">Post a problem</a>}
               </div>
             </div>
           </header>
@@ -74,7 +74,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
             <ProblemsBoard month={month} open={open} winnerId={settings?.winners[month] || null} initial={{ items: page.items, more: page.more, stats: page.stats }}
               sort={sort} q={q} months={months.map((m) => ({ month: m, label: monthLabel(m) }))} />
           ) : <p className="sp-pp__empty">The contest is offline right now. Please check back soon.</p>}
-          <p className="sp-pd__terms"><a href="/studio/terms">Contest terms &amp; conditions</a></p>
+          <p className="sp-pd__terms"><a href="/sirpi/terms">Contest terms &amp; conditions</a></p>
         </main>
         <div className="sp-site-footer"><Footer base="/" {...sirpiFooter} /></div>
       </div>

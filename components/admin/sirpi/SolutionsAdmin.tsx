@@ -18,7 +18,7 @@ const mail = (x: S, staged: boolean) => {
   const first = x.author.split(/\s+/)[0];
   const subject = staged ? `Your solution “${x.title}” is now on Sirpi` : `About your solution “${x.title}” for the Sirpi contest`;
   const body = staged
-    ? `Hi ${first},\n\nThank you for building “${x.title}” for the problem “${x.problemText}”. We have staged it on the Sirpi contest page, with your credit: https://www.beyondlogik.com/studio/problems/${x.problemId}\n\nThe Beyondlogik team`
+    ? `Hi ${first},\n\nThank you for building “${x.title}” for the problem “${x.problemText}”. We have staged it on the Sirpi contest page, with your credit: https://www.beyondlogik.com/sirpi/problems/${x.problemId}\n\nThe Beyondlogik team`
     : `Hi ${first},\n\nThank you for sending “${x.title}” for the problem “${x.problemText}”.\n\n\n\nThe Beyondlogik team`;
   return `mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
@@ -45,7 +45,7 @@ export default function SolutionsAdmin() {
     <div className="adm-page">
       <div className="adm-page-head">
         <div><h1>Solutions</h1><p className="adm-sub">Fixes people built for contest problems. Stage only the ones that truly solve the problem.</p></div>
-        <div className="adm-row"><a className="adm-btn ghost" href="/studio#sp-contest" target="_blank" rel="noopener">View on site</a></div>
+        <div className="adm-row"><a className="adm-btn ghost" href="/sirpi#sp-contest" target="_blank" rel="noopener">View on site</a></div>
       </div>
       <div className="adm-filterbar">
         <Seg label="Show" value={show} onChange={setShow} small={false} options={[
@@ -63,7 +63,7 @@ export default function SolutionsAdmin() {
                 <span className={`adm-pill ${x.status === 'staged' ? 'is-published' : x.status === 'pending' ? 'is-scheduled' : 'is-draft'}`}>{LABEL[x.status]}</span>
                 <span className="adm-muted">sent {timeAgo(x.createdAt)}{x.reviewedAt && x.status !== 'pending' ? ` · reviewed ${timeAgo(x.reviewedAt)}` : ''}</span>
               </div>
-              <p className="adm-solution-for">For <a href={`/studio/problems/${x.problemId}`} target="_blank" rel="noopener">“{x.problemText}”</a> <span className="adm-muted">· {x.monthLabel}</span></p>
+              <p className="adm-solution-for">For <a href={`/sirpi/problems/${x.problemId}`} target="_blank" rel="noopener">“{x.problemText}”</a> <span className="adm-muted">· {x.monthLabel}</span></p>
               <h2>{x.title}</h2>
               <p className="adm-solution-sum">{x.summary}</p>
               <p><a href={x.url} target="_blank" rel="noopener noreferrer nofollow" className="adm-solution-url">{x.url}</a></p>

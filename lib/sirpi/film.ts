@@ -1,5 +1,5 @@
 /**
- * Sirpi (/studio) — layer 1 and the page-level motion.
+ * Sirpi (/sirpi) — layer 1 and the page-level motion.
  *  film     – 1185 frames (parts 1–5 of the film, public/sirpi/frames/{d,m}) scrubbed by scroll on a fixed canvas.
  *             Frames load progressively (opening seconds, then a coarse pass over the whole film, then finer passes).
  *             Only frames listed in ./frames.ts are requested (run tools/sirpi-frames.mjs after adding frames). Where a frame
@@ -20,6 +20,7 @@
 import Lenis from '@studio-freight/lenis';
 import { TAMIL_SIRPI, TAMIL_SIRPI_GLYPHS } from './tamil';
 import { FRAME_SETS } from './frames';
+import { isContestHash } from './promo';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
@@ -136,9 +137,14 @@ export function initFilm(ctx: Ctx) {
   /* ── loader: hold scrolling until the opening frames and a coarse pass are in ── */
   const html = document.documentElement;
   const prevOverflow = html.style.overflow;
-  html.style.overflow = 'hidden';
-  if (lenis) lenis.stop();
-  let released = false;
+  // arriving to post or vote (a #sp-contest / #sp-write link): no loading screen, the page is usable at once
+  const direct = isContestHash(location.hash);
+  if (direct) loader.classList.add('sp-is-done');
+  else {
+    html.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
+  }
+  let released = direct;
   const release = () => {
     if (released) return;
     released = true;
@@ -237,7 +243,9 @@ export function initFilm(ctx: Ctx) {
   /** can frame i be drawn right now without decoding on the main thread? */
   const drawable = (i: number) => (BITMAPS ? !!bitmaps[i] : !!ready[i]);
   const source = (i: number): CanvasImageSource => (BITMAPS ? bitmaps[i]! : frames[i]);
-  for (let k = 0; k < 8; k++) loadNext();
+  const startLoading = () => { for (let k = 0; k < 8; k++) loadNext(); };
+  if (direct) later(startLoading, 2500); // let the contest come in first
+  else startLoading();
   later(release, 15000); // never hold the page hostage on a slow network
 
   const prevReady = (i: number) => { for (let k = Math.min(i, FRAME_COUNT - 1); k >= 0; k--) if (drawable(k)) return k; return -1; };

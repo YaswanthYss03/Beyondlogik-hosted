@@ -15,7 +15,7 @@ import './studio.css';
 export const metadata: Metadata = pageMeta({
   title: 'Sirpi Studio by Beyondlogik — the one who carves',
   description: 'Sirpi (சிற்பி, “the one who carves”) is the Beyondlogik studio: Yali, our own LLM; Muse; Saalai; small tools; and the monthly Stupid Problem Prize.',
-  path: '/studio',
+  path: '/sirpi',
   image: '/brand/og-sirpi.png',
 });
 
@@ -31,7 +31,7 @@ const arabic = Noto_Sans_Arabic({ subsets: ['arabic'], weight: 'variable', varia
 const fontVars = [tamil, deva, telugu, malayalam, kannada, bengali, arabic].map((f) => f.variable).join(' ');
 
 /**
- * /studio — Sirpi, the Beyondlogik studio.
+ * /sirpi — Sirpi, the Beyondlogik studio.
  * Layer 1: a 1185-frame film (parts 1–5) scrubbed by scroll, with story beats; it leaves faster than layer 2 arrives (parallax).
  * Layer 2: intro → products (image showcase) → signature pen → monthly contest → CTA.
  * Then the "We are all Sirpi" background layer is revealed, followed by the site footer.
@@ -40,9 +40,11 @@ const fontVars = [tamil, deva, telugu, malayalam, kannada, bengali, arabic].map(
 export default function Page() {
   return (
     <>
-    <PageLd meta={metadata} path="/studio" extra={{ about: { '@id': SIRPI_ID } }} />
+    <PageLd meta={metadata} path="/sirpi" extra={{ about: { '@id': SIRPI_ID } }} />
     <SirpiNav />
     <div className={`bl-sirpi ${fontVars}`}>
+      {/* the contest is far below the film: a way straight to it, until the form is reached (lib/sirpi/contest.ts) */}
+      <a className="sp-fab" id="sp-fab" href="#sp-write">Post your problem <span aria-hidden="true">↓</span></a>
       {/* Loader */}
       <div className="sp-loader" id="sp-loader" aria-hidden="true">
         <div className="sp-loader__word">சிற்பி</div>
@@ -228,7 +230,7 @@ export default function Page() {
         {/* CONTEST — the monthly Stupid Problem Prize, set as a register: the month's masthead and countdown, the four
             rules, then the prize and the form (left) beside the latest winner, your ballot and the leaderboard (right).
             Phones: one column (prize, winner, leaderboard, form). Data and votes: /api/sirpi (MongoDB); sign-in: the
-            site-wide Google sign-in; filled in by lib/sirpi/contest.ts. Full rules: /studio/terms. */}
+            site-wide Google sign-in; filled in by lib/sirpi/contest.ts. Full rules: /sirpi/terms. */}
         <section className="sp-reg sp-paper" id="sp-contest" aria-labelledby="sp-regTitle">
           <div className="sp-reg__wrap">
             <header className="sp-reg__mast">
@@ -253,13 +255,13 @@ export default function Page() {
               <li><span className="sp-reg__n">03</span><h3>Win</h3><p>At midnight on the last day the problem with the most votes wins, and we email the winner about the prize.</p></li>
               <li><span className="sp-reg__n">04</span><h3>Build</h3><p>Build a fix for any problem and send it in. The best ones are staged here, with your name.</p></li>
             </ol>
-            <p className="sp-reg__terms"><a href="/studio/terms">Contest terms &amp; conditions</a></p>
+            <p className="sp-reg__terms"><a href="/sirpi/terms">Contest terms &amp; conditions</a></p>
 
             <div className="sp-reg__grid">
               <div className="sp-reg__col sp-reg__col--side">
                 <PrizeCard />
 
-                <div className="sp-reg__write">
+                <div className="sp-reg__write" id="sp-write">
                   <h3 className="sp-reg__h sp-mono">Write it down</h3>
                   <div className="sp-account" id="sp-account" aria-live="polite"></div>
                   <form className="sp-entry" id="sp-entryForm">
@@ -276,14 +278,14 @@ export default function Page() {
                       <button className="sp-entry__post" type="submit">Post it</button>
                     </div>
                     <p className="sp-entry__note sp-mono" id="sp-entryNote">Sign in with Google to post · up to 20 problems a month</p>
-                    <p className="sp-entry__agree">By posting you agree to the <a href="/studio/terms">contest terms</a>.</p>
+                    <p className="sp-entry__agree">By posting you agree to the <a href="/sirpi/terms">contest terms</a>.</p>
                   </form>
                 </div>
               </div>
 
               <div className="sp-reg__col sp-reg__col--main">
                 {/* the latest winner (announced at midnight on the last day) */}
-                <a className="sp-winner" id="sp-lastWinner" hidden href="/studio/problems">
+                <a className="sp-winner" id="sp-lastWinner" hidden href="/sirpi/problems">
                   <span className="sp-winner__stamp sp-mono" id="sp-lastWinnerTag">Winner</span>
                   <span className="sp-winner__text" id="sp-lastWinnerText"></span>
                   <span className="sp-winner__by sp-mono" id="sp-lastWinnerBy"></span>
@@ -297,7 +299,7 @@ export default function Page() {
                   {/* the signed-in person's votes this month, and the extra vote for sharing */}
                   <div className="sp-votesbar" id="sp-votesBar" hidden></div>
                   <ol className="sp-board" id="sp-board"></ol>
-                  <a className="sp-reg__all" id="sp-allBtn" href="/studio/problems"><span>See all problems and vote <span id="sp-allCount"></span></span><span aria-hidden="true">→</span></a>
+                  <a className="sp-reg__all" id="sp-allBtn" href="/sirpi/problems"><span>See all problems and vote <span id="sp-allCount"></span></span><span aria-hidden="true">→</span></a>
                 </div>
               </div>
             </div>
@@ -316,8 +318,10 @@ export default function Page() {
           <dialog className="sp-dialog sp-login" id="sp-login" aria-labelledby="sp-loginTitle">
             <button type="button" className="sp-dialog__x" data-close aria-label="Close">×</button>
             <h3 id="sp-loginTitle">Sign in to <span id="sp-loginWhy">vote</span></h3>
-            <p className="sp-login__lede">One Google account per person. Only your first name, last initial and your photo (or the avatar you make) appear next to what you post. <a href="/studio/terms">Contest terms</a></p>
+            <p className="sp-login__lede">One Google account per person. Only your first name, last initial and your photo (or the avatar you make) appear next to what you post. <a href="/sirpi/terms">Contest terms</a></p>
+            <label className="sp-login__news"><input type="checkbox" id="sp-loginNews" /><span>Also email me reminders: new contests, the last day, and news.</span></label>
             <div className="sp-login__google" id="sp-gbtn"></div>
+            <p className="sp-login__fine">We email you when your own problems get votes or win. Change any email in <a href="/sirpi/email">Email settings</a>.</p>
             <p className="sp-login__msg sp-mono" id="sp-loginMsg" role="status"></p>
           </dialog>
           <div className="sp-toast" id="sp-toast" role="status" aria-live="polite"></div>

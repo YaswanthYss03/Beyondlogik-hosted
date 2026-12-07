@@ -1,6 +1,6 @@
-/* /studio/problems, a problem's page (/studio/problems/<id>) and the contest terms (terms.css): the contest's register
+/* /sirpi/problems, a problem's page (/sirpi/problems/<id>) and the contest terms (terms.css): the contest's register
    look on a page of its own. The look (colours, register rows, ballot boxes, account line, dialog, toasts) is .sp-paper
-   in studio.css, shared with the contest on /studio; this file lays out the pages. */
+   in studio.css, shared with the contest on /sirpi; this file lays out the pages. */
 .bl-sirpi.sp-pp { min-height: 100vh; background: #fff; }
 .bl-sirpi .sp-pp__main { max-width: 1120px; margin: 0 auto; padding: clamp(118px, 15vh, 160px) var(--pad) clamp(80px, 12vh, 130px); }
 .bl-sirpi .sp-pp__back { display: inline-flex; align-items: center; min-height: 40px; color: var(--mute); transition: color 0.2s; }

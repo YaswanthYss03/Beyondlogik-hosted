@@ -19,7 +19,7 @@ const mailWinner = (to: string, name: string, month: string, problem: string, pr
   const subject = `You won the Sirpi Stupid Problem Prize for ${month}!`;
   const body = `Hi ${first},\n\nCongratulations! Your problem\n\n“${problem}”\n\ngot the most votes in the ${month} Stupid Problem Prize on Sirpi, and you have won ${prizeText(prize)}.\n\n`
     + `Please reply to this email within 14 days, and we will arrange to ${prize?.type === 'goody' ? 'deliver it to you' : 'send it to you'}.\n\n`
-    + `Thank you for taking part. The contest terms: https://www.beyondlogik.com/studio/terms\n\nThe Beyondlogik team`;
+    + `Thank you for taking part. The contest terms: https://www.beyondlogik.com/sirpi/terms\n\nThe Beyondlogik team`;
   return `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 type Detail = {
@@ -89,7 +89,7 @@ export default function ProblemsAdmin() {
         <div><h1>Problems</h1><p className="adm-sub">{d.monthLabel}{d.month === d.current ? ' · running now' : ' · closed'} · {nf(d.stats.problems)} problems · {nf(d.stats.votes)} votes{hidden ? ` · ${hidden} hidden` : ''}</p></div>
         <div className="adm-row">
           <select value={d.month} onChange={(e) => load(e.target.value)} aria-label="Month" style={{ width: 'auto' }}>{d.months.map((m) => <option key={m.month} value={m.month}>{m.label}</option>)}</select>
-          <a className="adm-btn ghost" href={`/studio/problems${d.month === d.current ? '' : `?month=${d.month}`}`} target="_blank" rel="noopener">View on site</a>
+          <a className="adm-btn ghost" href={`/sirpi/problems${d.month === d.current ? '' : `?month=${d.month}`}`} target="_blank" rel="noopener">View on site</a>
         </div>
       </div>
 
@@ -103,7 +103,12 @@ export default function ProblemsAdmin() {
               <button type="button" className="adm-link" onClick={() => setWinner(null)} style={{ marginLeft: 12 }}>Clear</button></p>
             <div className="adm-row">
               {winner.email
-                ? <a className="adm-btn" href={mailWinner(winner.email, winner.author, d.monthLabel, winner.text, log?.prize ?? null)}>Email the winner</a>
+                ? <>
+                  {/* the automatic winner is emailed by itself; this is for a winner picked by hand (never twice) */}
+                  <button type="button" className="adm-btn" onClick={() => api<{ sent: boolean }>('/api/admin/sirpi/mail', { body: { action: 'winner', month: d.month } })
+                    .then((r) => toast(r.sent ? 'Winner email sent' : 'Winner email queued')).catch((e) => toast(e.message, 'error'))}>Send the winner email</button>
+                  <a className="adm-btn ghost" href={mailWinner(winner.email, winner.author, d.monthLabel, winner.text, log?.prize ?? null)}>Write your own</a>
+                </>
                 : <span className="adm-muted">No email on record for this person.</span>}
               {winner.email && <span className="adm-muted">{winner.email}</span>}
             </div>
@@ -155,7 +160,7 @@ export default function ProblemsAdmin() {
 
       {open && (
         <Modal title="Problem" wide onClose={() => setOpen(null)} footer={<>
-          {open.status === 'visible' && <a className="adm-btn ghost" href={`/studio/problems/${open.id}`} target="_blank" rel="noopener">Open public page</a>}
+          {open.status === 'visible' && <a className="adm-btn ghost" href={`/sirpi/problems/${open.id}`} target="_blank" rel="noopener">Open public page</a>}
           <span className="adm-sp" />
           <button type="button" className="adm-btn ghost" onClick={() => setStatus(open.id, open.status === 'visible' ? 'hidden' : 'visible')}>{open.status === 'visible' ? 'Hide' : 'Show'}</button>
           <button type="button" className="adm-btn" onClick={() => setWinner(open.winner ? null : (d.problems.find((p) => p.id === open.id) || null))}>{open.winner ? 'Unmark winner' : 'Mark as the winner'}</button>

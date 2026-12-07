@@ -100,7 +100,7 @@ export default function UserDetail({ uid }: { uid: string }) {
                     <td><b>{nf(p.votes)}</b></td>
                     <td>{p.rank ? <>#{p.rank} <small className="adm-muted">of {p.of}</small></> : '—'}</td>
                     <td><span className={`adm-pill is-${p.status === 'visible' ? 'published' : 'draft'}`}>{p.status === 'visible' ? 'Visible' : 'Hidden'}</span></td>
-                    <td className="adm-actions">{p.status === 'visible' && <a href={`/studio/problems/${p.id}`} target="_blank" rel="noopener">View</a>}<a href={`/admin/sirpi/problems?month=${p.month}&open=${p.id}`}>Manage</a></td>
+                    <td className="adm-actions">{p.status === 'visible' && <a href={`/sirpi/problems/${p.id}`} target="_blank" rel="noopener">View</a>}<a href={`/admin/sirpi/problems?month=${p.month}&open=${p.id}`}>Manage</a></td>
                   </tr>
                 ))}
               </tbody>

@@ -1,7 +1,7 @@
 'use client';
 /**
  * Admin · Sirpi prize and rules. Right under the prize form, a live preview of the contest band on the Sirpi page
- * (/studio/prize-preview in a frame: the same countdown, prize card and prize code), updated as you type or upload, before saving.
+ * (/sirpi/prize-preview in a frame: the same countdown, prize card and prize code), updated as you type or upload, before saving.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/firebase-client';
@@ -10,7 +10,7 @@ import { MediaLibrary } from '../insights/MarkdownEditor';
 import { Modal, UploadButton, toast } from '../ui';
 import { Seg } from './charts';
 
-type Settings = { prizeType: 'cash' | 'goody'; cashAmount: number | null; goody: { name: string; image: string }; prize?: string; postLimit: number; voteLimit: number; shareBonus: number };
+type Settings = { prizeType: 'cash' | 'goody'; cashAmount: number | null; goody: { name: string; image: string }; prize?: string; postLimit: number; voteLimit: number; shareBonus: number; promo?: boolean };
 type Rules = { postLimit: number; voteLimit: number; shareBonus: number };
 type Prize = null | { type: 'cash'; label: string } | { type: 'goody'; name: string; image: string };
 const VIEWPORT = { desktop: { w: 1440, h: 900 }, phone: { w: 390, h: 600 } };
@@ -46,7 +46,7 @@ function LivePreview({ prize }: { prize: Prize }) {
       <div ref={box} className="adm-preview-stage" style={{ height: width ? vp.h * scale + (device === 'phone' ? 24 : 0) : 300 }}>
         {width > 0 && (
           <div className={`adm-preview-device is-${device}`} style={{ width: vp.w * scale, height: vp.h * scale }}>
-            <iframe ref={frame} key={device} src={`/studio/prize-preview${device === 'phone' ? '?device=phone' : ''}`} title="Preview of the prize on the Sirpi page"
+            <iframe ref={frame} key={device} src={`/sirpi/prize-preview${device === 'phone' ? '?device=phone' : ''}`} title="Preview of the prize on the Sirpi page"
               style={{ width: vp.w, height: vp.h, transform: `scale(${scale})` }} onLoad={send} />
           </div>
         )}
@@ -87,7 +87,7 @@ export default function PrizeAdmin() {
     <div className="adm-page">
       <div className="adm-page-head">
         <div><h1>Prize &amp; rules</h1><p className="adm-sub">What this month’s winner gets, shown in the contest on the Sirpi page.</p></div>
-        <div className="adm-row"><a className="adm-btn ghost" href="/studio#sp-contest" target="_blank" rel="noopener">View on site</a></div>
+        <div className="adm-row"><a className="adm-btn ghost" href="/sirpi#sp-contest" target="_blank" rel="noopener">View on site</a></div>
       </div>
 
       <section className="adm-card">
@@ -133,8 +133,16 @@ export default function PrizeAdmin() {
       {library && <Modal title="Uploaded goody images" wide onClose={() => setLibrary(false)}><MediaLibrary module="sirpi" onPick={(u) => { setGoodyImage(u); setLibrary(false); }} /></Modal>}
 
       <section className="adm-card">
+        <h2>Home page popup</h2>
+        <label className="adm-switch" style={{ marginTop: 12 }}>
+          <input type="checkbox" checked={s.promo !== false} disabled={busy} onChange={(e) => save({ promo: e.target.checked }, e.target.checked ? 'Popup on' : 'Popup off')} />
+          <span>Show the Sirpi popup on the home page<small>Once a month per visitor, after they have looked around. See it now: <a href="/?sirpi-popup" target="_blank" rel="noopener">preview</a>.</small></span>
+        </label>
+      </section>
+
+      <section className="adm-card">
         <h2>Rules</h2>
-        <p className="adm-sub">Per person, per month. The contest page and the <a href="/studio/terms" target="_blank" rel="noopener">terms</a> show these numbers.</p>
+        <p className="adm-sub">Per person, per month. The contest page and the <a href="/sirpi/terms" target="_blank" rel="noopener">terms</a> show these numbers.</p>
         <div className="adm-row" style={{ alignItems: 'flex-end' }}>
           <label className="adm-field" style={{ width: 200 }}><span>Problems they can post</span><input type="number" min={1} max={50} value={rules.postLimit} onChange={(e) => setRules({ ...rules, postLimit: +e.target.value })} /></label>
           <label className="adm-field" style={{ width: 200 }}><span>Votes they can cast</span><input type="number" min={1} max={50} value={rules.voteLimit} onChange={(e) => setRules({ ...rules, voteLimit: +e.target.value })} /></label>

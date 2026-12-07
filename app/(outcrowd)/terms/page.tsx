@@ -1,4 +1,4 @@
-// /terms — terms of use of beyondlogik.com. The Sirpi contest has its own, additional terms at /studio/terms.
+// /terms — terms of use of beyondlogik.com. The Sirpi contest has its own, additional terms at /sirpi/terms.
 import LegalPage, { legalMetadata } from '@/components/outcrowd/legal/LegalPage';
 import { contact } from '@/lib/content';
 
@@ -7,7 +7,7 @@ export const metadata = legalMetadata('Terms & Conditions', 'The terms of using 
 export default function Page() {
   return (
     <LegalPage path="/terms" title="Terms & Conditions" updated="1 December 2026"
-      lead={<p>These terms apply when you use beyondlogik.com, the website of Beyondlogik (“we”, “us”). By using the website you agree to them. If you take part in the Sirpi contest, its <a href="/studio/terms">contest terms</a> apply as well.</p>}
+      lead={<p>These terms apply when you use beyondlogik.com, the website of Beyondlogik (“we”, “us”). By using the website you agree to them. If you take part in the Sirpi contest, its <a href="/sirpi/terms">contest terms</a> apply as well.</p>}
       sections={[
         { id: 'use', title: 'Using the website', body: <ul>
           <li>You may browse, read and share the website for your own information and for evaluating our products and services.</li>

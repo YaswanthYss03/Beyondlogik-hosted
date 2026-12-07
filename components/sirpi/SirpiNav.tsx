@@ -3,9 +3,9 @@ import { useEffect, useRef } from 'react';
 import './sirpi-nav.css';
 
 /**
- * The top navigation of the other pages (components/outcrowd/shared/SiteNav.tsx), on /studio.
+ * The top navigation of the other pages (components/outcrowd/shared/SiteNav.tsx), on /sirpi.
  * Same markup and Webflow classes; the behaviour that the Webflow runtime and the inline nav scripts provide there
- * (public/outcrowd/js/inline/nav-*.js, burger-logo-*.js) is done here, because /studio doesn't load that runtime
+ * (public/outcrowd/js/inline/nav-*.js, burger-logo-*.js) is done here, because /sirpi doesn't load that runtime
  * (it has its own scroll film). Differences: the glass colour follows the brightness of what is behind the bar
  * (there are no [section-color] marks on this page), and Sirpi is the current page.
  */
@@ -14,9 +14,9 @@ const links = [
   { href: '/services', label: 'Services' },
   { href: '/insights', label: 'Insights' },
   { href: '/about-us', label: 'About us' },
-  { href: '/studio', label: 'Sirpi' },
+  { href: '/sirpi', label: 'Sirpi' },
 ];
-const CURRENT = '/studio';
+const CURRENT = '/sirpi';
 
 export default function SirpiNav() {
   const headerRef = useRef<HTMLElement>(null);

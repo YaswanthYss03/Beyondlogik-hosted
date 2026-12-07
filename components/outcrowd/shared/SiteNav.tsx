@@ -37,7 +37,7 @@ export default function SiteNav() {
                 <div className="footer-nav-link hover">About us</div>
               </div>
             </a>
-            <a href="/studio" className="footer-link w-inline-block">
+            <a href="/sirpi" className="footer-link w-inline-block">
               <div className="footer-flip-hover">
                 <div className="footer-nav-link nav">Sirpi</div>
                 <div className="footer-nav-link hover">Sirpi</div>
@@ -68,7 +68,7 @@ export default function SiteNav() {
             <a href="/services" className="mob-nav-link">Services</a>
             <a href="/insights" className="mob-nav-link">Insights</a>
             <a href="/about-us" className="mob-nav-link">About us</a>
-            <a href="/studio" className="mob-nav-link">Sirpi</a>
+            <a href="/sirpi" className="mob-nav-link">Sirpi</a>
           </div>
           <div className="mob-social-block">
             <a href="mailto:info@beyondlogik.com" className="mail-link">info@beyondlogik.com</a>

@@ -58,12 +58,12 @@ and are served resized and compressed for each screen automatically.
     changes the first month). In Problems you can change or clear the winner, and *Email the winner* opens a ready email.
   - Votes: 5 a month per person, each on a different problem; a vote taken back can go elsewhere. Sharing: each person
     gets a personal link; once a friend opens it they get 1 extra vote that month (their own visits don't count).
-  - The contest terms are at **/studio/terms** (linked from the contest); they show the limits set here.
+  - The contest terms are at **/sirpi/terms** (linked from the contest); they show the limits set here.
   - Marking a winner records the prize as it is at that moment, so a person's goody and cash wins stay correct after
     the prize changes. Page visitors are counted without cookies (a daily hash of address and browser, kept 400 days).
-- Public: **/studio/problems** lists every problem by month (search, Most votes / Newest, voting), and each problem has
-  its own page (**/studio/problems/&lt;id&gt;**) to share. People can make an **avatar** (offered before their first
-  post, changeable from the account line on /studio and on Insights comments); it replaces their Google photo
+- Public: **/sirpi/problems** lists every problem by month (search, Most votes / Newest, voting), and each problem has
+  its own page (**/sirpi/problems/&lt;id&gt;**) to share. People can make an **avatar** (offered before their first
+  post, changeable from the account line on /sirpi and on Insights comments); it replaces their Google photo
   everywhere they appear.
 - Give someone access to Insights only: add `{ email: "name@gmail.com", modules: ["insights"] }` to the `admin_users`
   collection in Atlas. Future admin modules (/admin/<module>) plug into the same sign-in and access list.

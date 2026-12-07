@@ -24,7 +24,7 @@ export const social = {
   x: '', // no X account: the icon is hidden
 };
 
-/** Sirpi (/studio and its pages) has its own phone number and social accounts, shown in the footer of those pages only */
+/** Sirpi (/sirpi and its pages) has its own phone number and social accounts, shown in the footer of those pages only */
 export const sirpiContact = {
   phone: '+91 90259 58422',
   phoneHref: 'tel:+919025958422',
@@ -37,7 +37,7 @@ export const sirpiContact = {
 export const sirpiFooter = {
   phone: { label: sirpiContact.phone, href: sirpiContact.phoneHref },
   socials: sirpiContact.social,
-  extraLegal: [{ label: 'Contest Terms', href: '/studio/terms' }],
+  extraLegal: [{ label: 'Contest Terms', href: '/sirpi/terms' }],
 };
 
 /** The legal pages (app/(outcrowd)/terms, privacy-policy, cookie-policy, accessibility), linked from every footer. */
@@ -216,7 +216,7 @@ export const siteNav = [
   { label: 'Services', href: '/services' },
   { label: 'Insights', href: '/insights' },
   { label: 'About us', href: '/about-us' },
-  { label: 'Sirpi', href: '/studio' }, // Sirpi (சிற்பி) is the studio; the URL stays /studio
+  { label: 'Sirpi', href: '/sirpi' }, // Sirpi (சிற்பி), the Beyondlogik studio
 ];
 export const headerContact = { label: 'Contact', href: '/contact-us' };
 

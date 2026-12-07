@@ -1,0 +1,19 @@
+/* /sirpi/email: the register look (problems.css, studio.css .sp-paper), two choices and a confirmation */
+.bl-sirpi .sp-mail { max-width: 760px; }
+.bl-sirpi .sp-mail .sp-pp__mast h1 { margin: clamp(28px, 4vw, 48px) 0 clamp(24px, 3vw, 40px); font: 500 clamp(44px, 6vw, 88px)/0.92 var(--md); letter-spacing: -0.055em; }
+.bl-sirpi .sp-mail .sp-pp__mast h1 em { color: var(--accent); letter-spacing: -0.02em; }
+.bl-sirpi .sp-mail__confirm { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 28px; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--tile); }
+.bl-sirpi .sp-mail__confirm p { font: 500 18px var(--md); }
+.bl-sirpi .sp-mail__list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.bl-sirpi .sp-mail__row { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.bl-sirpi .sp-mail__row input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--ink); cursor: pointer; }
+.bl-sirpi .sp-mail__row b { display: block; font: 500 19px var(--md); color: var(--ink); }
+.bl-sirpi .sp-mail__row small { display: block; margin-top: 4px; color: var(--mute); font-size: 15px; line-height: 1.5; }
+.bl-sirpi .sp-mail__actions { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 24px; }
+.bl-sirpi .sp-mail .sp-btn { margin-top: 0; padding: 14px 26px; border: 0; font: 500 15px var(--md); cursor: pointer; }
+.bl-sirpi .sp-mail .sp-btn[disabled] { opacity: 0.45; cursor: default; transform: none; }
+.bl-sirpi .sp-mail__note { margin-top: 22px; color: var(--mute); font-size: 14px; }
+.bl-sirpi .sp-mail__note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.bl-sirpi .sp-mail__status { min-height: 24px; color: var(--ink); font: 500 15px var(--md); }
+.bl-sirpi .sp-mail__status.is-error { color: var(--ink-red); }
+.bl-sirpi .sp-mail__none { padding: 24px 0; border-top: 2px solid var(--ink); color: var(--mute); }

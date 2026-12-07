@@ -4,7 +4,7 @@ import { createCtx, initFilm } from '@/lib/sirpi/film';
 import { initInteract } from '@/lib/sirpi/interact';
 import { initContest } from '@/lib/sirpi/contest';
 
-/** Boots the Sirpi page (/studio): the scroll film, parallax, signature pen and contest (see lib/sirpi). Cleans up on navigation. */
+/** Boots the Sirpi page (/sirpi): the scroll film, parallax, signature pen and contest (see lib/sirpi). Cleans up on navigation. */
 export default function SirpiMotion() {
   useEffect(() => {
     const root = document.querySelector('.bl-sirpi') as HTMLElement | null;

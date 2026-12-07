@@ -71,7 +71,7 @@ export default function Footer() {
                     <div className="footer-nav-link hover">Insights</div>
                   </div>
                 </a>
-                <a internal-link="" href="/studio" className="footer-link w-inline-block">
+                <a internal-link="" href="/sirpi" className="footer-link w-inline-block">
                   <div className="footer-flip-hover">
                     <div className="footer-nav-link">Sirpi</div>
                     <div className="footer-nav-link hover">Sirpi</div>

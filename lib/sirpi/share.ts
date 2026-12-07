@@ -1,9 +1,9 @@
 /**
- * Sharing the Sirpi contest: each signed-in person has a personal link (/studio?ref=<code>). Once a friend opens it,
- * the sharer gets their extra vote for the month (lib/server/sirpi.ts recordReferral). Used by /studio and the
+ * Sharing the Sirpi contest: each signed-in person has a personal link (/sirpi?ref=<code>). Once a friend opens it,
+ * the sharer gets their extra vote for the month (lib/server/sirpi.ts recordReferral). Used by /sirpi and the
  * problem pages.
  */
-export const shareLink = (code: string) => `${location.origin}/studio?ref=${encodeURIComponent(code)}#sp-contest`;
+export const shareLink = (code: string) => `${location.origin}/sirpi?ref=${encodeURIComponent(code)}#sp-contest`;
 
 /** the share sheet where there is one, else the link is copied ('manual': show the link so they can copy it) */
 export async function shareContest(code: string): Promise<'shared' | 'copied' | 'cancelled' | 'manual'> {

@@ -19,6 +19,7 @@ import BookACall from '@/components/outcrowd/home/BookACall';
 import Footer from '@/components/outcrowd/shared/Footer';
 import GlobalStyles from '@/components/outcrowd/shared/GlobalStyles';
 import Cookies from '@/components/outcrowd/shared/Cookies';
+import SirpiPromo from '@/components/sirpi/SirpiPromo';
 import { PageLd } from '@/components/JsonLd';
 import { faqLd } from '@/lib/seo';
 import { FAQ } from '@/lib/faq';
@@ -52,6 +53,7 @@ export default function Page() {
         <Footer />
         <GlobalStyles />
         <Cookies />
+        <SirpiPromo />
       </div>
       <OutcrowdRuntime {...data.runtime} />
     </>

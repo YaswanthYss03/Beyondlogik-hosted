@@ -1,4 +1,4 @@
-/* /studio/terms: the contest's terms in the register look (problems.css lays out the page; studio.css .sp-paper the look).
+/* /sirpi/terms: the contest's terms in the register look (problems.css lays out the page; studio.css .sp-paper the look).
    The section headings carry their own numbers ("1. The contest"); the contents list matches them. */
 .bl-sirpi.sp-terms .sp-pp__main { max-width: 1180px; }
 .bl-sirpi .sp-terms__head { margin: 14px 0 clamp(36px, 4vw, 56px); border-top: 3px solid var(--ink); }

@@ -1,4 +1,4 @@
-// /studio/prize-preview — the top of the Sirpi contest exactly as on /studio (same countdown, prize card, styles and
+// /sirpi/prize-preview — the top of the Sirpi contest exactly as on /sirpi (same countdown, prize card, styles and
 // prize code), for the admin's live preview (/admin/sirpi/prize shows it in a frame and sends the unsaved prize to it).
 // Opened on its own it shows the current prize. Not indexed; only this site may frame it.
 import type { Metadata } from 'next';

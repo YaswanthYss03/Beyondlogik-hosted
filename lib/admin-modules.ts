@@ -25,6 +25,7 @@ export const ADMIN_MODULES: AdminModule[] = [
       { href: '/admin/sirpi/users', label: 'Participants' },
       { href: '/admin/sirpi/solutions', label: 'Solutions' },
       { href: '/admin/sirpi/prize', label: 'Prize & rules' },
+      { href: '/admin/sirpi/emails', label: 'Emails' },
     ],
   },
 ];

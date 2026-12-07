@@ -18,7 +18,7 @@
  *
  * The calendar (CONTEST_TZ, default Asia/Kolkata): a contest runs for a calendar month. Posting closes at 12:00 noon on
  * the last day; voting goes on until midnight, when the problem with the most votes becomes the winner automatically
- * (months from AUTO_WINNERS_FROM on; the admin can overrule). Terms: app/(site)/studio/terms/page.tsx.
+ * (months from AUTO_WINNERS_FROM on; the admin can overrule). Terms: app/(site)/sirpi/terms/page.tsx.
  */
 import { ObjectId } from 'mongodb';
 import { getDb, hasDb } from './db';
@@ -40,6 +40,8 @@ export interface SirpiSettings {
   winnerLog?: Record<string, WinnerLog>;
   prizeLog?: Record<string, PublicPrize>;
   finalized?: Record<string, Date>;
+  /** the Sirpi popup on the home page (components/sirpi/SirpiPromo.tsx): on unless switched off */
+  promo?: boolean;
   maxPerMonth?: number; // before December 2026: problems per person (now postLimit)
   prize?: string; // before cash/goody: free text, still read as the cash label
 }
@@ -129,8 +131,9 @@ const intIn = (v: unknown, lo: number, hi: number, what: string) => {
   if (!Number.isInteger(n) || n < lo || n > hi) throw new HttpError(400, `${what}: ${lo} to ${hi}`);
   return n;
 };
-export async function saveSirpiSettings(patch: { prizeType?: unknown; cashAmount?: unknown; goody?: { name?: unknown; image?: unknown }; postLimit?: unknown; voteLimit?: unknown; shareBonus?: unknown; winner?: { month?: unknown; problemId?: unknown } }) {
+export async function saveSirpiSettings(patch: { prizeType?: unknown; cashAmount?: unknown; goody?: { name?: unknown; image?: unknown }; postLimit?: unknown; voteLimit?: unknown; shareBonus?: unknown; promo?: unknown; winner?: { month?: unknown; problemId?: unknown } }) {
   const set: Record<string, unknown> = {}, unset: Record<string, ''> = {};
+  if (typeof patch.promo === 'boolean') set.promo = patch.promo;
   if (patch.prizeType !== undefined) {
     if (patch.prizeType !== 'cash' && patch.prizeType !== 'goody') throw new HttpError(400, 'prize type must be cash or goody');
     set.prizeType = patch.prizeType;
@@ -451,13 +454,13 @@ export async function refCodeFor(uid: string): Promise<string | null> {
  * Someone opened a share link. It counts once per friend per month, and never for the sharer: not when they are signed
  * in, and not from a device they used signed in today (same visitor hash in sirpi_visits).
  */
-export async function recordReferral(code: string, visitor: { day: string; id: string } | null, viewerUid: string | null) {
-  if (!visitor || !/^[\w-]{4,20}$/.test(code)) return false;
+export async function recordReferral(code: string, visitor: { day: string; id: string } | null, viewerUid: string | null): Promise<string | null> {
+  if (!visitor || !/^[\w-]{4,20}$/.test(code)) return null;
   const d = await db();
   const sharer = await d.collection<{ _id: string; ref?: string }>('users').findOne({ ref: code }, { projection: { _id: 1 } });
-  if (!sharer || sharer._id === viewerUid) return false;
-  if (await d.collection('sirpi_visits').findOne({ _id: `${visitor.day}:${visitor.id}` as unknown as never, uid: sharer._id })) return false;
+  if (!sharer || sharer._id === viewerUid) return null;
+  if (await d.collection('sirpi_visits').findOne({ _id: `${visitor.day}:${visitor.id}` as unknown as never, uid: sharer._id })) return null;
   const month = monthNow(), who = viewerUid ? `u:${viewerUid}` : `v:${visitor.id}`;
   await (await referrals()).updateOne({ _id: `${month}:${sharer._id}:${who}` }, { $setOnInsert: { month, sharer: sharer._id, visitor: who, at: new Date() } }, { upsert: true });
-  return true;
+  return sharer._id;
 }

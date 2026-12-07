@@ -1,7 +1,7 @@
 /* =====================================================================
-   The other pages' top navigation on /studio (components/sirpi/SirpiNav.tsx).
+   The other pages' top navigation on /sirpi (components/sirpi/SirpiNav.tsx).
    Webflow styles it already (app/(site)/webflow.css is the same stylesheet as public/outcrowd/css/webflow.css);
-   this adds the Beyondlogik glass from app/(outcrowd)/beyondlogik.css and undoes the older /studio header rules in
+   this adds the Beyondlogik glass from app/(outcrowd)/beyondlogik.css and undoes the older /sirpi header rules in
    site.css / light.css that share class names with it. Everything is scoped to .bl-ocnav.
    ===================================================================== */
 :root { --bl-nav-extra: 8rem; }

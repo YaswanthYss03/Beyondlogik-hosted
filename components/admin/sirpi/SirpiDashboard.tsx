@@ -25,7 +25,7 @@ const prizeText = (p: { type: 'cash'; label: string } | { type: 'goody'; name: s
 
 export default function SirpiDashboard() {
   const [range, setRange] = useState<Range>(30);
-  const [m, setM] = useState<SirpiMetrics | null>(null);
+  const [m, setM] = useState<(SirpiMetrics & { promo?: { shown: number; clicked: number; posted: number } }) | null>(null);
   const [loading, setLoading] = useState(false);
   const [metric, setMetric] = useState<Metric>('active');
   const [grain, setGrain] = useState<'day' | 'week'>('day');
@@ -59,7 +59,7 @@ export default function SirpiDashboard() {
           <p className="adm-sub">{long(m.range.from)} – {long(m.range.to)} · days and hours in IST{loading ? ' · updating…' : ''}</p>
         </div>
         <div className="adm-row">
-          <a className="adm-btn ghost" href="/studio#sp-contest" target="_blank" rel="noopener">View on site</a>
+          <a className="adm-btn ghost" href="/sirpi#sp-contest" target="_blank" rel="noopener">View on site</a>
           <button type="button" className="adm-btn ghost" onClick={() => load(range)} disabled={loading}>Refresh</button>
         </div>
       </div>
@@ -90,6 +90,19 @@ export default function SirpiDashboard() {
           <div key={t.k} className="adm-kpi"><span>{t.k}</span><b>{nf(t.v)}</b><Delta cur={t.v} prev={t.p} show={cmp} /><small>{t.s}</small></div>
         ))}
       </section>
+
+      {/* the Sirpi popup on the home page (switch it in Prize & rules) */}
+      {m.promo && (
+        <section className="adm-card">
+          <h2>Home page popup</h2>
+          <dl className="adm-facts" style={{ marginTop: 12 }}>
+            <div><dt>Shown</dt><dd>{nf(m.promo.shown)}</dd></div>
+            <div><dt>Used (post or see problems)</dt><dd>{nf(m.promo.clicked)} <small className="adm-muted">{m.promo.shown ? `${Math.round((m.promo.clicked / m.promo.shown) * 100)}%` : ''}</small></dd></div>
+            <div><dt>Problems posted from it</dt><dd>{nf(m.promo.posted)}</dd></div>
+          </dl>
+          <p className="adm-hint">Anonymous daily totals for the period above.</p>
+        </section>
+      )}
 
       {/* the contest running now */}
       <section className="adm-card adm-live">

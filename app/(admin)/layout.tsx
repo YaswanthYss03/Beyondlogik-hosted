@@ -10,8 +10,10 @@ export const metadata: Metadata = {
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="adm">{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      {/* browser extensions (Grammarly and others) add attributes to <body> before React starts: not a mismatch to report.
+          Only these tags' own attributes are ignored; differences inside the page are still reported. */}
+      <body className="adm" suppressHydrationWarning>{children}</body>
     </html>
   );
 }

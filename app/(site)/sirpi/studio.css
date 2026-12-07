@@ -1,5 +1,5 @@
 /* =====================================================================
-   SIRPI (/studio) — Sirpi, Beyondlogik's studio. Scroll-scrubbed film (5 parts, 1185 frames in public/sirpi/frames)
+   SIRPI (/sirpi) — Sirpi, Beyondlogik's studio. Scroll-scrubbed film (5 parts, 1185 frames in public/sirpi/frames)
    → products → signature pen → monthly contest → CTA → "We are all Sirpi" reveal → site footer.
    Everything is scoped under .bl-sirpi and every class carries the sp- prefix, so nothing leaks into or out of
    webflow.css / site.css. Typography follows the main site: "Itcavantgardestd Md" (headings), "Itcav Bk" (text),
@@ -435,12 +435,12 @@
 .bl-sirpi .sp-paused, .bl-sirpi .sp-paused *, .bl-sirpi .sp-paused *::before, .bl-sirpi .sp-paused *::after { animation-play-state: paused !important; }
 
 /* =====================================================================
-   CONTEST — the Stupid Problem Prize, set as a register (app/(site)/studio/page.tsx, lib/sirpi/contest.ts)
+   CONTEST — the Stupid Problem Prize, set as a register (app/(site)/sirpi/page.tsx, lib/sirpi/contest.ts)
    Paper and ink: white page, black type and hairline rules, the brand orange used the way ink is (the circle round the
    prize, the tick in a ballot box, the winner's stamp). Small corners, no glows. Orange text below 24px uses
    --ink-red (5.5:1 on white); the brand orange (3.4:1) only for large type and marks.
    .sp-paper is the look (colours, the register rows, ballot boxes, account line, dialog, toasts), shared by the contest
-   section and the contest's own pages (/studio/problems, a problem's page, /studio/terms: problems.css, terms.css);
+   section and the contest's own pages (/sirpi/problems, a problem's page, /sirpi/terms: problems.css, terms.css);
    .sp-reg is the contest section's layout.
    ===================================================================== */
 .bl-sirpi .sp-paper {
@@ -663,3 +663,24 @@
   .bl-sirpi .sp-prize__circled path, .bl-sirpi .sp-vote__box path { transition: none; }
   .bl-sirpi .sp-winner, .bl-sirpi .sp-entry__post, .bl-sirpi .sp-reg__all > span:last-child { transition: none; }
 }
+
+/* Sirpi emails: the reminders checkbox in the sign-in dialog, and the one-time question for people never asked */
+.bl-sirpi .sp-paper .sp-login__news { display: flex; gap: 10px; align-items: flex-start; margin: 0 auto 18px; max-width: 34ch; text-align: left; font-size: 14px; line-height: 1.45; color: var(--ink); cursor: pointer; }
+.bl-sirpi .sp-paper .sp-login__news input { width: 18px; height: 18px; margin-top: 1px; flex: none; accent-color: var(--ink); }
+.bl-sirpi .sp-paper .sp-login__fine { margin: 14px auto 0; max-width: 36ch; font-size: 12.5px; color: var(--mute); }
+.bl-sirpi .sp-paper .sp-login__fine a { text-decoration: underline; text-underline-offset: 3px; }
+.bl-sirpi .sp-paper .sp-account__news { flex-basis: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--tile); color: var(--ink); font-size: 14px; }
+.bl-sirpi .sp-paper .sp-account__yes { min-height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 500 13px var(--md); cursor: pointer; }
+.bl-sirpi .sp-paper .sp-account__yes:hover { background: var(--ink-red); }
+
+/* the floating way to the contest (lib/sirpi/contest.ts shows it until the form is reached) */
+.bl-sirpi .sp-fab { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 9980; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 999px;
+  background: #0b0b0b; color: #fff; font: 500 15px var(--md); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  opacity: 0; visibility: hidden; translate: 0 14px; transition: opacity 0.35s var(--ease), translate 0.35s var(--ease), visibility 0.35s, background 0.25s; }
+.bl-sirpi .sp-fab.sp-is-show { opacity: 1; visibility: visible; translate: 0 0; }
+.bl-sirpi .sp-fab:hover { background: #c2361a; }
+.bl-sirpi .sp-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 767px) { .bl-sirpi .sp-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .bl-sirpi .sp-fab { transition: none; } }
+/* a link to the contest or the form: the loading screen never appears, even before the page's script runs */
+.bl-sirpi:has(:is(#sp-contest, #sp-write):target) .sp-loader { display: none; }

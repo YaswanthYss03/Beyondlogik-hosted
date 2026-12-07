@@ -33,7 +33,9 @@ export default function OutcrowdLayout({ children }: { children: React.ReactNode
         <link href="/outcrowd/css/lora.css" rel="stylesheet" type="text/css" />
         <script dangerouslySetInnerHTML={{ __html: wModJs }} />
       </head>
-      <body>
+      {/* browser extensions (Grammarly and others) add attributes to <body> before React starts: not a mismatch to report.
+          Only these tags' own attributes are ignored; differences inside the page are still reported. */}
+      <body suppressHydrationWarning>
         {children}
         <SiteJsonLd />
         <Analytics />

@@ -1,7 +1,7 @@
 /**
  * This month's prize in the Sirpi contest: a goody's photo on a plain tile, or a cash amount set large; the prize's name
- * is circled in ink like "signature." above it on the page. Static markup: lib/sirpi/prize.ts fills it (on /studio and
- * in the admin's live preview, /studio/prize-preview), lib/sirpi/contest.ts the month's totals.
+ * is circled in ink like "signature." above it on the page. Static markup: lib/sirpi/prize.ts fills it (on /sirpi and
+ * in the admin's live preview, /sirpi/prize-preview), lib/sirpi/contest.ts the month's totals.
  */
 export default function PrizeCard() {
   return (

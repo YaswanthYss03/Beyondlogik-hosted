@@ -1,5 +1,5 @@
 /**
- * Sirpi (/studio) — the interactive parts of layer 2.
+ * Sirpi (/sirpi) — the interactive parts of layer 2.
  *  products – an image-only showcase: hovering (pointer devices), focusing or tapping a tile opens a small detail tab
  *             (click pins it; click outside / Esc closes). Muse rotates its prompts, Hush builds its loud → phone → calm bars.
  *  pen      – when the signature section comes into view, the pen signs "Sirpi" (Catmull-Rom centre lines, eased like a hand),

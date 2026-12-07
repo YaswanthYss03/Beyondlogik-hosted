@@ -59,7 +59,7 @@ export default function LegalPage({ path, title, lead, updated, sections }: { pa
               </div>
               <nav className="bl-legal-more" aria-label="Legal pages">
                 {LEGAL_PAGES.map((p) => <a key={p.href} href={p.href} aria-current={p.href === path ? 'page' : undefined}>{p.label}</a>)}
-                <a href="/studio/terms">Sirpi contest terms</a>
+                <a href="/sirpi/terms">Sirpi contest terms</a>
               </nav>
             </div>
           </section>

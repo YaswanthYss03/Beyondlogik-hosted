@@ -3,14 +3,14 @@
  *  · the calendar (contest time zone): posting closes at 12:00 noon on the last day, voting goes on until midnight, when
  *    the winner is announced. The countdown (components/sirpi/ContestClock.tsx) runs to whichever comes next and names
  *    the moment in the visitor's own time zone; the form closes at noon by itself.
- *  · the section is laid out as a register (app/(site)/studio/page.tsx, .sp-reg in studio.css): votes are ballot boxes
+ *  · the section is laid out as a register (app/(site)/sirpi/page.tsx, .sp-reg in studio.css): votes are ballot boxes
  *    that take a tick, the prize card (components/sirpi/PrizeCard.tsx, lib/sirpi/prize.ts) circles the prize in ink
  *  · limits per person a month (admin settings): problems, votes (each on a different problem, never their own; a vote
  *    taken back can go elsewhere), and an extra vote once a friend opens their share link (lib/sirpi/share.ts)
- *  · leaderboard (top 5), the latest winner, staged solutions ("Built by the crowd"); every problem: /studio/problems
+ *  · leaderboard (top 5), the latest winner, staged solutions ("Built by the crowd"); every problem: /sirpi/problems
  *  · a first-time poster is offered the avatar maker (lib/avatar-maker.ts); the account line can change it any time
  *  · posting and voting need Google sign-in: the site-wide sign-in (Firebase, lib/firebase-client.ts)
- *  · only real posts are ever shown. If the backend is unreachable the section says so. Terms: /studio/terms
+ *  · only real posts are ever shown. If the backend is unreachable the section says so. Terms: /sirpi/terms
  */
 import type { Ctx } from './film';
 import { signInWithGoogle, signOutSite } from '@/lib/firebase-client';
@@ -19,10 +19,12 @@ import { cld } from '@/lib/markdown';
 import { showPrize, type Prize } from './prize';
 import { captureRef, shareContest } from './share';
 import { PROBLEM_MAX } from './limits';
+import { CONTEST_SEEN, DRAFT, contestMonth, countPromo, isContestHash, remember } from './promo';
 
 const API = '/api/sirpi';
 type Quota = { postsUsed: number; postLimit: number; votesUsed: number; voteLimit: number; voteAllowance: number; shareBonus: number; shareEarned: boolean };
-type User = { id: string; name: string; firstName: string; picture: string | null; hasAvatar?: boolean; quota: Quota | null; refCode: string | null };
+type MailChoice = { activity: boolean; news: boolean | null; tz: string | null };
+type User = { id: string; name: string; firstName: string; picture: string | null; hasAvatar?: boolean; quota: Quota | null; refCode: string | null; mail?: MailChoice | null };
 type Item = { id: string; text: string; place: string; votes: number; voted: boolean; mine: boolean; author: { name: string; picture: string | null } };
 type Winner = { month: string; monthLabel: string; id: string; text: string; author: string; picture: string | null; votes: number; prize: Prize };
 type Solution = { id: string; problemId: string; problemText: string; title: string; summary: string; url: string; builder: { name: string; picture: string | null } };
@@ -99,6 +101,7 @@ export function initContest(ctx: Ctx) {
     if (!cfg) return;
     const voting = cfg.phase !== 'posting';
     clockLabel.textContent = voting ? 'Winner announced in' : 'Posting closes in';
+    root.querySelector('#sp-fab')!.firstChild!.textContent = voting ? 'Vote before midnight ' : 'Post your problem ';
     $('#sp-clockWhen').textContent = `${localMoment(voting ? cfg.closesAt : cfg.postingClosesAt)}, your time`;
     form.classList.toggle('sp-is-closed', voting);
     text.disabled = where.disabled = voting;
@@ -130,7 +133,7 @@ export function initContest(ctx: Ctx) {
   function renderAccount() {
     if (offline) { account.innerHTML = '<span>The contest is offline right now. Please check back soon.</span>'; votesBar.hidden = true; return; }
     if (me) {
-      account.innerHTML = `${me.picture ? `<button type="button" class="sp-account__ava" data-avatar title="Change your avatar"><img src="${esc(me.picture)}" alt="Your avatar" referrerpolicy="no-referrer" /></button>` : ''}<span>Signed in as <b>${esc(me.firstName)}</b></span><button type="button" class="sp-linkbtn" data-avatar>${me.hasAvatar ? 'Change avatar' : 'Make your avatar'}</button><button type="button" class="sp-linkbtn" data-signout>Sign out</button>`;
+      account.innerHTML = `${me.picture ? `<button type="button" class="sp-account__ava" data-avatar title="Change your avatar"><img src="${esc(me.picture)}" alt="Your avatar" referrerpolicy="no-referrer" /></button>` : ''}<span>Signed in as <b>${esc(me.firstName)}</b></span><button type="button" class="sp-linkbtn" data-avatar>${me.hasAvatar ? 'Change avatar' : 'Make your avatar'}</button><a class="sp-linkbtn" href="/sirpi/email">Email settings</a><button type="button" class="sp-linkbtn" data-signout>Sign out</button>${me.mail && me.mail.news === null ? `<div class="sp-account__news"><span>Want a reminder when a new contest opens and on its last day?</span><button type="button" class="sp-account__yes" data-news="yes">Yes, email me</button><button type="button" class="sp-linkbtn" data-news="no">No thanks</button></div>` : ''}`;
     } else if (cfg && !cfg.signIn) {
       account.innerHTML = '<span>Sign-in opens soon — you can already read this month’s problems.</span>';
     } else {
@@ -144,7 +147,20 @@ export function initContest(ctx: Ctx) {
     if (t.closest('[data-signin]')) requireLogin('post and vote', () => {});
     if (t.closest('[data-signout]')) signOut();
     if (t.closest('[data-avatar]')) makeAvatar(me?.hasAvatar ? 'edit' : 'new');
+    const news = t.closest<HTMLElement>('[data-news]')?.dataset.news;
+    if (news) saveMail({ news: news === 'yes' }).then(() => { toast(news === 'yes' ? 'Done. We’ll remind you.' : 'No reminders. You can change this in Email settings.'); });
   });
+
+  /* ── email choices (/api/mail/prefs): reminders only if they said yes; their time zone, so emails arrive by day ── */
+  const myZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+  async function saveMail(patch: { news?: boolean }) {
+    try {
+      const r = await fetch('/api/mail/prefs', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tz: myZone(), ...patch }) });
+      const j = await r.json();
+      if (r.ok && me && j.prefs) { me.mail = { activity: j.prefs.activity, news: j.prefs.news, tz: j.prefs.tz }; renderAccount(); }
+    } catch { /* asked again next time */ }
+  }
+  const syncZone = () => { if (me?.mail && me.mail.tz !== myZone()) saveMail({}); };
 
   /* ── votes left, and the extra vote for sharing ── */
   function renderVotes() {
@@ -164,7 +180,7 @@ export function initContest(ctx: Ctx) {
     const r = await shareContest(me.refCode);
     if (r === 'copied') toast('Link copied. Send it to a friend: your extra vote unlocks when they open it.', false, 5200);
     if (r === 'shared') toast('Shared! Your extra vote unlocks when your friend opens the link.', false, 5200);
-    if (r === 'manual') toast(`Send this link to a friend: ${location.origin}/studio?ref=${me.refCode}`, false, 9000);
+    if (r === 'manual') toast(`Send this link to a friend: ${location.origin}/sirpi?ref=${me.refCode}`, false, 9000);
   });
   const refreshMe = async () => { try { const r = await api<{ user: User | null }>('/me'); if (r.user) { me = r.user; renderAccount(); } } catch { /* keep what we have */ } };
 
@@ -196,7 +212,7 @@ export function initContest(ctx: Ctx) {
     if (it.mine) li.classList.add('sp-is-mine');
     const by = `${it.author.picture ? `<img src="${esc(it.author.picture)}" alt="" referrerpolicy="no-referrer" />` : ''}by ${esc(it.author.name)}${it.mine ? ' (you)' : ''}`;
     li.innerHTML = `<span class="sp-board__rank" aria-hidden="true">${String(rank).padStart(2, '0')}</span>
-      <div class="sp-board__text"><a href="/studio/problems/${encodeURIComponent(it.id)}" class="sp-board__link">${esc(it.text)}</a><span class="sp-board__where">${it.place ? esc(it.place) + ' · ' : ''}<span class="sp-board__by">${by}</span></span></div>`;
+      <div class="sp-board__text"><a href="/sirpi/problems/${encodeURIComponent(it.id)}" class="sp-board__link">${esc(it.text)}</a><span class="sp-board__where">${it.place ? esc(it.place) + ' · ' : ''}<span class="sp-board__by">${by}</span></span></div>`;
     const v = document.createElement('button');
     v.type = 'button';
     v.className = 'sp-vote';
@@ -279,7 +295,7 @@ export function initContest(ctx: Ctx) {
     const w = cfg?.lastWinner, box = $<HTMLAnchorElement>('#sp-lastWinner');
     box.hidden = !w;
     if (!w) return;
-    box.href = `/studio/problems/${encodeURIComponent(w.id)}`;
+    box.href = `/sirpi/problems/${encodeURIComponent(w.id)}`;
     $('#sp-lastWinnerTag').textContent = `Winner · ${w.monthLabel}`;
     $('#sp-lastWinnerText').textContent = `“${w.text}”`;
     const prize = !w.prize ? '' : w.prize.type === 'cash' ? ` · won ${w.prize.label}` : ` · won ${w.prize.name}`;
@@ -290,7 +306,7 @@ export function initContest(ctx: Ctx) {
     box.hidden = !list.length;
     $('#sp-builtList').innerHTML = list.map((x) => `
       <li class="sp-built__item">
-        <p class="sp-built__for sp-mono">For: <a href="/studio/problems/${encodeURIComponent(x.problemId)}">${esc(x.problemText)}</a></p>
+        <p class="sp-built__for sp-mono">For: <a href="/sirpi/problems/${encodeURIComponent(x.problemId)}">${esc(x.problemText)}</a></p>
         <h4>${esc(x.title)}</h4>
         <p class="sp-built__sum">${esc(x.summary)}</p>
         <div class="sp-built__foot">
@@ -317,6 +333,9 @@ export function initContest(ctx: Ctx) {
     me = user;
     loginDlg.close();
     renderAccount();
+    const wants = $<HTMLInputElement>('#sp-loginNews').checked;
+    if (wants) saveMail({ news: true }); // ticked: yes
+    else if (me.mail?.news === null) saveMail({ news: false }); // asked and left unticked: don't ask again
     toast(`Welcome, ${user.firstName}!`);
     await loadTop();
     const p = pending; pending = null;
@@ -330,6 +349,7 @@ export function initContest(ctx: Ctx) {
     const msg = $('#sp-loginMsg'), gbtn = $('#sp-gbtn');
     msg.textContent = '';
     gbtn.innerHTML = '';
+    $<HTMLInputElement>('#sp-loginNews').checked = false;
     loginDlg.showModal();
     if (!cfg?.signIn) { msg.textContent = 'Google sign-in is not switched on yet.'; return; }
     const b = document.createElement('button');
@@ -354,6 +374,42 @@ export function initContest(ctx: Ctx) {
     loadTop();
   }
 
+  /* ── the way here: a problem typed in the home page popup, links to the form, the floating button ── */
+  let draft = '';
+  try { draft = sessionStorage.getItem(DRAFT) || ''; } catch { /* storage blocked */ }
+  const writeBox = $('#sp-write'), fab = $<HTMLAnchorElement>('#sp-fab');
+  const goTo = (el: HTMLElement, smooth: boolean) => {
+    const top = el.getBoundingClientRect().top + window.scrollY - 90;
+    if (ctx.lenis) ctx.lenis.scrollTo(top, smooth ? { duration: 1.2 } : { immediate: true });
+    else window.scrollTo({ top, behavior: smooth && !ctx.reduce ? 'smooth' : 'auto' });
+  };
+  /** once the contest has loaded (its height settles): bring a popup draft or a #sp-write link to the form */
+  function arrive() {
+    if (draft && !text.disabled) {
+      text.value = draft.slice(0, PROBLEM_MAX); count();
+      goTo(writeBox, false);
+      toast('Here’s your problem. Sign in if asked, then press “Post it”.', false, 6000);
+    } else if (location.hash === '#sp-write') goTo(writeBox, false);
+  }
+  // the floating button shows until the form is reached
+  let fabAt = 0;
+  const showFab = () => {
+    if (Date.now() - fabAt < 120) return;
+    fabAt = Date.now();
+    fab.classList.toggle('sp-is-show', writeBox.getBoundingClientRect().top > window.innerHeight * 0.9);
+  };
+  on(window, 'scroll', showFab, { passive: true });
+  ctx.later(showFab, isContestHash(location.hash) ? 0 : 1200);
+  on(fab, 'click', (e: Event) => {
+    e.preventDefault();
+    if (cfg && cfg.phase !== 'posting') { goTo($('#sp-contest'), true); return; }
+    goTo(writeBox, true);
+    ctx.later(() => text.focus({ preventScroll: true }), 1300);
+  });
+  // they reached the contest this month: no popup on the home page
+  const seenIo = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { remember(CONTEST_SEEN, cfg?.month || contestMonth()); seenIo.disconnect(); } });
+  seenIo.observe($('#sp-contest'));
+
   /* ── post a problem ── */
   const counter = $('#sp-entryCount');
   const count = () => {
@@ -373,6 +429,7 @@ export function initContest(ctx: Ctx) {
         await offerAvatar(); // first post: they can make an avatar to go with it
         await api('/problems', { text: t, place: where.value.trim() });
         text.value = ''; where.value = ''; count();
+        if (draft) { countPromo('posted'); draft = ''; try { sessionStorage.removeItem(DRAFT); } catch { /* gone with the tab */ } }
         toast('Posted! It’s on the register. Now get people to vote.');
         await Promise.all([loadTop(), refreshMe()]);
       } catch (e) { handleError(e); }
@@ -401,7 +458,9 @@ export function initContest(ctx: Ctx) {
       renderAccount();
       renderWinner();
       renderBuilt();
+      syncZone();
       await loadTop();
+      arrive();
     } catch {
       if (!ctx.dead()) goOffline();
     }
@@ -414,5 +473,5 @@ export function initContest(ctx: Ctx) {
   boot();
   account.innerHTML = '<span>Connecting to the contest…</span>';
 
-  return () => { clearTimeout(toastT); inkIo.disconnect(); if (loginDlg.open) loginDlg.close(); };
+  return () => { clearTimeout(toastT); inkIo.disconnect(); seenIo.disconnect(); if (loginDlg.open) loginDlg.close(); };
 }

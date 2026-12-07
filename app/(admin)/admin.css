@@ -111,6 +111,7 @@ body.adm { margin: 0; background: var(--soft); color: var(--ink); font: 15px/1.5
 .adm-pill.is-published { background: #dcfce7; color: var(--green); }
 .adm-pill.is-scheduled { background: #e0e7ff; color: #3730a3; }
 .adm-pill.is-draft { background: #f3f4f6; color: #4b5563; }
+.adm-pill.is-failed { background: #fee2e2; color: var(--red); }
 .adm-star { background: none; border: 0; font-size: 20px; color: #d1d5db; line-height: 1; padding: 4px; }
 .adm-star:hover { color: #fbbf24; }
 .adm-star.is-on { color: #f59e0b; }

@@ -5,8 +5,8 @@
  */
 export const mdPath = (path: string) => (path === '/' || path === '' ? '/index.md' : `${path.replace(/\/+$/, '')}.md`);
 
-const PAGES = /^\/(products|services|about-us|contact-us|insights|studio|studio\/problems|terms|privacy-policy|cookie-policy|accessibility|studio\/terms|design-page|development-page)?$/;
+const PAGES = /^\/(products|services|about-us|contact-us|insights|sirpi|sirpi\/problems|terms|privacy-policy|cookie-policy|accessibility|sirpi\/terms|design-page|development-page)?$/;
 export const hasMarkdown = (path: string) => {
   const p = path.replace(/\/+$/, '') || '/';
-  return PAGES.test(p) || /^\/insights\/[\w-]+$/.test(p) || /^\/studio\/problems\/[a-f0-9]{24}$/.test(p);
+  return PAGES.test(p) || /^\/insights\/[\w-]+$/.test(p) || /^\/sirpi\/problems\/[a-f0-9]{24}$/.test(p);
 };

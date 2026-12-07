@@ -1,7 +1,7 @@
 'use client';
 /**
  * On a problem's page: send in a solution you built for it (signed in). The team reviews it; the best are staged on
- * the contest page and on this page with your credit (lib/server/sirpi-solutions.ts, terms: /studio/terms#solutions).
+ * the contest page and on this page with your credit (lib/server/sirpi-solutions.ts, terms: /sirpi/terms#solutions).
  */
 import { useState } from 'react';
 import { sirpiApi, useSirpi } from './useSirpi';
@@ -56,7 +56,7 @@ export default function SolutionForm({ problemId }: { problemId: string }) {
           <label><span className="sp-mono">Credit as <i>(optional)</i></span>
             <input value={f.credit} onChange={set('credit')} maxLength={60} placeholder="Your name or your team’s, as it should appear" /></label>
           <label className="sp-sol__agree"><input type="checkbox" checked={f.agree} onChange={set('agree')} />
-            <span>I built this (or have the right to share it), and I agree to the <a href="/studio/terms#solutions" target="_blank" rel="noopener">contest terms</a>.</span></label>
+            <span>I built this (or have the right to share it), and I agree to the <a href="/sirpi/terms#solutions" target="_blank" rel="noopener">contest terms</a>.</span></label>
           <div className="sp-sol__actions">
             <button type="button" className="sp-linkbtn" onClick={() => setOpen(false)}>Cancel</button>
             <button type="submit" className="sp-btn sp-sol__send" disabled={busy}>{busy ? 'Sending…' : s.me ? 'Send for review' : 'Sign in & send'}</button>

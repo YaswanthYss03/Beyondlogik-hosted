@@ -9,7 +9,7 @@ export const metadata = legalMetadata('Cookie Policy', 'The one cookie beyondlog
 
 export default function Page() {
   return (
-    <LegalPage path="/cookie-policy" title="Cookie Policy" updated="1 December 2026"
+    <LegalPage path="/cookie-policy" title="Cookie Policy" updated="7 December 2026"
       lead={<p>We keep this short: beyondlogik.com uses <b>one cookie of its own</b>, only when you sign in, and remembers a few small preferences in your browser. <b>Analytics runs only if you allow it</b>, and we use <b>no advertising cookies</b>.</p>}
       sections={[
         { id: 'what', title: 'What cookies are', body: <p>Cookies are small text files a website stores in your browser. Websites can also keep small pieces of information in your browser’s storage (“local storage” and “session storage”). Both stay on your device and are sent back only to the site that set them.</p> },
@@ -28,6 +28,8 @@ export default function Page() {
             <tbody>
               <tr><td><code>bl-note-dismissed</code></td><td>You closed the privacy note, so we don’t show it again.</td><td>Until you clear your browser’s data</td></tr>
               <tr><td><code>preloaderClicked</code></td><td>The opening animation has already played in this visit, so it is skipped on the next page.</td><td>Until you close the tab</td></tr>
+              <tr><td><code>bl-sirpi-promo</code>, <code>bl-sirpi-seen</code></td><td>The month you saw the Sirpi contest popup or visited the contest, so we don’t show the popup again that month.</td><td>Until you clear your browser’s data</td></tr>
+              <tr><td><code>bl-sirpi-draft</code></td><td>A problem you typed in the contest popup, carried to the contest form.</td><td>Until you post it or close the tab</td></tr>
               <tr><td><code>bl_avatar_skip:…</code></td><td>You chose “Skip for now” on the avatar maker in the Sirpi contest, so we don’t ask again.</td><td>Until you clear your browser’s data</td></tr>
             </tbody>
           </table></div>
