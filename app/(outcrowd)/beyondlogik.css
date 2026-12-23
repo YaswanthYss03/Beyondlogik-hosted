@@ -81,7 +81,7 @@ body .location-left { flex-direction: column; gap: 5.5rem; }
 @media (max-width: 767px) { body .location-left { gap: 3.5rem; padding: 3rem 0; } }
 /* both offices share one column (as wide as the wider one, centred as a group) and everything in it starts on the same
    left edge: city, address and phone line up, instead of each block being centred on its own width */
-body .location-left { display: grid; grid-template-columns: max-content; justify-content: center; align-content: center; }
+body .location-left { display: grid; grid-template-columns: minmax(0, max-content); justify-content: center; align-content: center; }
 body .main-info-location-wrap, body .main-info-location-wrap .heading-3.text-align-center, body .main-info-location-wrap .link-location { text-align: left; }
 
 /* ── /blog: "View more" reveals the next batch of "More articles" (components/outcrowd/blog/ViewMore.tsx) ── */

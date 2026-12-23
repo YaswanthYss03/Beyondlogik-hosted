@@ -25,8 +25,9 @@ const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'n
 const contactBlock = () => [
   '## Contact',
   `- Email: ${contact.email}`,
-  '- Coimbatore office (Coimbatore, Tamil Nadu, India): +91 9159441887',
-  '- Madurai office (Madurai, Tamil Nadu, India): +91 8608084220',
+  `- Phone: ${contact.phone}`,
+  `- Coimbatore office: ${contact.coimbatoreAddress.join(' ')}`,
+  '- Madurai office: Madurai, Tamil Nadu, India',
   `- Contact form and demo bookings: ${abs('/contact-us')}`,
   `- Instagram: ${social.instagram} · LinkedIn: ${social.linkedin}`,
 ].join('\n');
@@ -140,7 +141,7 @@ function aboutMd() {
     '- **Better together**: with clients, institutions and students, our best work is built in collaboration.',
     '',
     '## Offices',
-    '- Coimbatore, Tamil Nadu, India',
+    `- ${contact.coimbatoreAddress.join(' ')}`,
     '- Madurai, Tamil Nadu, India',
     '',
     contactBlock(),
@@ -272,7 +273,7 @@ export async function llmsTxt() {
     `- [Products](${md('/products')}): ${PRODUCTS.map((p) => p.name).join(', ')}`,
     `- [Services](${md('/services')}): digital design, development, industry–academia collaboration`,
     `- [About us](${md('/about-us')}): story since 2024, mission, values, offices`,
-    `- [Contact](${md('/contact-us')}): ${contact.email}, Coimbatore +91 9159441887, Madurai +91 8608084220`,
+    `- [Contact](${md('/contact-us')}): ${contact.email}, ${contact.phone}`,
     '',
     '## Insights',
     `- [All insights](${md('/insights')})`,
@@ -317,7 +318,7 @@ export async function callTool(name: string, args: Record<string, unknown>, orig
     case 'list_products':
       return { text: PRODUCTS.map((p) => `- ${productLine(p)} ${abs('/products#' + productSlug(p.name))}`).join('\n'), data: { products: PRODUCTS.map((p) => ({ name: p.name, description: p.text, categories: p.tags, url: abs('/products#' + productSlug(p.name)) })) } };
     case 'get_contact_details':
-      return { text: contactBlock().replace(/^## Contact\n/, ''), data: { email: contact.email, offices: [{ city: 'Coimbatore', phone: '+919159441887' }, { city: 'Madurai', phone: '+918608084220' }], contactForm: abs('/contact-us'), instagram: social.instagram, linkedin: social.linkedin } };
+      return { text: contactBlock().replace(/^## Contact\n/, ''), data: { email: contact.email, offices: [{ city: 'Coimbatore', address: contact.coimbatoreAddress.join(' '), phone: contact.phone.replace(/\s+/g, '') }, { city: 'Madurai', address: 'Madurai, Tamil Nadu, India', phone: contact.phone.replace(/\s+/g, '') }], contactForm: abs('/contact-us'), instagram: social.instagram, linkedin: social.linkedin } };
     case 'list_sirpi_problems': {
       if (!hasDb()) return err('The contest is not available right now.');
       const month = str(args.month, 7);

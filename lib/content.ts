@@ -12,8 +12,11 @@ export const brand = {
 export const contact = {
   address: ['Coimbatore & Madurai, Tamil Nadu,', 'Coimbatore, India'],
   email: 'info@beyondlogik.com',
-  phone: '+91 9159441887',
-  phoneHref: 'tel:+919159441887',
+  /** Coimbatore office, one entry per line shown on /contact-us */
+  coimbatoreAddress: ['KIT - V INSPIRE FOUNDATION,', 'Coimbatore – 641402, Tamil Nadu, India.'],
+  // one number for both offices
+  phone: '+91 9047557661',
+  phoneHref: 'tel:+919047557661',
   // Where the demo form posts. Leave empty to fall back to opening a pre-filled email.
   formEndpoint: process.env.NEXT_PUBLIC_DEMO_FORM_ENDPOINT || '',
 };

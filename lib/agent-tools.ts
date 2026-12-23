@@ -15,7 +15,7 @@ export const TOOLS: AgentTool[] = [
     description: 'All Beyondlogik products (the Enterprise Intelligence System, Craveo, Calcubill, RedHander and more) with what each does and its categories.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
   { name: 'get_contact_details', title: 'Contact details',
-    description: 'How to reach Beyondlogik: email, the phone numbers of the Coimbatore and Madurai offices, the contact form for demos and pilots, and social profiles.',
+    description: 'How to reach Beyondlogik: email, phone number, the Coimbatore and Madurai offices, the contact form for demos and pilots, and social profiles.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
   { name: 'list_sirpi_problems', title: 'Sirpi contest problems',
     description: 'Problems posted to the Sirpi Stupid Problem Prize (a monthly contest where people post everyday problems and vote; Beyondlogik builds a fix for the winner), ranked by votes, with the contest\'s dates and prize.',

@@ -64,14 +64,13 @@ export function organizationLd() {
     foundingDate: '2024',
     email: contact.email,
     telephone: contact.phone.replace(/\s+/g, ''),
-    address: { '@type': 'PostalAddress', addressLocality: 'Coimbatore', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+    address: { '@type': 'PostalAddress', streetAddress: 'KIT - V INSPIRE FOUNDATION', addressLocality: 'Coimbatore', postalCode: '641402', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
     location: [
-      { '@type': 'Place', name: 'Beyondlogik Coimbatore', address: { '@type': 'PostalAddress', addressLocality: 'Coimbatore', addressRegion: 'Tamil Nadu', addressCountry: 'IN' } },
+      { '@type': 'Place', name: 'Beyondlogik Coimbatore', address: { '@type': 'PostalAddress', streetAddress: 'KIT - V INSPIRE FOUNDATION', addressLocality: 'Coimbatore', postalCode: '641402', addressRegion: 'Tamil Nadu', addressCountry: 'IN' } },
       { '@type': 'Place', name: 'Beyondlogik Madurai', address: { '@type': 'PostalAddress', addressLocality: 'Madurai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' } },
     ],
     contactPoint: [
-      { '@type': 'ContactPoint', contactType: 'customer service', name: 'Coimbatore office', email: contact.email, telephone: '+919159441887' },
-      { '@type': 'ContactPoint', contactType: 'customer service', name: 'Madurai office', email: contact.email, telephone: '+918608084220' },
+      { '@type': 'ContactPoint', contactType: 'customer service', email: contact.email, telephone: contact.phone.replace(/\s+/g, '') },
     ],
     sameAs: [social.instagram, social.linkedin].filter(Boolean),
     subOrganization: {

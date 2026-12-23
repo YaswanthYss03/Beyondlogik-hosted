@@ -37,8 +37,9 @@ Something must call `POST https://www.beyondlogik.com/api/cron/mail` with the he
 - **or Hostinger cron** (hPanel → Advanced → Cron Jobs): **Node.js**, script `scripts/cron.js`, every 5 minutes
   (`*/5 * * * *`: set Minute to every 5, and Hour, Day, Month, Weekday to every). **View Output** shows one line per run,
   `OK` or `FAILED` with the reason; `OK {"paused":"emails are switched off"}` is normal before step 5.
-- Without the script, a **Custom** job does the same, but shows the secret in the job list and no result:
-  `curl -s -X POST -H "Authorization: Bearer YOUR_CRON_SECRET" https://www.beyondlogik.com/api/cron/mail > /dev/null`
+- Without the script, a **Custom** job does the same and works without a deploy, but shows the secret in the job list.
+  **View Output** shows the site's reply (`{"error":"not allowed"}` means the secret is wrong):
+  `curl -sS -m 150 -X POST -H "Authorization: Bearer YOUR_CRON_SECRET" https://www.beyondlogik.com/api/cron/mail`
 
 It also decides the month's winner at midnight, even if nobody is visiting.
 

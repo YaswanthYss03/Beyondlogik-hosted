@@ -2,6 +2,8 @@
 // /contact-us
 // Generated from the original outcrowd.io markup (tools/outcrowd-replica/generate.mjs): classes, data-w-id anchors used by the
 // Webflow interaction engine and initial inline styles are kept exactly.
+import { contact } from '@/lib/content';
+
 export default function Main() {
   return (
     <>
@@ -70,22 +72,18 @@ export default function Main() {
               <div className="location-left">
                 <div className="main-info-location-wrap">
                   <h3 className="heading-3 text-align-center">Coimbatore</h3>
-                  <a href="https://www.google.com/maps/search/?api=1&query=Coimbatore%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener noreferrer" className="link-location">Coimbatore, Tamil Nadu</a>
-                  <a href="https://www.google.com/maps/search/?api=1&query=Coimbatore%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener noreferrer" className="link-location _2">India</a>
-                  <a href="tel:+919159441887" className="phone w-inline-block">
-                    <img src="/outcrowd/svg/669fadb0_Arrow-contact.svg" loading="lazy" alt="" className="icon" width="40" height="40" data-sized="" />
-                    <div>+91 9159441887</div>
-                  </a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=KIT+-+V+INSPIRE+FOUNDATION%2C+Coimbatore+641402%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener noreferrer" className="link-location">{contact.coimbatoreAddress[0]}</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=KIT+-+V+INSPIRE+FOUNDATION%2C+Coimbatore+641402%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener noreferrer" className="link-location _2">{contact.coimbatoreAddress[1]}</a>
                 </div>
                 <div className="main-info-location-wrap bl-office-2">
                   <h3 className="heading-3 text-align-center">Madurai</h3>
                   <a href="https://www.google.com/maps/search/?api=1&query=Madurai%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener noreferrer" className="link-location">Madurai, Tamil Nadu</a>
                   <a href="https://www.google.com/maps/search/?api=1&query=Madurai%2C+Tamil+Nadu%2C+India" target="_blank" rel="noopener noreferrer" className="link-location _2">India</a>
-                  <a href="tel:+918608084220" className="phone w-inline-block">
-                    <img src="/outcrowd/svg/669fadb0_Arrow-contact.svg" loading="lazy" alt="" className="icon" width="40" height="40" data-sized="" />
-                    <div>+91 8608084220</div>
-                  </a>
                 </div>
+                <a href={contact.phoneHref} className="phone w-inline-block">
+                  <img src="/outcrowd/svg/669fadb0_Arrow-contact.svg" loading="lazy" alt="" className="icon" width="40" height="40" data-sized="" />
+                  <div>{contact.phone}</div>
+                </a>
               </div>
               <div id="w-node-_83593965-7f13-7909-af84-04408818f402-a89b3f6f" className="location-lright">
                 <img src="/outcrowd/images/669f9976_contact-img.webp" loading="lazy" sizes="(max-width: 1398px) 100vw, 1398px" srcSet="/outcrowd/images/_responsive/669f9976_contact-img-p-500.webp 500w, /outcrowd/images/_responsive/669f9976_contact-img-p-800.webp 800w, /outcrowd/images/_responsive/669f9976_contact-img-p-1080.webp 1080w, /outcrowd/images/669f9976_contact-img.webp 1398w" alt="" className="location-iimg" width="1398" height="1544" data-sized="" />

@@ -49,7 +49,7 @@ bing.com/webmasters → **Import from Google Search Console** (quickest), or add
 
 ### 3. Google Business Profile: the panel beside search results
 business.google.com → create a profile for **Beyondlogik, Coimbatore** and one for **Beyondlogik, Madurai**: the
-exact name "Beyondlogik", category (e.g. *Software company*), the phone number of that office, website
+exact name "Beyondlogik", category (e.g. *Software company*), the shared phone number (+91 9047557661), website
 `https://www.beyondlogik.com`, logo, photos, opening hours. Verify by the method Google offers. This is the single
 biggest step for people searching the name: it puts Beyondlogik, with map, phone and website, beside the results.
 
